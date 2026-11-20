@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes manifest corpus</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page:           #f9f9f7;
+    --surface-1:      #fcfcfb;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --gridline:       #e1e0d9;
+    --baseline:       #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #2a78d6;
+    --wash:           rgba(42,120,214,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page:           #0d0d0d;
+      --surface-1:      #1a1a19;
+      --text-primary:   #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --gridline:       #2c2c2a;
+      --baseline:       #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #3987e5;
+      --wash:           rgba(57,135,229,0.12);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:           #0d0d0d;
+    --surface-1:      #1a1a19;
+    --text-primary:   #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --gridline:       #2c2c2a;
+    --baseline:       #383835;
+    --border:         rgba(255,255,255,0.10);
+    --series-1:       #3987e5;
+    --wash:           rgba(57,135,229,0.12);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--text-primary);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1160px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 21px; font-weight: 650; margin: 0; }
+  h2 { font-size: 16px; font-weight: 650; margin: 36px 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 16px; }
+  .note { color: var(--text-muted); font-size: 12px; margin-top: 8px; }
+  a { color: var(--series-1); }
+
+  header.page { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  nav.tabs { display: flex; gap: 2px; margin: 18px 0 6px; border-bottom: 1px solid var(--gridline); }
+  nav.tabs a {
+    padding: 7px 14px; color: var(--text-secondary); text-decoration: none;
+    border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0;
+    font-weight: 500;
+  }
+  nav.tabs a.active {
+    color: var(--text-primary); background: var(--surface-1);
+    border-color: var(--gridline); position: relative; top: 1px;
+  }
+  #theme-toggle {
+    border: 1px solid var(--border); background: var(--surface-1);
+    color: var(--text-secondary); border-radius: 6px; padding: 4px 10px;
+    font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap;
+  }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 8px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .label { color: var(--text-secondary); font-size: 12px; }
+  .tile .value { font-size: 26px; font-weight: 600; margin-top: 2px; }
+
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px 14px; margin-top: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; margin-top: 12px; }
+  .grid-2 .card { margin-top: 0; }
+  .card h3 { font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+  .card .csub { color: var(--text-muted); font-size: 12px; margin: 0 0 10px; }
+  svg text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg .tick { font-variant-numeric: tabular-nums; }
+  svg .clickable { cursor: pointer; }
+
+  details.tableview { margin-top: 8px; }
+  details.tableview summary { color: var(--text-muted); font-size: 12px; cursor: pointer; }
+  details.tableview table { border-collapse: collapse; margin-top: 8px; font-size: 12px; width: 100%; }
+  details.tableview th, details.tableview td { text-align: left; padding: 3px 12px 3px 0; border-bottom: 1px solid var(--gridline); }
+  details.tableview td.num, details.tableview th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18); max-width: 320px;
+  }
+  #tooltip .t-label { color: var(--text-secondary); }
+  #tooltip .t-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .sample { margin-top: 12px; }
+  .sample .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+  .sample .kind { font-weight: 650; }
+  .sample .src { color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { border: 1px solid var(--border); border-radius: 999px; padding: 1px 10px; font-size: 12px; color: var(--text-secondary); }
+  .sample details { margin-top: 10px; }
+  .sample summary, pre.yaml + .note { color: var(--text-muted); font-size: 12px; cursor: pointer; }
+  pre.yaml {
+    background: var(--page); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; overflow-x: auto; font-size: 12px; line-height: 1.45; margin: 8px 0 0;
+    max-height: 480px; overflow-y: auto;
+  }
+
+  /* ---------- explorer ---------- */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin-top: 16px;
+  }
+  .filters select, .filters input[type="search"] {
+    font: inherit; font-size: 13px; color: var(--text-primary);
+    background: var(--page); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .filters input[type="search"] { flex: 1 1 200px; min-width: 160px; }
+  .filters label.check { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+  .filters .clear { font-size: 12px; }
+
+  #status { color: var(--text-secondary); font-size: 13px; margin: 10px 2px; }
+  table.explorer { width: 100%; border-collapse: collapse; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13px; }
+  table.explorer th, table.explorer td { padding: 7px 10px; border-bottom: 1px solid var(--gridline); text-align: left; vertical-align: top; }
+  table.explorer th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; user-select: none; }
+  table.explorer th.sortable { cursor: pointer; }
+  table.explorer th.sorted { color: var(--text-primary); }
+  table.explorer td.num, table.explorer th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.explorer tr.row { cursor: pointer; }
+  table.explorer tr.row:hover { background: var(--wash); }
+  table.explorer tr.row.open { background: var(--wash); }
+  .pathcell .repo { font-weight: 550; }
+  .pathcell .path { color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+  td.detail { background: var(--page); padding: 14px 16px; }
+  .detail .actions { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .detail button {
+    font: inherit; font-size: 12px; color: var(--text-primary);
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 12px; cursor: pointer;
+  }
+  .detail .err { color: var(--text-secondary); font-size: 12px; }
+  .pager { display: flex; gap: 8px; align-items: center; margin: 14px 2px; }
+  .pager button {
+    font: inherit; font-size: 13px; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; cursor: pointer;
+  }
+  .pager button:disabled { color: var(--text-muted); cursor: default; }
+  .pager .where { color: var(--text-secondary); font-size: 13px; }
+  .hidden { display: none; }
+
+  footer { color: var(--text-muted); font-size: 12px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="page">
+    <div>
+      <h1>Kubernetes manifest corpus</h1>
+      <p class="sub" style="margin:2px 0 0">Deterministic labels over harvested workload manifests — generated from <code>manifests.sqlite</code>.</p>
+    </div>
+    <button id="theme-toggle" aria-label="Switch color theme">theme: auto</button>
+  </header>
+
+  <nav class="tabs">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#explore" data-view="explore">Explore</a>
+  </nav>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="view-overview">
+    <div class="kpis" id="kpis"></div>
+
+    <h2>Workloads by kind</h2>
+    <p class="sub">Label rows per workload kind; a file with several kinds counts once per kind. Click a bar to browse that kind.</p>
+    <div class="card"><div id="kinds"></div></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Controllers required</h3>
+        <p class="csub">Workloads that need an operator or controller installed before they can run.</p>
+        <div id="controllers"></div>
+      </div>
+      <div class="card">
+        <h3>Repository licenses</h3>
+        <p class="csub">Per scanned repository, as reported by GitHub.</p>
+        <div id="licenses"></div>
+      </div>
+    </div>
+
+    <h2>Resource requests</h2>
+    <p class="sub">Distribution of totals across workloads that state each request. Buckets double; the last bucket is open-ended.</p>
+    <div class="grid-2" id="hists"></div>
+    <p class="note" id="hist-note"></p>
+
+    <h2>Sample manifests</h2>
+    <p class="sub">One permissively-licensed example per kind, with the totals the parser extracted. Each is pinned to the commit it was read at.</p>
+    <div id="samples"></div>
+  </section>
+
+  <!-- ============ EXPLORE ============ -->
+  <section id="view-explore" class="hidden">
+    <div class="filters" id="filters">
+      <select id="f-kind" aria-label="Workload kind"></select>
+      <select id="f-ctrl" aria-label="Controller"></select>
+      <select id="f-lic" aria-label="License"></select>
+      <label class="check"><input type="checkbox" id="f-gpu"> GPUs only</label>
+      <input type="search" id="f-q" placeholder="Search repository or path…" aria-label="Search repository or path">
+      <a href="#explore" class="clear" id="f-clear">clear</a>
+    </div>
+    <div id="status"></div>
+    <table class="explorer" id="extable"></table>
+    <div class="pager">
+      <button id="pg-prev">‹ Prev</button>
+      <span class="where" id="pg-where"></span>
+      <button id="pg-next">Next ›</button>
+    </div>
+    <p class="note">Click a row for details and to load its manifest from GitHub at the pinned commit.
+      Shown location is the file's first-recorded occurrence; the count column says how many places the identical file appears.</p>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+<div id="tooltip" role="status"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = n => n.toLocaleString("en-US");
+const compact = n => n >= 10000 ? (n / 1000).toLocaleString("en-US", {maximumFractionDigits: 0}) + "K" : fmt(n);
+const pct = (n, total) => (100 * n / total).toFixed(1) + "%";
+
+/* ================= tooltip ================= */
+const tip = document.getElementById("tooltip");
+function showTip(evt, label, value, share) {
+  tip.innerHTML = "";
+  const l = document.createElement("div"); l.className = "t-label"; l.textContent = label;
+  const v = document.createElement("div"); v.className = "t-value";
+  v.textContent = fmt(value) + (share ? " · " + share : "");
+  tip.append(l, v);
+  tip.style.display = "block";
+  moveTip(evt);
+}
+function moveTip(evt) {
+  const pad = 14, r = tip.getBoundingClientRect();
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = evt.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = evt.clientY - r.height - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+/* ================= svg helpers ================= */
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  const n = document.createElementNS(SVGNS, name);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function barPath(x, y, w, h, horizontal) {
+  const r = Math.min(4, horizontal ? w : h, horizontal ? h / 2 : w / 2);
+  if (horizontal)
+    return `M${x},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${h - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(w - r)} Z`;
+  return `M${x},${y + h} v${-(h - r)} a${r},${r} 0 0 1 ${r},${-r} h${w - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${h - r} Z`;
+}
+
+/* ================= ranked horizontal bars ================= */
+function rankedBars(container, rows, unitNoun, onClick) {
+  container.innerHTML = "";
+  const total = rows.reduce((s, r) => s + r.value, 0);
+  const width = container.clientWidth || 600;
+  const row = 26, barH = 16, nameW = Math.min(240, width * 0.38), valueW = 56;
+  const height = rows.length * row;
+  const svg = el("svg", {width, height, viewBox: `0 0 ${width} ${height}`, role: "img"}, null);
+  svg.setAttribute("aria-label", `${unitNoun} by category, ranked`);
+  const max = Math.max(...rows.map(r => r.value));
+  const plotW = width - nameW - valueW - 12;
+  rows.forEach((r, i) => {
+    const y = i * row, w = Math.max(2, plotW * r.value / max);
+    el("text", {x: nameW - 8, y: y + row / 2 + 3.5, "text-anchor": "end",
+      fill: css("--text-secondary")}, svg).textContent = r.label;
+    el("path", {d: barPath(nameW, y + (row - barH) / 2, w, barH, true), fill: css("--series-1")}, svg);
+    el("text", {x: nameW + w + 6, y: y + row / 2 + 3.5,
+      fill: css("--text-primary"), class: "tick"}, svg).textContent = compact(r.value);
+    const hit = el("rect", {x: 0, y, width, height: row, fill: "transparent",
+      class: onClick ? "clickable" : ""}, svg);
+    hit.addEventListener("mousemove", e => showTip(e, r.label, r.value, pct(r.value, total)));
+    hit.addEventListener("mouseleave", hideTip);
+    if (onClick) hit.addEventListener("click", () => { hideTip(); onClick(r); });
+  });
+  container.appendChild(svg);
+  container.appendChild(tableView([unitNoun, "count", "share"],
+    rows.map(r => [r.label, fmt(r.value), pct(r.value, total)])));
+}
+
+/* ================= histogram columns ================= */
+function histogram(container, hist) {
+  const card = document.createElement("div"); card.className = "card";
+  const h3 = document.createElement("h3"); h3.textContent = hist.title;
+  const sub = document.createElement("p"); sub.className = "csub";
+  sub.textContent = `${fmt(hist.n)} workloads state this request (${hist.unit})`;
+  const holder = document.createElement("div");
+  card.append(h3, sub, holder);
+  container.appendChild(card);
+
+  const bars = hist.bars, width = holder.clientWidth || card.clientWidth - 40 || 480;
+  const mT = 14, mB = 30, mL = 42, mR = 8, height = 200;
+  const plotW = width - mL - mR, plotH = height - mT - mB;
+  const svg = el("svg", {width, height, viewBox: `0 0 ${width} ${height}`, role: "img"}, null);
+  svg.setAttribute("aria-label", hist.title + " histogram");
+  const max = Math.max(...bars.map(b => b.value), 1);
+  const niceMax = (() => {
+    const p = Math.pow(10, Math.floor(Math.log10(max)) - 1);
+    return Math.ceil(max / p) * p;
+  })();
+  for (const frac of [0, 0.5, 1]) {
+    const v = niceMax * frac, y = mT + plotH - plotH * frac;
+    el("line", {x1: mL, x2: width - mR, y1: y, y2: y,
+      stroke: frac === 0 ? css("--baseline") : css("--gridline"), "stroke-width": 1}, svg);
+    el("text", {x: mL - 6, y: y + 4, "text-anchor": "end",
+      fill: css("--text-muted"), class: "tick"}, svg).textContent = compact(v);
+  }
+  const band = plotW / bars.length, barW = Math.min(24, band - 2);
+  const total = bars.reduce((s, b) => s + b.value, 0);
+  const peak = bars.reduce((a, b, i) => bars[a].value >= b.value ? a : i, 0);
+  bars.forEach((b, i) => {
+    const x = mL + i * band + (band - barW) / 2;
+    const h = plotH * b.value / niceMax;
+    const y = mT + plotH - h;
+    if (b.value > 0)
+      el("path", {d: barPath(x, y, barW, Math.max(h, 1), false), fill: css("--series-1")}, svg);
+    if (i === peak)  // label the extreme only; axis and tooltip carry the rest
+      el("text", {x: x + barW / 2, y: y - 4, "text-anchor": "middle",
+        fill: css("--text-primary"), class: "tick"}, svg).textContent = compact(b.value);
+    if (i % 2 === 0 || bars.length <= 8)
+      el("text", {x: x + barW / 2, y: mT + plotH + 14, "text-anchor": "middle",
+        fill: css("--text-muted")}, svg).textContent = b.label;
+    const hit = el("rect", {x: mL + i * band, y: mT, width: band, height: plotH + mB, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", e => showTip(e, `${b.label} ${hist.unit}`, b.value, pct(b.value, total)));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  holder.appendChild(svg);
+  card.appendChild(tableView([hist.unit, "count", "share"],
+    bars.map(b => [b.label, fmt(b.value), pct(b.value, total)])));
+}
+
+function tableView(headers, body) {
+  const d = document.createElement("details"); d.className = "tableview";
+  const s = document.createElement("summary"); s.textContent = "Table view"; d.appendChild(s);
+  const t = document.createElement("table");
+  const tr = document.createElement("tr");
+  headers.forEach((h, i) => {
+    const th = document.createElement("th"); th.textContent = h;
+    if (i > 0) th.className = "num";
+    tr.appendChild(th);
+  });
+  t.appendChild(tr);
+  for (const cells of body) {
+    const r = document.createElement("tr");
+    cells.forEach((c, i) => {
+      const td = document.createElement("td"); td.textContent = c;
+      if (i > 0) td.className = "num";
+      r.appendChild(td);
+    });
+    t.appendChild(r);
+  }
+  d.appendChild(t);
+  return d;
+}
+
+/* ================= overview sections ================= */
+function renderKpis() {
+  const h = DATA.headline, box = document.getElementById("kpis");
+  box.innerHTML = "";
+  for (const [label, value] of [
+    ["Manifest files", h.blobs], ["Repositories", h.repos],
+    ["Workload labels", h.labels], ["Workload kinds", h.kinds],
+    ["Occurrences", h.occurrences], ["GPU manifests", h.gpu_blobs],
+  ]) {
+    const t = document.createElement("div"); t.className = "tile";
+    const l = document.createElement("div"); l.className = "label"; l.textContent = label;
+    const v = document.createElement("div"); v.className = "value"; v.textContent = fmt(value);
+    t.append(l, v); box.appendChild(t);
+  }
+}
+
+function kindChartRows(top = 15) {
+  const rows = DATA.kinds.slice(0, top).map(k => ({...k}));
+  const tail = DATA.kinds.slice(top);
+  if (tail.length)
+    rows.push({label: `Other (${tail.length} kinds)`,
+               value: tail.reduce((s, k) => s + k.value, 0)});
+  return rows;
+}
+
+function renderSamples() {
+  const box = document.getElementById("samples");
+  box.innerHTML = "";
+  for (const s of DATA.samples) {
+    const card = document.createElement("div"); card.className = "card sample";
+    const meta = document.createElement("div"); meta.className = "meta";
+    const kind = document.createElement("span"); kind.className = "kind"; kind.textContent = s.kind;
+    const src = document.createElement("span"); src.className = "src";
+    src.textContent = `${s.repo} @ ${s.commit.slice(0, 7)} — ${s.path} · ${s.license}`;
+    meta.append(kind, src);
+    const chips = document.createElement("div"); chips.className = "chips";
+    const t = s.totals;
+    for (const f of [
+      t.pods != null && `${t.pods} pod${t.pods === 1 ? "" : "s"}`,
+      t.cpu_cores != null && `${t.cpu_cores} cores`,
+      t.memory_gb != null && `${t.memory_gb} GiB`,
+      t.gpus != null && `${t.gpus} GPU${t.gpus === 1 ? "" : "s"}`,
+      (t.controllers || []).length && `controller: ${t.controllers.join(", ")}`,
+      t.images_public != null && (t.images_public ? "public images" : "private images"),
+    ].filter(Boolean)) {
+      const c = document.createElement("span"); c.className = "chip"; c.textContent = f;
+      chips.appendChild(c);
+    }
+    const det = document.createElement("details");
+    const sum = document.createElement("summary");
+    sum.textContent = `View manifest (${fmt(s.content.length)} bytes)`;
+    const pre = document.createElement("pre"); pre.className = "yaml";
+    const code = document.createElement("code"); code.textContent = s.content;
+    pre.appendChild(code); det.append(sum, pre);
+    card.append(meta, chips, det);
+    box.appendChild(card);
+  }
+}
+
+function renderCharts() {
+  rankedBars(document.getElementById("kinds"), kindChartRows(), "Workload labels",
+    r => { if (r.slug) location.hash = "#explore?kind=" + encodeURIComponent(r.slug); });
+  rankedBars(document.getElementById("controllers"), DATA.controllers, "Workloads");
+  rankedBars(document.getElementById("licenses"), DATA.licenses, "Repositories");
+  const hists = document.getElementById("hists");
+  hists.innerHTML = "";
+  for (const h of DATA.histograms) histogram(hists, h);
+  const dropped = DATA.histograms.reduce((s, h) => s + h.dropped, 0);
+  document.getElementById("hist-note").textContent = dropped
+    ? `${fmt(dropped)} non-positive values (parser artifacts in unusual manifests) are excluded from the histograms.`
+    : "";
+}
+
+/* ================= explorer ================= */
+const COLS = [
+  {key: "kind", label: "Kind"},
+  {key: "where", label: "Repository / path"},
+  {key: "pods", label: "Pods", num: true, sortable: true},
+  {key: "cpu", label: "Cores", num: true, sortable: true},
+  {key: "mem", label: "GiB", num: true, sortable: true},
+  {key: "gpus", label: "GPUs", num: true, sortable: true},
+  {key: "ctrl", label: "Controller"},
+  {key: "lic", label: "License"},
+  {key: "occ", label: "Copies", num: true, sortable: true},
+];
+const PAGE = 50;
+const shardCache = new Map();   // slug -> Promise<rows>
+let state = {view: "overview", kind: "", ctrl: "", lic: "", gpu: false, q: "", sort: "", dir: -1, page: 0};
+let loadedRows = [];            // rows for the current kind selection
+let openSha = null;
+
+function loadShard(meta) {
+  if (!shardCache.has(meta.slug)) {
+    shardCache.set(meta.slug, fetch(meta.file).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(s => s.rows.map(r => ({
+      sha: r[0], kind: s.kind, repo: s.repos[r[1]], path: r[2], commit: r[3],
+      lic: s.licenses[r[4]], ctrl: s.controllers[r[5]], occ: r[6],
+      pods: r[7], cpu: r[8], mem: r[9], gpus: r[10],
+    }))).catch(err => { shardCache.delete(meta.slug); throw err; }));
+  }
+  return shardCache.get(meta.slug);
+}
+
+async function loadRows() {
+  const status = document.getElementById("status");
+  const wanted = state.kind
+    ? DATA.shards.filter(s => s.slug === state.kind)
+    : DATA.shards;
+  const rows = [];
+  let done = 0;
+  try {
+    await Promise.all(wanted.map(m => loadShard(m).then(r => {
+      rows.push(...r);
+      status.textContent = `Loading metadata… ${++done}/${wanted.length}`;
+    })));
+  } catch (e) {
+    status.textContent = location.protocol === "file:"
+      ? "Could not load data shards — browsers block fetch() from file:. Serve the site instead: python3 -m http.server --directory docs"
+      : `Could not load data shards (${e.message}).`;
+    loadedRows = [];
+    renderTable();
+    return;
+  }
+  loadedRows = rows;
+  renderTable();
+}
+
+function filteredRows() {
+  const q = state.q.toLowerCase();
+  let rows = loadedRows.filter(r =>
+    (!state.ctrl || r.ctrl === state.ctrl) &&
+    (!state.lic || r.lic === state.lic) &&
+    (!state.gpu || (r.gpus || 0) > 0) &&
+    (!q || r.repo.toLowerCase().includes(q) || r.path.toLowerCase().includes(q)));
+  if (state.sort)
+    rows = rows.slice().sort((a, b) =>
+      state.dir * (((a[state.sort] ?? -Infinity)) - ((b[state.sort] ?? -Infinity))));
+  return rows;
+}
+
+function fillSelect(sel, values, current, allLabel) {
+  sel.innerHTML = "";
+  const opt = (v, label) => {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = label;
+    if (v === current) o.selected = true;
+    sel.appendChild(o);
+  };
+  opt("", allLabel);
+  for (const v of values) opt(v.value ?? v, v.label ?? v);
+}
+
+function refreshFilterOptions() {
+  fillSelect(document.getElementById("f-kind"),
+    DATA.shards.map(s => ({value: s.slug, label: `${s.kind} (${compact(s.rows)})`})),
+    state.kind, "All kinds");
+  const ctrls = [...new Set(loadedRows.map(r => r.ctrl).filter(Boolean))].sort();
+  fillSelect(document.getElementById("f-ctrl"), ctrls, state.ctrl, "Any controller");
+  const lics = [...new Set(loadedRows.map(r => r.lic))].sort();
+  fillSelect(document.getElementById("f-lic"), lics, state.lic, "Any license");
+  document.getElementById("f-gpu").checked = state.gpu;
+  const q = document.getElementById("f-q");
+  if (q.value !== state.q) q.value = state.q;
+}
+
+function renderTable() {
+  refreshFilterOptions();
+  const rows = filteredRows();
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const slice = rows.slice(state.page * PAGE, (state.page + 1) * PAGE);
+
+  document.getElementById("status").textContent =
+    `${fmt(rows.length)} workload${rows.length === 1 ? "" : "s"} match` +
+    (rows.length !== loadedRows.length ? ` (of ${fmt(loadedRows.length)} loaded)` : "");
+
+  const table = document.getElementById("extable");
+  table.innerHTML = "";
+  const thead = document.createElement("tr");
+  for (const c of COLS) {
+    const th = document.createElement("th");
+    th.textContent = c.label + (state.sort === c.key ? (state.dir < 0 ? " ↓" : " ↑") : "");
+    if (c.num) th.classList.add("num");
+    if (c.sortable) {
+      th.classList.add("sortable");
+      if (state.sort === c.key) th.classList.add("sorted");
+      th.addEventListener("click", () => {
+        if (state.sort === c.key) state.dir = -state.dir;
+        else { state.sort = c.key; state.dir = -1; }
+        state.page = 0; pushState(); renderTable();
+      });
+    }
+    thead.appendChild(th);
+  }
+  table.appendChild(thead);
+
+  for (const r of slice) {
+    const tr = document.createElement("tr");
+    tr.className = "row" + (openSha === r.sha ? " open" : "");
+    const cells = [
+      r.kind,
+      null,  // repo/path cell built below
+      r.pods, r.cpu, r.mem, r.gpus, r.ctrl || "—", r.lic, r.occ,
+    ];
+    cells.forEach((v, i) => {
+      const td = document.createElement("td");
+      if (i === 1) {
+        td.className = "pathcell";
+        const a = document.createElement("div"); a.className = "repo"; a.textContent = r.repo;
+        const b = document.createElement("div"); b.className = "path"; b.textContent = r.path;
+        td.append(a, b);
+      } else if (COLS[i].num) {
+        td.className = "num";
+        td.textContent = v == null ? "—" : fmt(v);
+      } else td.textContent = v;
+      tr.appendChild(td);
+    });
+    tr.addEventListener("click", () => {
+      openSha = openSha === r.sha ? null : r.sha;
+      renderTable();
+    });
+    table.appendChild(tr);
+    if (openSha === r.sha) table.appendChild(detailRow(r));
+  }
+
+  const prev = document.getElementById("pg-prev"), next = document.getElementById("pg-next");
+  prev.disabled = state.page === 0;
+  next.disabled = state.page >= pages - 1;
+  prev.onclick = () => { state.page--; pushState(); renderTable(); scrollTo({top: 0}); };
+  next.onclick = () => { state.page++; pushState(); renderTable(); scrollTo({top: 0}); };
+  document.getElementById("pg-where").textContent =
+    rows.length ? `page ${state.page + 1} of ${fmt(pages)}` : "";
+}
+
+function detailRow(r) {
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.colSpan = COLS.length; td.className = "detail";
+  const info = document.createElement("div");
+  info.className = "src";
+  info.textContent = `blob ${r.sha} · ${r.repo} @ ${r.commit} — ${r.path}` +
+    (r.occ > 1 ? ` · identical file at ${fmt(r.occ)} locations` : "");
+  const actions = document.createElement("div"); actions.className = "actions";
+  const gh = document.createElement("a");
+  gh.href = `https://github.com/${r.repo}/blob/${r.commit}/${encodePath(r.path)}`;
+  gh.target = "_blank"; gh.rel = "noopener";
+  gh.textContent = "View on GitHub";
+  const load = document.createElement("button");
+  load.textContent = "Load manifest";
+  const out = document.createElement("div");
+  load.addEventListener("click", async e => {
+    e.stopPropagation();
+    load.disabled = true; load.textContent = "Loading…";
+    const url = `https://raw.githubusercontent.com/${r.repo}/${r.commit}/${encodePath(r.path)}`;
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const text = await resp.text();
+      const pre = document.createElement("pre"); pre.className = "yaml";
+      const code = document.createElement("code"); code.textContent = text;
+      pre.appendChild(code);
+      out.innerHTML = ""; out.appendChild(pre);
+      load.textContent = "Loaded";
+    } catch (err) {
+      out.innerHTML = "";
+      const msg = document.createElement("div"); msg.className = "err";
+      msg.textContent = `Could not fetch from GitHub (${err.message}) — the repository may have moved; try the GitHub link.`;
+      out.appendChild(msg);
+      load.disabled = false; load.textContent = "Load manifest";
+    }
+  });
+  actions.append(gh, load);
+  td.append(info, actions, out);
+  tr.appendChild(td);
+  tr.addEventListener("click", e => e.stopPropagation());
+  return tr;
+}
+
+const encodePath = p => p.split("/").map(encodeURIComponent).join("/");
+
+/* ================= routing & state ================= */
+function parseHash() {
+  const h = location.hash.slice(1) || "overview";
+  const [view, query] = h.split("?");
+  const p = new URLSearchParams(query || "");
+  state = {
+    view: view === "explore" ? "explore" : "overview",
+    kind: p.get("kind") || "", ctrl: p.get("ctrl") || "", lic: p.get("lic") || "",
+    gpu: p.get("gpu") === "1", q: p.get("q") || "",
+    sort: p.get("sort") || "", dir: p.get("dir") === "1" ? 1 : -1,
+    page: Math.max(0, parseInt(p.get("page") || "0", 10) || 0),
+  };
+}
+function pushState() {
+  if (state.view !== "explore") { history.replaceState(null, "", "#overview"); return; }
+  const p = new URLSearchParams();
+  if (state.kind) p.set("kind", state.kind);
+  if (state.ctrl) p.set("ctrl", state.ctrl);
+  if (state.lic) p.set("lic", state.lic);
+  if (state.gpu) p.set("gpu", "1");
+  if (state.q) p.set("q", state.q);
+  if (state.sort) { p.set("sort", state.sort); if (state.dir > 0) p.set("dir", "1"); }
+  if (state.page) p.set("page", String(state.page));
+  const qs = p.toString();
+  history.replaceState(null, "", "#explore" + (qs ? "?" + qs : ""));
+}
+function showView() {
+  document.getElementById("view-overview").classList.toggle("hidden", state.view !== "overview");
+  document.getElementById("view-explore").classList.toggle("hidden", state.view !== "explore");
+  for (const a of document.querySelectorAll("nav.tabs a"))
+    a.classList.toggle("active", a.dataset.view === state.view);
+  if (state.view === "explore") loadRows();
+}
+addEventListener("hashchange", () => { parseHash(); showView(); });
+
+/* filter events */
+document.getElementById("f-kind").addEventListener("change", e => {
+  state.kind = e.target.value; state.page = 0; openSha = null; pushState(); loadRows();
+});
+document.getElementById("f-ctrl").addEventListener("change", e => {
+  state.ctrl = e.target.value; state.page = 0; pushState(); renderTable();
+});
+document.getElementById("f-lic").addEventListener("change", e => {
+  state.lic = e.target.value; state.page = 0; pushState(); renderTable();
+});
+document.getElementById("f-gpu").addEventListener("change", e => {
+  state.gpu = e.target.checked; state.page = 0; pushState(); renderTable();
+});
+let qTimer;
+document.getElementById("f-q").addEventListener("input", e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    state.q = e.target.value; state.page = 0; pushState(); renderTable();
+  }, 200);
+});
+
+/* ================= theme ================= */
+const toggle = document.getElementById("theme-toggle");
+const modes = ["auto", "light", "dark"];
+let mode = localStorage.getItem("report-theme") || "auto";
+function applyTheme(rerender) {
+  if (mode === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = mode;
+  toggle.textContent = "theme: " + mode;
+  localStorage.setItem("report-theme", mode);
+  if (rerender) renderCharts();
+}
+toggle.addEventListener("click", () => {
+  mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+  applyTheme(true);
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if (mode === "auto") renderCharts();
+});
+let resizeTimer;
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer); resizeTimer = setTimeout(renderCharts, 150);
+});
+
+/* ================= boot ================= */
+document.getElementById("foot").textContent =
+  "Generated by docs/generate.py from manifests.sqlite. Hard labels only — " +
+  "deterministic parser output; no model labels are included. Manifest text is " +
+  "fetched from GitHub at the pinned commit and is not stored by this site.";
+applyTheme(false);
+renderKpis();
+renderCharts();
+renderSamples();
+parseHash();
+showView();
+</script>
+</body>
+</html>

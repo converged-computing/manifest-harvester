@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes manifest corpus</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page:           #f9f9f7;
+    --surface-1:      #fcfcfb;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --gridline:       #e1e0d9;
+    --baseline:       #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #2a78d6;
+    --wash:           rgba(42,120,214,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page:           #0d0d0d;
+      --surface-1:      #1a1a19;
+      --text-primary:   #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --gridline:       #2c2c2a;
+      --baseline:       #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #3987e5;
+      --wash:           rgba(57,135,229,0.12);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:           #0d0d0d;
+    --surface-1:      #1a1a19;
+    --text-primary:   #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --gridline:       #2c2c2a;
+    --baseline:       #383835;
+    --border:         rgba(255,255,255,0.10);
+    --series-1:       #3987e5;
+    --wash:           rgba(57,135,229,0.12);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--text-primary);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1160px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 21px; font-weight: 650; margin: 0; }
+  h2 { font-size: 16px; font-weight: 650; margin: 36px 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 16px; }
+  .note { color: var(--text-muted); font-size: 12px; margin-top: 8px; }
+  a { color: var(--series-1); }
+
+  header.page { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  nav.tabs { display: flex; gap: 2px; margin: 18px 0 6px; border-bottom: 1px solid var(--gridline); }
+  nav.tabs a {
+    padding: 7px 14px; color: var(--text-secondary); text-decoration: none;
+    border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0;
+    font-weight: 500;
+  }
+  nav.tabs a.active {
+    color: var(--text-primary); background: var(--surface-1);
+    border-color: var(--gridline); position: relative; top: 1px;
+  }
+  #theme-toggle {
+    border: 1px solid var(--border); background: var(--surface-1);
+    color: var(--text-secondary); border-radius: 6px; padding: 4px 10px;
+    font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap;
+  }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 8px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .label { color: var(--text-secondary); font-size: 12px; }
+  .tile .value { font-size: 26px; font-weight: 600; margin-top: 2px; }
+
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px 14px; margin-top: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; margin-top: 12px; }
+  .grid-2 .card { margin-top: 0; }
+  .card h3 { font-size: 14px; font-weight: 650; margin: 0 0 2px; }
+  .card .csub { color: var(--text-muted); font-size: 12px; margin: 0 0 10px; }
+  svg text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg .tick { font-variant-numeric: tabular-nums; }
+  svg .clickable { cursor: pointer; }
+
+  details.tableview { margin-top: 8px; }
+  details.tableview summary { color: var(--text-muted); font-size: 12px; cursor: pointer; }
+  details.tableview table { border-collapse: collapse; margin-top: 8px; font-size: 12px; width: 100%; }
+  details.tableview th, details.tableview td { text-align: left; padding: 3px 12px 3px 0; border-bottom: 1px solid var(--gridline); }
+  details.tableview td.num, details.tableview th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18); max-width: 320px;
+  }
+  #tooltip .t-label { color: var(--text-secondary); }
+  #tooltip .t-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .sample { margin-top: 12px; }
+  .sample .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+  .sample .kind { font-weight: 650; }
+  .sample .src { color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { border: 1px solid var(--border); border-radius: 999px; padding: 1px 10px; font-size: 12px; color: var(--text-secondary); }
+  .sample details { margin-top: 10px; }
+  .sample summary, pre.yaml + .note { color: var(--text-muted); font-size: 12px; cursor: pointer; }
+  pre.yaml {
+    background: var(--page); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; overflow-x: auto; font-size: 12px; line-height: 1.45; margin: 8px 0 0;
+    max-height: 480px; overflow-y: auto;
+  }
+
+  /* ---------- explorer ---------- */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin-top: 16px;
+  }
+  .filters select, .filters input[type="search"] {
+    font: inherit; font-size: 13px; color: var(--text-primary);
+    background: var(--page); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 8px;
+  }
+  .filters input[type="search"] { flex: 1 1 200px; min-width: 160px; }
+  .filters label.check { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+  .filters .clear { font-size: 12px; }
+
+  #status { color: var(--text-secondary); font-size: 13px; margin: 10px 2px; }
+  table.explorer { width: 100%; border-collapse: collapse; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13px; }
+  table.explorer th, table.explorer td { padding: 7px 10px; border-bottom: 1px solid var(--gridline); text-align: left; vertical-align: top; }
+  table.explorer th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; user-select: none; }
+  table.explorer th.sortable { cursor: pointer; }
+  table.explorer th.sorted { color: var(--text-primary); }
+  table.explorer td.num, table.explorer th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.explorer tr.row { cursor: pointer; }
+  table.explorer tr.row:hover { background: var(--wash); }
+  table.explorer tr.row.open { background: var(--wash); }
+  .pathcell .repo { font-weight: 550; }
+  .pathcell .path { color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+  td.detail { background: var(--page); padding: 14px 16px; }
+  .detail .actions { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .detail button {
+    font: inherit; font-size: 12px; color: var(--text-primary);
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 12px; cursor: pointer;
+  }
+  .detail .err { color: var(--text-secondary); font-size: 12px; }
+  .pager { display: flex; gap: 8px; align-items: center; margin: 14px 2px; }
+  .pager button {
+    font: inherit; font-size: 13px; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; cursor: pointer;
+  }
+  .pager button:disabled { color: var(--text-muted); cursor: default; }
+  .pager .where { color: var(--text-secondary); font-size: 13px; }
+  .hidden { display: none; }
+
+  footer { color: var(--text-muted); font-size: 12px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="page">
+    <div>
+      <h1>Kubernetes manifest corpus</h1>
+      <p class="sub" style="margin:2px 0 0">Deterministic labels over harvested workload manifests — generated from <code>manifests.sqlite</code>.</p>
+    </div>
+    <button id="theme-toggle" aria-label="Switch color theme">theme: auto</button>
+  </header>
+
+  <nav class="tabs">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#explore" data-view="explore">Explore</a>
+  </nav>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="view-overview">
+    <div class="kpis" id="kpis"></div>
+
+    <h2>Workloads by kind</h2>
+    <p class="sub">Label rows per workload kind; a file with several kinds counts once per kind. Click a bar to browse that kind.</p>
+    <div class="card"><div id="kinds"></div></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Controllers required</h3>
+        <p class="csub">Workloads that need an operator or controller installed before they can run.</p>
+        <div id="controllers"></div>
+      </div>
+      <div class="card">
+        <h3>Repository licenses</h3>
+        <p class="csub">Per scanned repository, as reported by GitHub.</p>
+        <div id="licenses"></div>
+      </div>
+    </div>
+
+    <h2>Resource requests</h2>
+    <p class="sub">Distribution of totals across workloads that state each request. Buckets double; the last bucket is open-ended.</p>
+    <div class="grid-2" id="hists"></div>
+    <p class="note" id="hist-note"></p>
+
+    <h2>Sample manifests</h2>
+    <p class="sub">One permissively-licensed example per kind, with the totals the parser extracted. Each is pinned to the commit it was read at.</p>
+    <div id="samples"></div>
+  </section>
+
+  <!-- ============ EXPLORE ============ -->
+  <section id="view-explore" class="hidden">
+    <div class="filters" id="filters">
+      <select id="f-kind" aria-label="Workload kind"></select>
+      <select id="f-ctrl" aria-label="Controller"></select>
+      <select id="f-lic" aria-label="License"></select>
+      <label class="check"><input type="checkbox" id="f-gpu"> GPUs only</label>
+      <input type="search" id="f-q" placeholder="Search repository or path…" aria-label="Search repository or path">
+      <a href="#explore" class="clear" id="f-clear">clear</a>
+    </div>
+    <div id="status"></div>
+    <table class="explorer" id="extable"></table>
+    <div class="pager">
+      <button id="pg-prev">‹ Prev</button>
+      <span class="where" id="pg-where"></span>
+      <button id="pg-next">Next ›</button>
+    </div>
+    <p class="note">Click a row for details and to load its manifest from GitHub at the pinned commit.
+      Shown location is the file's first-recorded occurrence; the count column says how many places the identical file appears.</p>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+<div id="tooltip" role="status"></div>
+
+<script>
+const DATA = {"headline": {"blobs": 71358, "repos": 5211, "labels": 78412, "kinds": 27, "occurrences": 125488, "gpu_blobs": 6389}, "kinds": [{"label": "apps/Deployment", "value": 33461, "slug": "apps-deployment"}, {"label": "core/Pod", "value": 11828, "slug": "core-pod"}, {"label": "batch/Job", "value": 8745, "slug": "batch-job"}, {"label": "apps/StatefulSet", "value": 6125, "slug": "apps-statefulset"}, {"label": "argoproj.io/Workflow", "value": 3435, "slug": "argoproj-io-workflow"}, {"label": "apps/DaemonSet", "value": 2755, "slug": "apps-daemonset"}, {"label": "batch/CronJob", "value": 1728, "slug": "batch-cronjob"}, {"label": "ray.io/RayCluster", "value": 1548, "slug": "ray-io-raycluster"}, {"label": "argoproj.io/WorkflowTemplate", "value": 1401, "slug": "argoproj-io-workflowtemplate"}, {"label": "flux-framework.org/MiniCluster", "value": 1361, "slug": "flux-framework-org-minicluster"}, {"label": "serving.kserve.io/InferenceService", "value": 1332, "slug": "serving-kserve-io-inferenceservice"}, {"label": "sparkoperator.k8s.io/SparkApplication", "value": 1125, "slug": "sparkoperator-k8s-io-sparkapplication"}, {"label": "kubeflow.org/MPIJob", "value": 594, "slug": "kubeflow-org-mpijob"}, {"label": "kubeflow.org/PyTorchJob", "value": 512, "slug": "kubeflow-org-pytorchjob"}, {"label": "jobset.x-k8s.io/JobSet", "value": 482, "slug": "jobset-x-k8s-io-jobset"}, {"label": "ray.io/RayJob", "value": 455, "slug": "ray-io-rayjob"}, {"label": "batch.volcano.sh/Job", "value": 344, "slug": "batch-volcano-sh-job"}, {"label": "ray.io/RayService", "value": 289, "slug": "ray-io-rayservice"}, {"label": "leaderworkerset.x-k8s.io/LeaderWorkerSet", "value": 265, "slug": "leaderworkerset-x-k8s-io-leaderworkerset"}, {"label": "kubeflow.org/TFJob", "value": 206, "slug": "kubeflow-org-tfjob"}, {"label": "argoproj.io/CronWorkflow", "value": 187, "slug": "argoproj-io-cronworkflow"}, {"label": "trainer.kubeflow.org/TrainJob", "value": 147, "slug": "trainer-kubeflow-org-trainjob"}, {"label": "kubernetes.dask.org/DaskCluster", "value": 34, "slug": "kubernetes-dask-org-daskcluster"}, {"label": "kubeflow.org/XGBoostJob", "value": 34, "slug": "kubeflow-org-xgboostjob"}, {"label": "kubeflow.org/JAXJob", "value": 9, "slug": "kubeflow-org-jaxjob"}, {"label": "kubeflow.org/PaddleJob", "value": 7, "slug": "kubeflow-org-paddlejob"}, {"label": "kubernetes.dask.org/DaskJob", "value": 3, "slug": "kubernetes-dask-org-daskjob"}], "licenses": [{"label": "none detected", "value": 2764}, {"label": "Apache-2.0", "value": 1286}, {"label": "MIT", "value": 715}, {"label": "NOASSERTION", "value": 180}, {"label": "GPL-3.0", "value": 82}, {"label": "MIT-0", "value": 47}, {"label": "BSD-3-Clause", "value": 43}, {"label": "AGPL-3.0", "value": 31}, {"label": "CC-BY-4.0", "value": 21}, {"label": "CC0-1.0", "value": 8}, {"label": "GPL-2.0", "value": 5}, {"label": "UPL-1.0", "value": 4}, {"label": "Other", "value": 25}], "controllers": [{"label": "argo-workflows", "value": 5023}, {"label": "kuberay", "value": 2292}, {"label": "training-operator", "value": 1362}, {"label": "flux-operator", "value": 1361}, {"label": "kserve", "value": 1332}, {"label": "spark-operator", "value": 1125}, {"label": "jobset", "value": 482}, {"label": "volcano", "value": 344}, {"label": "lws", "value": 265}, {"label": "kubeflow-trainer", "value": 147}, {"label": "dask-operator", "value": 37}], "histograms": [{"title": "CPU cores requested", "unit": "cores", "bars": [{"label": "\u22640.25", "value": 11122}, {"label": "0.25\u20130.5", "value": 3137}, {"label": "0.5\u20131", "value": 2766}, {"label": "1\u20132", "value": 2805}, {"label": "2\u20134", "value": 2917}, {"label": "4\u20138", "value": 1904}, {"label": "8\u201316", "value": 1510}, {"label": "16\u201332", "value": 801}, {"label": "32\u201364", "value": 368}, {"label": "64\u2013128", "value": 249}, {"label": "128\u2013256", "value": 143}, {"label": ">256", "value": 257}], "dropped": 382, "n": 28361}, {"title": "Memory requested", "unit": "GiB", "bars": [{"label": "\u22640.25", "value": 9813}, {"label": "0.25\u20130.5", "value": 2929}, {"label": "0.5\u20131", "value": 2532}, {"label": "1\u20132", "value": 2337}, {"label": "2\u20134", "value": 1868}, {"label": "4\u20138", "value": 1627}, {"label": "8\u201316", "value": 1596}, {"label": "16\u201332", "value": 1894}, {"label": "32\u201364", "value": 996}, {"label": "64\u2013128", "value": 747}, {"label": "128\u2013256", "value": 361}, {"label": "256\u2013512", "value": 271}, {"label": ">512", "value": 602}], "dropped": 363, "n": 27936}, {"title": "GPUs requested", "unit": "GPUs", "bars": [{"label": "\u22641", "value": 2681}, {"label": "1\u20132", "value": 953}, {"label": "2\u20134", "value": 1020}, {"label": "4\u20138", "value": 726}, {"label": "8\u201316", "value": 538}, {"label": "16\u201332", "value": 143}, {"label": "32\u201364", "value": 188}, {"label": "64\u2013128", "value": 101}, {"label": "128\u2013256", "value": 48}, {"label": ">256", "value": 19}], "dropped": 0, "n": 6417}, {"title": "Pods at once", "unit": "pods", "bars": [{"label": "\u22641", "value": 46276}, {"label": "1\u20132", "value": 9187}, {"label": "2\u20134", "value": 9599}, {"label": "4\u20138", "value": 3144}, {"label": "8\u201316", "value": 1226}, {"label": "16\u201332", "value": 441}, {"label": "32\u201364", "value": 168}, {"label": "64\u2013128", "value": 71}, {"label": "128\u2013256", "value": 49}, {"label": ">256", "value": 35}], "dropped": 407, "n": 70603}], "samples": [{"kind": "flux-framework.org/MiniCluster", "blob_sha": "4f282e844d2ef9ede8650254f036b970d6435efb", "repo": "converged-computing/performance-study", "commit": "069c2618dae3421c8e41406084f8be919288f46c", "path": "experiments/azure/aks/gpu/size32/crd/amg2023.yaml", "license": "MIT", "totals": {"workloads": 1, "pods": 32, "cpu_cores": null, "memory_gb": null, "gpus": 256, "images": ["ghcr.io/converged-computing/metric-amg2023:azure-hpc-gpu-ubuntu2204"], "images_public": true, "undefined_refs": 0, "controllers": ["flux-operator"], "requests_set": false}, "content": "apiVersion: flux-framework.org/v1alpha2\nkind: MiniCluster\nmetadata:\n  name: flux-sample\nspec:\n  size: 32\n  interactive: true\n\n  # This disables installing flux via the view\n  flux:\n    container:\n      disable: true\n\n  containers:\n  - image: ghcr.io/converged-computing/metric-amg2023:azure-hpc-gpu-ubuntu2204\n    volumes:\n      shared-memory:\n        emptyDir: true\n        emptyDirMedium: \"memory\"\n    commands:\n      pre: echo \"ulimit -l unlimited\" >> /root/.bashrc\n    environment:\n      # export UCX_LOG_LEVEL=info\n      # export OMPI_MCA_opal_common_ucx_opal_mem_hooks=1\n      # export OMPI_MCA_pml_ucx_verbose=100\n      UCX_NET_DEVICES: \"mlx5_0:1\"\n      OMPI_MCA_btl_openib_warn_no_device_params_found: \"0\"\n      OMPI_MCA_btl: \"^openib\"\n      UCX_TLS: \"ib\"\n      UCX_UNIFIED_MODE: \"y\"\n    securityContext:\n      privileged: true\n    resources:\n      limits:\n        mellanox.com/shared_hca_rdma: 1\n        nvidia.com/gpu: 8\n      requests:\n        mellanox.com/shared_hca_rdma: 1\n        nvidia.com/gpu: 8\n"}, {"kind": "kubeflow.org/MPIJob", "blob_sha": "a75323bf2046bef125e1c4accf84d5cf9ec651fb", "repo": "aws-samples/parallelcluster-efa-gpu-preflight-ami", "commit": "604e1c94c34953a3c82fa13c12eb2672d636de59", "path": "preflight/k8s/nccl_test.yaml", "license": "MIT-0", "totals": {"workloads": 1, "pods": 17, "cpu_cores": null, "memory_gb": 125.0, "gpus": 128, "images": ["public.ecr.aws/w6p6i9i7/aws-efa-nccl-rdma:22.03-pt-py3"], "images_public": true, "undefined_refs": 0, "controllers": ["training-operator"], "requests_set": true}, "content": "apiVersion: kubeflow.org/v2beta1\nkind: MPIJob\nmetadata:\n  name: nccl-tests-efa-16-22-03-pt-py3\n  namespace: mpi-operator\nspec:\n  slotsPerWorker: 16\n  runPolicy:\n    cleanPodPolicy: Running\n  mpiReplicaSpecs:\n    Launcher:\n      replicas: 1\n      template:\n         spec:\n          nodeSelector:\n            alpha.eksctl.io/nodegroup-name: gpu-compute\n          # tolerations:\n          # - key: \"smml.io/gpu\"\n          #   operator: Exists\n          #   effect: NoSchedule\n          restartPolicy: OnFailure\n          initContainers:\n          - image: public.ecr.aws/w6p6i9i7/aws-efa-nccl-rdma:22.03-pt-py3\n            name: init\n            command: [\"sh\", \"-c\", \"sleep 10\"]\n          containers:\n          - image: public.ecr.aws/w6p6i9i7/aws-efa-nccl-rdma:22.03-pt-py3\n            name: nccl-test-launcher\n            env:\n             - name: LD_LIBRARY_PATH\n               value: /opt/amazon/openmpi/lib:/opt/nccl/build/lib:/opt/amazon/efa/lib:/opt/aws-ofi-nccl/install/lib:/usr/local/nvidia/lib:$LD_LIBRARY_PATH\n             - name: PATH\n               value: $PATH:/opt/amazon/efa/bin:/usr/sbin:/usr/bin:/usr/local/bin\n             - name: XLA_FLAGS\n               value: \"--xla_gpu_cuda_data_dir=/usr/local/cuda\"\n             - name: TF_XLA_FLAGS\n               value: \"--tf_xla_cpu_global_jit\"\n            command:\n            - /opt/amazon/openmpi/bin/mpirun\n            - --allow-run-as-root\n            - --tag-output\n            - -np\n            - \"16\"\n            - --map-by\n            - \"ppr:1:node\"\n            - -bind-to\n            - none\n            - -x\n            - PATH\n            - -x\n            - LD_LIBRARY_PATH\n            - -x\n            - XLA_FLAGS\n            - -x\n            - TF_XLA_FLAGS\n            - -x\n            - NCCL_DEBUG=INFO\n            - -x\n            - RDMAV_FORK_SAFE=1\n            - -x\n            - NCCL_PROTO=simple\n            - -x \n            - FI_LOG_LEVEL=warn\n            - -x\n            - FI_EFA_USE_DEVICE_RDMA=1\n            - -x\n            - NCCL_PROTO=simple\n            - -x\n            - FI_PROVIDER=efa\n            - --mca\n            - pml\n            - ^cm\n            - --oversubscribe\n            - /opt/nccl-tests/build/all_reduce_perf\n            - -b\n            - \"8\"\n            - -e\n            - 2G\n            - -f\n            - \"2\"\n            - -t\n            - \"1\"\n            - -g\n            - \"8\"\n            - -c\n            - \"1\"\n            - -n\n            - \"100\"\n    Worker:\n      replicas: 16\n      template:\n        spec:\n          volumes:\n          - name: dshm\n            emptyDir:\n              medium: Memory\n          nodeSelector:\n            alpha.eksctl.io/nodegroup-name: gpu-compute\n          tolerations:\n          - key: \"smml.io/gpu\"\n            operator: Exists\n            effect: NoSchedule\n          containers:\n          - image: public.ecr.aws/w6p6i9i7/aws-efa-nccl-rdma:22.03-pt-py3\n            name: nccl-worker\n            volumeMounts:\n            - mountPath: /dev/shm\n              name: dshm\n            resources:\n              limits:\n                nvidia.com/gpu: 8\n                hugepages-2Mi: 5120Mi\n                vpc.amazonaws.com/efa: 4\n                memory: 8000Mi\n              requests:\n                nvidia.com/gpu: 8\n                hugepages-2Mi: 5120Mi\n                vpc.amazonaws.com/efa: 4\n                memory: 8000Mi\n"}, {"kind": "kubeflow.org/PyTorchJob", "blob_sha": "d58d6a28b38cabe3444690c01d4bcdf01cff4738", "repo": "awslabs/awsome-distributed-ai", "commit": "76452b070a46d26b63567525aaac7fa1bd9c4537", "path": "examples/use-cases/vjepa2.1/kubernetes/vjepa2-1-benchmark.yaml", "license": "MIT-0", "totals": {"workloads": 1, "pods": 8, "cpu_cores": 1536.0, "memory_gb": 1600.0, "gpus": 64, "images": ["<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/vjepa2:204698b4"], "images_public": false, "undefined_refs": 1, "controllers": ["training-operator"], "requests_set": true}, "content": "# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.\n# SPDX-License-Identifier: MIT-0\n#\n# V-JEPA 2.1 ViT-g/16 Benchmark - Kubernetes PyTorchJob\n#\n# Prerequisites:\n#   - Kubeflow PyTorchJob operator installed\n#   - EFA device plugin enabled (vpc.amazonaws.com/efa)\n#   - NVIDIA GPU device plugin enabled\n#   - FSx for Lustre PVC named \"fsx-claim\" mounted at /fsx\n#   - Container image pushed to ECR (update image field below)\n#\n# Note on launch pattern:\n#   The PyTorchJob operator sets MASTER_ADDR, MASTER_PORT, WORLD_SIZE, and RANK\n#   environment variables. The run_train.py launcher uses app.scaffold.main()\n#   to dispatch to app.vjepa_2_1.train.main(), which falls back to the\n#   standard env:// init method when SLURM env vars are not present.\n#\n# Usage:\n#   kubectl apply -f vjepa2-1-benchmark.yaml\n#   kubectl logs -f pytorchjob/vjepa2-1-benchmark-worker-0\n\napiVersion: kubeflow.org/v1\nkind: PyTorchJob\nmetadata:\n  name: vjepa2-1-benchmark\n  namespace: kubeflow\nspec:\n  pytorchReplicaSpecs:\n    Worker:\n      replicas: 8\n      restartPolicy: OnFailure\n      template:\n        metadata:\n          labels:\n            app: vjepa2-1-benchmark\n        spec:\n          containers:\n            - name: vjepa2-1\n              # Replace with your ECR image URI (tag matches pinned commit in Dockerfile)\n              image: <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/vjepa2:204698b4\n              imagePullPolicy: Always\n              command:\n                - torchrun\n                - \"--nproc_per_node=8\"\n                - \"--nnodes=8\"\n                - \"scripts/run_train.py\"\n              args:\n                - \"--fname\"\n                - \"/fsx/vjepa2.1/configs/benchmark-vitg-8nodes.yaml\"\n              workingDir: /vjepa2\n              env:\n                - name: NCCL_DEBUG\n                  value: INFO\n                - name: FI_PROVIDER\n                  value: efa\n                - name: FI_EFA_SET_CUDA_SYNC_MEMOPS\n                  value: \"0\"\n                - name: NCCL_SOCKET_IFNAME\n                  value: \"^docker,lo,veth\"\n                - name: PYTHONPATH\n                  value: \"/vjepa2\"\n              resources:\n                limits:\n                  nvidia.com/gpu: 8\n                  vpc.amazonaws.com/efa: 32\n                  memory: 220Gi\n                requests:\n                  nvidia.com/gpu: 8\n                  vpc.amazonaws.com/efa: 32\n                  cpu: \"192\"\n                  memory: 200Gi\n              volumeMounts:\n                - name: fsx\n                  mountPath: /fsx\n                - name: shmem\n                  mountPath: /dev/shm\n          volumes:\n            - name: fsx\n              persistentVolumeClaim:\n                claimName: fsx-claim\n            - name: shmem\n              emptyDir:\n                medium: Memory\n                sizeLimit: 200Gi\n          tolerations:\n            - key: nvidia.com/gpu\n              operator: Exists\n              effect: NoSchedule\n"}, {"kind": "ray.io/RayJob", "blob_sha": "06b94edbbed22c0391bf48d8a8745f59b9797c7a", "repo": "awslabs/ai-ml-observability-reference-architecture", "commit": "2467d9c952d4f929b5d9743e608a4b67e809e5cc", "path": "examples/training/ray-finetuning-job.yaml", "license": "Apache-2.0", "totals": {"workloads": 1, "pods": 5, "cpu_cores": 1.0, "memory_gb": 4.0, "gpus": 16, "images": ["rayproject/ray:2.34.0-py311", "rayproject/ray:2.34.0-py311-gpu"], "images_public": true, "undefined_refs": 1, "controllers": ["kuberay"], "requests_set": true}, "content": "apiVersion: ray.io/v1\nkind: RayJob\nmetadata:\n  name: ray-train\nspec:\n  entrypoint: python3 /home/ray/samples/train_code.py\n  rayClusterSpec:\n    headGroupSpec:\n      rayStartParams:\n        dashboard-host: 0.0.0.0\n        num-cpus: '0'\n      template:\n        metadata: {}\n        spec:\n          containers:\n            - image: rayproject/ray:2.34.0-py311\n              name: ray-head\n              ports:\n                - containerPort: 6379\n                  name: gcs-server\n                  protocol: TCP\n                - containerPort: 8265\n                  name: dashboard\n                  protocol: TCP\n                - containerPort: 10001\n                  name: client\n                  protocol: TCP\n              resources:\n                limits:\n                  cpu: '1'\n                  memory: 4Gi\n                requests:\n                  cpu: '1'\n                  memory: 4Gi\n              volumeMounts:\n                - mountPath: /home/ray/samples\n                  name: code\n          volumes:\n            - configMap:\n                items:\n                  - key: train_code.py\n                    path: train_code.py\n                name: ray-train\n              name: code\n    rayVersion: 2.34.0\n    workerGroupSpecs:\n      - groupName: gpu-group\n        maxReplicas: 1\n        minReplicas: 1\n        numOfHosts: 1\n        rayStartParams:\n          dashboard-host: 0.0.0.0\n        replicas: 4\n        scaleStrategy: {}\n        template:\n          metadata: {}\n          spec:\n            containers:\n              - image: rayproject/ray:2.34.0-py311-gpu\n                name: ray-worker\n                resources:\n                  limits:\n                    nvidia.com/gpu: '4'\n                  requests:\n                    nvidia.com/gpu: '4'\n                volumeMounts:\n                  - mountPath: /tmp/ray\n                    name: ray-logs\n            tolerations:\n              - effect: NoSchedule\n                key: nvidia.com/gpu\n                operator: Exists\n            volumes:\n              - emptyDir: {}\n                name: ray-logs\n  runtimeEnvYAML: |\n    env_vars:\n      PYTHONUNBUFFERED: '0'\n    pip:\n      - accelerate==1.2.1\n      - datasets==3.2.0\n      - trl==0.13.0\n      - transformers==4.47.1\n      - bitsandbytes==0.45.3\n  submissionMode: K8sJobMode\n  ttlSecondsAfterFinished: 0\n"}, {"kind": "argoproj.io/Workflow", "blob_sha": "30e78c17ecf1c1fbca2e151c77bacec9ff48c147", "repo": "0xAdnan/IncrementalRay", "commit": "11a8a499479e0d2599f1fa1ed69c44e9d89a634c", "path": "python/ray/workflow/examples/comparisons/argo/conditionals_argo.yaml", "license": "Apache-2.0", "totals": {"workloads": 1, "pods": null, "cpu_cores": null, "memory_gb": null, "gpus": null, "images": ["alpine:3.6", "python:alpine3.6"], "images_public": true, "undefined_refs": 0, "controllers": ["argo-workflows"], "requests_set": false}, "content": "# https://github.com/argoproj/argo-workflows/tree/master/examples#conditionals\napiVersion: argoproj.io/v1alpha1\nkind: Workflow\nmetadata:\n  generateName: coinflip-\nspec:\n  entrypoint: coinflip\n  templates:\n  - name: coinflip\n    steps:\n    # flip a coin\n    - - name: flip-coin\n        template: flip-coin\n    # evaluate the result in parallel\n    - - name: heads\n        template: heads                       # call heads template if \"heads\"\n        when: \"{{steps.flip-coin.outputs.result}} == heads\"\n      - name: tails\n        template: tails                       # call tails template if \"tails\"\n        when: \"{{steps.flip-coin.outputs.result}} == tails\"\n    - - name: flip-again\n        template: flip-coin\n    - - name: complex-condition\n        template: heads-tails-or-twice-tails\n        # call heads template if first flip was \"heads\" and second was \"tails\" OR both were \"tails\"\n        when: >-\n            ( {{steps.flip-coin.outputs.result}} == heads &&\n              {{steps.flip-again.outputs.result}} == tails\n            ) ||\n            ( {{steps.flip-coin.outputs.result}} == tails &&\n              {{steps.flip-again.outputs.result}} == tails )\n      - name: heads-regex\n        template: heads                       # call heads template if ~ \"hea\"\n        when: \"{{steps.flip-again.outputs.result}} =~ hea\"\n      - name: tails-regex\n        template: tails                       # call heads template if ~ \"tai\"\n        when: \"{{steps.flip-again.outputs.result}} =~ tai\"\n\n  # Return heads or tails based on a random number\n  - name: flip-coin\n    script:\n      image: python:alpine3.6\n      command: [python]\n      source: |\n        import random\n        result = \"heads\" if random.randint(0,1) == 0 else \"tails\"\n        print(result)\n\n  - name: heads\n    container:\n      image: alpine:3.6\n      command: [sh, -c]\n      args: [\"echo \\\"it was heads\\\"\"]\n\n  - name: tails\n    container:\n      image: alpine:3.6\n      command: [sh, -c]\n      args: [\"echo \\\"it was tails\\\"\"]\n  \n  - name: heads-tails-or-twice-tails\n    container:\n      image: alpine:3.6\n      command: [sh, -c]\n      args: [\"echo \\\"it was heads the first flip and tails the second. Or it was two times tails.\\\"\"]\n"}, {"kind": "batch.volcano.sh/Job", "blob_sha": "0372651904366271b2f0ca7bf2e8c90ec3a716d2", "repo": "nebius/ml-cookbook", "commit": "182f3f323148a873aeac9f2700601e7fea92fcad", "path": "volcano/llama-cookbook-finetuning/finetuning-job-4.yaml", "license": "Apache-2.0", "totals": {"workloads": 1, "pods": 4, "cpu_cores": null, "memory_gb": 6000.0, "gpus": 32, "images": ["cr.eu-north1.nebius.cloud/e00y2yvzbf98cbxzb2/ml-volcano-py.26.01:latest"], "images_public": null, "undefined_refs": 2, "controllers": ["volcano"], "requests_set": true}, "content": "apiVersion: batch.volcano.sh/v1alpha1\nkind: Job\nmetadata:\n  name: pytorch-job\nspec:\n  minAvailable: 4\n  schedulerName: volcano\n  queue: test-queue\n  plugins:\n    pytorch: [\n      \"--master=master\",\n      \"--worker=worker\",\n      \"--port=29500\",\n    ]\n  tasks:\n    - replicas: 1\n      name: master\n      policies:\n        - event: TaskCompleted\n          action: CompleteJob\n      template:\n        spec: &task-spec\n          containers:\n            - image: cr.eu-north1.nebius.cloud/e00y2yvzbf98cbxzb2/ml-volcano-py.26.01:latest\n              imagePullPolicy: IfNotPresent\n              name: llama-cookbook-finetuning\n              command:\n               - /bin/bash\n               - -c\n               - |\n                set -euo pipefail\n                pip install \"numpy==1.26.4\"\n                torchrun \\\n                  --nnodes=4 \\\n                  --nproc_per_node=8 \\\n                  --node_rank=${RANK} \\\n                  --rdzv_backend=c10d \\\n                  --rdzv_endpoint=${MASTER_ADDR}:${MASTER_PORT} \\\n                  --role `hostname -s`: \\\n                  --tee 3 \\\n                  getting-started/finetuning/finetuning.py \\\n                  --enable_fsdp \\\n                  --fsdp_config.pure_bf16 \\\n                  --use_fast_kernels \\\n                  --model_name=/workspace/persistent-storage/models/hf-meta-llama3-8B/ \\\n                  --batch_size_training=4 \\\n                  --num_workers_dataloader=2 \\\n                  --dist_checkpoint_root_folder=/workspace/persistent-storage/ \\\n                  --dataset=llamaguard_toxicchat_dataset \\\n                  --num_epochs 100\n              resources:\n                requests:\n                  nvidia.com/gpu: 8\n                  memory: \"1500Gi\"\n                limits:\n                  nvidia.com/gpu: 8\n                  memory: \"1500Gi\"\n              env:\n                - name: NCCL_SOCKET_IFNAME\n                  value: \"eth0\"\n                - name: GLOO_SOCKET_IFNAME\n                  value: \"eth0\"\n                - name: CUDA_LAUNCH_BLOCKING\n                  value: \"0\"\n                - name: HF_TOKEN\n                  valueFrom:\n                    secretKeyRef:\n                      name: finetuning-job-secret\n                      key: HF_TOKEN\n                - name: HF_DATASETS_TRUST_REMOTE_CODE\n                  value: \"True\"\n                - name: TOKENIZERS_PARALLELISM\n                  value: \"false\"\n              securityContext:\n                privileged: true\n              volumeMounts:\n                - mountPath: /dev/shm\n                  name: dshm\n                - mountPath: /dev/infiniband\n                  name: ib\n                - mountPath: /workspace/persistent-storage\n                  name: persistent-storage\n          restartPolicy: OnFailure\n          volumes:\n            - name: dshm\n              emptyDir:\n                medium: Memory\n            - name: ib\n              hostPath:\n                path: /dev/infiniband\n            - name: persistent-storage\n              persistentVolumeClaim:\n                claimName: external-storage-persistent-volumeclaim\n    - replicas: 3\n      name: worker\n      template:\n        spec: *task-spec\n"}, {"kind": "sparkoperator.k8s.io/SparkApplication", "blob_sha": "9df850a625388e2478894f34ac78dcb38a825569", "repo": "KubedAI/spark-rapids-on-kubernetes", "commit": "4ab803e4db0b331932457048b6bfbbc74b69e312", "path": "examples/spark-rapids-sample/rapids-sparkoperator-gpu-test.yaml", "license": "Apache-2.0", "totals": {"workloads": 1, "pods": 2, "cpu_cores": 2.0, "memory_gb": 12.0, "gpus": 1, "images": ["kubedai/spark-rapids-k8s-cuda:spark-3.5.1_rapids-24.08.1_cuda-11.8_java-8"], "images_public": true, "undefined_refs": 1, "controllers": ["spark-operator"], "requests_set": true}, "content": "apiVersion: \"sparkoperator.k8s.io/v1beta2\"\nkind: SparkApplication\nmetadata:\n  name: spark-rapids-gpu-test\n  namespace: data-eng-team\nspec:\n  type: Python\n  pythonVersion: \"3\"\n  mode: cluster\n  image: kubedai/spark-rapids-k8s-cuda:spark-3.5.1_rapids-24.08.1_cuda-11.8_java-8  # Replace with your image URI\n  imagePullPolicy: Always\n  mainApplicationFile: \"local:///opt/sparkRapidsPlugin/gpu_rapids_performance_test.py\"\n  mainClass: org.apache.spark.deploy.PythonRunner\n  sparkVersion: \"3.5.1\"\n  restartPolicy:\n    type: Never\n  sparkConf:\n    \"spark.ui.port\": \"4045\"\n    \"spark.rapids.sql.concurrentGpuTasks\": \"2\"\n    \"spark.executor.resource.gpu.amount\": \"1\"\n    \"spark.task.resource.gpu.amount\": \"1\"\n    \"spark.executor.memory\": \"10g\"\n    \"spark.rapids.memory.pinnedPool.size\": \"2g\"\n    \"spark.executor.memoryOverhead\": \"3g\"\n    \"spark.sql.files.maxPartitionBytes\": \"512m\"\n    \"spark.sql.shuffle.partitions\": \"10\"\n    \"spark.plugins\": \"com.nvidia.spark.SQLPlugin\"\n    \"spark.shuffle.manager\": \"com.nvidia.spark.rapids.spark351.RapidsShuffleManager\"\n    \"spark.executor.resource.gpu.discoveryScript\": \"/opt/sparkRapidsPlugin/getGpusResources.sh\"\n    \"spark.executor.resource.gpu.vendor\": \"nvidia.com\"\n    \"spark.executor.extraLibraryPath\": \"/usr/local/cuda/lib:/usr/local/cuda/lib64:/usr/local/cuda/extras/CUPTI/lib64:/usr/local/cuda/targets/x86_64-linux/lib:/usr/lib/hadoop/lib/native:/usr/lib/hadooplzo/lib/native:/docker/usr/lib/hadoop/lib/native:/docker/usr/lib/hadoop-lzo/lib/native\"\n    \"spark.task.cpus\": \"1\"\n    \"spark.dynamicAllocation.enabled\": \"false\"\n  driver:\n    cores: 1\n    coreLimit: \"1200m\"\n    memory: \"2g\"\n    labels:\n      version: \"3.5.1\"\n    serviceAccount: data-eng-team\n    securityContext:\n      runAsUser: 185\n    volumeMounts:\n      - name: \"test-volume\"\n        mountPath: \"/tmp\"\n  executor:\n    cores: 1\n    instances: 1\n    memory: \"10g\"\n    gpu:\n      name: \"nvidia.com/gpu\"\n      quantity: 1\n    labels:\n      version: \"3.5.1\"\n    serviceAccount: data-eng-team\n    securityContext:\n      runAsUser: 185\n    volumeMounts:\n      - name: spark-local-dir-1\n        mountPath: /data1\n    initContainers:\n      - name: volume-permission\n        image: public.ecr.aws/docker/library/busybox\n        command: ['sh', '-c', 'mkdir -p /data1; chown -R 185:185 /data1']\n        volumeMounts:\n          - name: spark-local-dir-1\n            mountPath: /data1\n    tolerations:\n      - key: \"nvidia.com/gpu\"\n        operator: \"Equal\"\n        value: \"true\"\n        effect: \"NoSchedule\"\n  volumes:\n    - name: spark-local-dir-1\n      hostPath:\n        path: \"/mnt/k8s-disks/0\"\n        type: DirectoryOrCreate\n    - name: \"test-volume\"\n      hostPath:\n        path: \"/tmp\"\n        type: Directory\n"}, {"kind": "jobset.x-k8s.io/JobSet", "blob_sha": "b2fb6184b8fe1d318eaa92b93a6d2b2e52ddb1f1", "repo": "mlcommons/training_results_v3.1", "commit": "d06288b2bd675a9d88e0e6181f5bb5626b71ec19", "path": "Google/benchmarks/gpt3/implementations/PAX/jobset_16_v5_256.yaml", "license": "Apache-2.0", "totals": {"workloads": 1, "pods": 1024, "cpu_cores": null, "memory_gb": null, "gpus": 4096, "images": ["gcr.io/cloud-tpu-v2-images/pax-jax-libtpu:2023_09_14_final_sanitized"], "images_public": true, "undefined_refs": 0, "controllers": ["jobset"], "requests_set": false}, "content": "apiVersion: jobset.x-k8s.io/v1alpha2\nkind: JobSet\nmetadata:\n  name: mlperf-gpt3-benchmark\n  annotations:\n    alpha.jobset.sigs.k8s.io/exclusive-topology: cloud.google.com/gke-nodepool  # 1:1 job replica to node pool assignment\nspec:\n  failurePolicy:\n    maxRestarts: 3\n  replicatedJobs:\n  - name: job\n    replicas: 16   # Number of slices\n    template:\n      spec:\n        parallelism: 64    # Equal to the total cores per slice / cores per node.\n        completions: 64    # Same as the above.\n        backoffLimit: 0   # When any pod fails, the job is failed\n        template:\n          spec:\n            restartPolicy: Never\n            nodeSelector:\n              cloud.google.com/gke-tpu-accelerator: tpu-v5-lite-podslice\n              cloud.google.com/gke-tpu-topology: 16x16\n            hostNetwork: true\n            dnsPolicy: ClusterFirstWithHostNet\n            containers:\n            - name: jax-tpu\n              image: gcr.io/cloud-tpu-v2-images/pax-jax-libtpu:2023_09_14_final_sanitized\n              imagePullPolicy: Always\n              env:\n              - name: JOBSET_NAME\n                valueFrom:\n                  fieldRef:\n                    fieldPath: metadata.labels['jobset.sigs.k8s.io/jobset-name']\n              - name: PAX_DATE\n                value: \"\"\n              - name: EXP_NAME\n                value: C4SpmdGpt3AdamDataParallel16x16x16Int8\n              - name: GS_PREFIX\n                value: mlperf-exp/submissions/C4SpmdGpt3AdamDataParallel16x16x16Int8/16_v5_256\n              - name: NUM_SLICES\n                value: \"16\"\n              - name: ENABLE_LOCAL_AQT\n                value: \"true\"\n              ports:\n              - containerPort: 8471\n              - containerPort: 8080  # Port for MXLA coordinator\n              securityContext:\n                privileged: true\n              command:\n              - bash\n              - -c\n              - |\n                set -euo pipefail\n                # activate retry and get_ip function\n                source /tmp/mlperf_test_script/env.sh\n                echo \"$(get_ip www.googleapis.com) www.googleapis.com\" | tee -a /etc/hosts\n                echo \"$(get_ip storage.googleapis.com) storage.googleapis.com\" | tee -a /etc/hosts\n                retry gsutil -m cp -r gs://${GS_PREFIX}/mlperf_test_script/ /tmp/\n                cp /tmp/mlperf_test_script/src/*.py /usr/local/lib/python3.10/site-packages/paxml/tasks/lm/params/\n                cp /tmp/mlperf_test_script/patch_src/checkpoint_creators.py /usr/local/lib/python3.10/site-packages/paxml/\n                cp /tmp/mlperf_test_script/patch_src/programs.py /usr/local/lib/python3.10/site-packages/paxml/\n                cp -r /tmp/mlperf_test_script/src/aqt /usr/local/lib/python3.10/site-packages/paxml/\n                echo \"start pod_run:\"\n                bash /tmp/mlperf_test_script/pod_run.sh\n                sleep 600\n              resources:\n                limits:\n                  google.com/tpu: 4  # Number of TPU chips per worker\n"}, {"kind": "batch/Job", "blob_sha": "0a4dd1e5b2b8322bc09d7b9e75501ce8e43508ab", "repo": "silogen/kaiwo", "commit": "3a46fb93ac171a1289a641ba3caeba9c72f710fd", "path": "test/chainsaw/tests/gpu-preemption/no-fit/job-demand.yaml", "license": "MIT", "totals": {"workloads": 1, "pods": 1, "cpu_cores": null, "memory_gb": null, "gpus": 9999, "images": ["busybox:latest"], "images_public": true, "undefined_refs": 0, "controllers": [], "requests_set": false}, "content": "# Demand job requesting an impossible GPU count (9999) to guarantee it stays\n# PendingGpu forever. The fit check should prevent the victim from being\n# preempted since freeing its 1 GPU would not satisfy this demand.\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: gpu-preemption-nofit-demand\n  annotations:\n    kaiwo.silogen.ai/gpu-preemption.enabled: \"true\"\n    kaiwo.silogen.ai/gpu-preemption.policy: \"OnPressure\"\nspec:\n  template:\n    spec:\n      containers:\n      - name: workload\n        image: busybox:latest\n        command: [\"sleep\", \"600\"]\n        resources:\n          requests:\n            amd.com/gpu: \"9999\"\n          limits:\n            amd.com/gpu: \"9999\"\n      restartPolicy: Never\n"}], "shards": [{"kind": "apps/Deployment", "slug": "apps-deployment", "file": "data/kind-apps-deployment.json", "rows": 33461}, {"kind": "core/Pod", "slug": "core-pod", "file": "data/kind-core-pod.json", "rows": 11828}, {"kind": "batch/Job", "slug": "batch-job", "file": "data/kind-batch-job.json", "rows": 8745}, {"kind": "apps/StatefulSet", "slug": "apps-statefulset", "file": "data/kind-apps-statefulset.json", "rows": 6125}, {"kind": "argoproj.io/Workflow", "slug": "argoproj-io-workflow", "file": "data/kind-argoproj-io-workflow.json", "rows": 3435}, {"kind": "apps/DaemonSet", "slug": "apps-daemonset", "file": "data/kind-apps-daemonset.json", "rows": 2755}, {"kind": "batch/CronJob", "slug": "batch-cronjob", "file": "data/kind-batch-cronjob.json", "rows": 1728}, {"kind": "ray.io/RayCluster", "slug": "ray-io-raycluster", "file": "data/kind-ray-io-raycluster.json", "rows": 1548}, {"kind": "argoproj.io/WorkflowTemplate", "slug": "argoproj-io-workflowtemplate", "file": "data/kind-argoproj-io-workflowtemplate.json", "rows": 1401}, {"kind": "flux-framework.org/MiniCluster", "slug": "flux-framework-org-minicluster", "file": "data/kind-flux-framework-org-minicluster.json", "rows": 1361}, {"kind": "serving.kserve.io/InferenceService", "slug": "serving-kserve-io-inferenceservice", "file": "data/kind-serving-kserve-io-inferenceservice.json", "rows": 1332}, {"kind": "sparkoperator.k8s.io/SparkApplication", "slug": "sparkoperator-k8s-io-sparkapplication", "file": "data/kind-sparkoperator-k8s-io-sparkapplication.json", "rows": 1125}, {"kind": "kubeflow.org/MPIJob", "slug": "kubeflow-org-mpijob", "file": "data/kind-kubeflow-org-mpijob.json", "rows": 594}, {"kind": "kubeflow.org/PyTorchJob", "slug": "kubeflow-org-pytorchjob", "file": "data/kind-kubeflow-org-pytorchjob.json", "rows": 512}, {"kind": "jobset.x-k8s.io/JobSet", "slug": "jobset-x-k8s-io-jobset", "file": "data/kind-jobset-x-k8s-io-jobset.json", "rows": 482}, {"kind": "ray.io/RayJob", "slug": "ray-io-rayjob", "file": "data/kind-ray-io-rayjob.json", "rows": 455}, {"kind": "batch.volcano.sh/Job", "slug": "batch-volcano-sh-job", "file": "data/kind-batch-volcano-sh-job.json", "rows": 344}, {"kind": "ray.io/RayService", "slug": "ray-io-rayservice", "file": "data/kind-ray-io-rayservice.json", "rows": 289}, {"kind": "leaderworkerset.x-k8s.io/LeaderWorkerSet", "slug": "leaderworkerset-x-k8s-io-leaderworkerset", "file": "data/kind-leaderworkerset-x-k8s-io-leaderworkerset.json", "rows": 265}, {"kind": "kubeflow.org/TFJob", "slug": "kubeflow-org-tfjob", "file": "data/kind-kubeflow-org-tfjob.json", "rows": 206}, {"kind": "argoproj.io/CronWorkflow", "slug": "argoproj-io-cronworkflow", "file": "data/kind-argoproj-io-cronworkflow.json", "rows": 187}, {"kind": "trainer.kubeflow.org/TrainJob", "slug": "trainer-kubeflow-org-trainjob", "file": "data/kind-trainer-kubeflow-org-trainjob.json", "rows": 147}, {"kind": "kubernetes.dask.org/DaskCluster", "slug": "kubernetes-dask-org-daskcluster", "file": "data/kind-kubernetes-dask-org-daskcluster.json", "rows": 34}, {"kind": "kubeflow.org/XGBoostJob", "slug": "kubeflow-org-xgboostjob", "file": "data/kind-kubeflow-org-xgboostjob.json", "rows": 34}, {"kind": "kubeflow.org/JAXJob", "slug": "kubeflow-org-jaxjob", "file": "data/kind-kubeflow-org-jaxjob.json", "rows": 9}, {"kind": "kubeflow.org/PaddleJob", "slug": "kubeflow-org-paddlejob", "file": "data/kind-kubeflow-org-paddlejob.json", "rows": 7}, {"kind": "kubernetes.dask.org/DaskJob", "slug": "kubernetes-dask-org-daskjob", "file": "data/kind-kubernetes-dask-org-daskjob.json", "rows": 3}]};
+
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = n => n.toLocaleString("en-US");
+const compact = n => n >= 10000 ? (n / 1000).toLocaleString("en-US", {maximumFractionDigits: 0}) + "K" : fmt(n);
+const pct = (n, total) => (100 * n / total).toFixed(1) + "%";
+
+/* ================= tooltip ================= */
+const tip = document.getElementById("tooltip");
+function showTip(evt, label, value, share) {
+  tip.innerHTML = "";
+  const l = document.createElement("div"); l.className = "t-label"; l.textContent = label;
+  const v = document.createElement("div"); v.className = "t-value";
+  v.textContent = fmt(value) + (share ? " · " + share : "");
+  tip.append(l, v);
+  tip.style.display = "block";
+  moveTip(evt);
+}
+function moveTip(evt) {
+  const pad = 14, r = tip.getBoundingClientRect();
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = evt.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = evt.clientY - r.height - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+/* ================= svg helpers ================= */
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  const n = document.createElementNS(SVGNS, name);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function barPath(x, y, w, h, horizontal) {
+  const r = Math.min(4, horizontal ? w : h, horizontal ? h / 2 : w / 2);
+  if (horizontal)
+    return `M${x},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${h - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(w - r)} Z`;
+  return `M${x},${y + h} v${-(h - r)} a${r},${r} 0 0 1 ${r},${-r} h${w - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${h - r} Z`;
+}
+
+/* ================= ranked horizontal bars ================= */
+function rankedBars(container, rows, unitNoun, onClick) {
+  container.innerHTML = "";
+  const total = rows.reduce((s, r) => s + r.value, 0);
+  const width = container.clientWidth || 600;
+  const row = 26, barH = 16, nameW = Math.min(240, width * 0.38), valueW = 56;
+  const height = rows.length * row;
+  const svg = el("svg", {width, height, viewBox: `0 0 ${width} ${height}`, role: "img"}, null);
+  svg.setAttribute("aria-label", `${unitNoun} by category, ranked`);
+  const max = Math.max(...rows.map(r => r.value));
+  const plotW = width - nameW - valueW - 12;
+  rows.forEach((r, i) => {
+    const y = i * row, w = Math.max(2, plotW * r.value / max);
+    el("text", {x: nameW - 8, y: y + row / 2 + 3.5, "text-anchor": "end",
+      fill: css("--text-secondary")}, svg).textContent = r.label;
+    el("path", {d: barPath(nameW, y + (row - barH) / 2, w, barH, true), fill: css("--series-1")}, svg);
+    el("text", {x: nameW + w + 6, y: y + row / 2 + 3.5,
+      fill: css("--text-primary"), class: "tick"}, svg).textContent = compact(r.value);
+    const hit = el("rect", {x: 0, y, width, height: row, fill: "transparent",
+      class: onClick ? "clickable" : ""}, svg);
+    hit.addEventListener("mousemove", e => showTip(e, r.label, r.value, pct(r.value, total)));
+    hit.addEventListener("mouseleave", hideTip);
+    if (onClick) hit.addEventListener("click", () => { hideTip(); onClick(r); });
+  });
+  container.appendChild(svg);
+  container.appendChild(tableView([unitNoun, "count", "share"],
+    rows.map(r => [r.label, fmt(r.value), pct(r.value, total)])));
+}
+
+/* ================= histogram columns ================= */
+function histogram(container, hist) {
+  const card = document.createElement("div"); card.className = "card";
+  const h3 = document.createElement("h3"); h3.textContent = hist.title;
+  const sub = document.createElement("p"); sub.className = "csub";
+  sub.textContent = `${fmt(hist.n)} workloads state this request (${hist.unit})`;
+  const holder = document.createElement("div");
+  card.append(h3, sub, holder);
+  container.appendChild(card);
+
+  const bars = hist.bars, width = holder.clientWidth || card.clientWidth - 40 || 480;
+  const mT = 14, mB = 30, mL = 42, mR = 8, height = 200;
+  const plotW = width - mL - mR, plotH = height - mT - mB;
+  const svg = el("svg", {width, height, viewBox: `0 0 ${width} ${height}`, role: "img"}, null);
+  svg.setAttribute("aria-label", hist.title + " histogram");
+  const max = Math.max(...bars.map(b => b.value), 1);
+  const niceMax = (() => {
+    const p = Math.pow(10, Math.floor(Math.log10(max)) - 1);
+    return Math.ceil(max / p) * p;
+  })();
+  for (const frac of [0, 0.5, 1]) {
+    const v = niceMax * frac, y = mT + plotH - plotH * frac;
+    el("line", {x1: mL, x2: width - mR, y1: y, y2: y,
+      stroke: frac === 0 ? css("--baseline") : css("--gridline"), "stroke-width": 1}, svg);
+    el("text", {x: mL - 6, y: y + 4, "text-anchor": "end",
+      fill: css("--text-muted"), class: "tick"}, svg).textContent = compact(v);
+  }
+  const band = plotW / bars.length, barW = Math.min(24, band - 2);
+  const total = bars.reduce((s, b) => s + b.value, 0);
+  const peak = bars.reduce((a, b, i) => bars[a].value >= b.value ? a : i, 0);
+  bars.forEach((b, i) => {
+    const x = mL + i * band + (band - barW) / 2;
+    const h = plotH * b.value / niceMax;
+    const y = mT + plotH - h;
+    if (b.value > 0)
+      el("path", {d: barPath(x, y, barW, Math.max(h, 1), false), fill: css("--series-1")}, svg);
+    if (i === peak)  // label the extreme only; axis and tooltip carry the rest
+      el("text", {x: x + barW / 2, y: y - 4, "text-anchor": "middle",
+        fill: css("--text-primary"), class: "tick"}, svg).textContent = compact(b.value);
+    if (i % 2 === 0 || bars.length <= 8)
+      el("text", {x: x + barW / 2, y: mT + plotH + 14, "text-anchor": "middle",
+        fill: css("--text-muted")}, svg).textContent = b.label;
+    const hit = el("rect", {x: mL + i * band, y: mT, width: band, height: plotH + mB, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", e => showTip(e, `${b.label} ${hist.unit}`, b.value, pct(b.value, total)));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  holder.appendChild(svg);
+  card.appendChild(tableView([hist.unit, "count", "share"],
+    bars.map(b => [b.label, fmt(b.value), pct(b.value, total)])));
+}
+
+function tableView(headers, body) {
+  const d = document.createElement("details"); d.className = "tableview";
+  const s = document.createElement("summary"); s.textContent = "Table view"; d.appendChild(s);
+  const t = document.createElement("table");
+  const tr = document.createElement("tr");
+  headers.forEach((h, i) => {
+    const th = document.createElement("th"); th.textContent = h;
+    if (i > 0) th.className = "num";
+    tr.appendChild(th);
+  });
+  t.appendChild(tr);
+  for (const cells of body) {
+    const r = document.createElement("tr");
+    cells.forEach((c, i) => {
+      const td = document.createElement("td"); td.textContent = c;
+      if (i > 0) td.className = "num";
+      r.appendChild(td);
+    });
+    t.appendChild(r);
+  }
+  d.appendChild(t);
+  return d;
+}
+
+/* ================= overview sections ================= */
+function renderKpis() {
+  const h = DATA.headline, box = document.getElementById("kpis");
+  box.innerHTML = "";
+  for (const [label, value] of [
+    ["Manifest files", h.blobs], ["Repositories", h.repos],
+    ["Workload labels", h.labels], ["Workload kinds", h.kinds],
+    ["Occurrences", h.occurrences], ["GPU manifests", h.gpu_blobs],
+  ]) {
+    const t = document.createElement("div"); t.className = "tile";
+    const l = document.createElement("div"); l.className = "label"; l.textContent = label;
+    const v = document.createElement("div"); v.className = "value"; v.textContent = fmt(value);
+    t.append(l, v); box.appendChild(t);
+  }
+}
+
+function kindChartRows(top = 15) {
+  const rows = DATA.kinds.slice(0, top).map(k => ({...k}));
+  const tail = DATA.kinds.slice(top);
+  if (tail.length)
+    rows.push({label: `Other (${tail.length} kinds)`,
+               value: tail.reduce((s, k) => s + k.value, 0)});
+  return rows;
+}
+
+function renderSamples() {
+  const box = document.getElementById("samples");
+  box.innerHTML = "";
+  for (const s of DATA.samples) {
+    const card = document.createElement("div"); card.className = "card sample";
+    const meta = document.createElement("div"); meta.className = "meta";
+    const kind = document.createElement("span"); kind.className = "kind"; kind.textContent = s.kind;
+    const src = document.createElement("span"); src.className = "src";
+    src.textContent = `${s.repo} @ ${s.commit.slice(0, 7)} — ${s.path} · ${s.license}`;
+    meta.append(kind, src);
+    const chips = document.createElement("div"); chips.className = "chips";
+    const t = s.totals;
+    for (const f of [
+      t.pods != null && `${t.pods} pod${t.pods === 1 ? "" : "s"}`,
+      t.cpu_cores != null && `${t.cpu_cores} cores`,
+      t.memory_gb != null && `${t.memory_gb} GiB`,
+      t.gpus != null && `${t.gpus} GPU${t.gpus === 1 ? "" : "s"}`,
+      (t.controllers || []).length && `controller: ${t.controllers.join(", ")}`,
+      t.images_public != null && (t.images_public ? "public images" : "private images"),
+    ].filter(Boolean)) {
+      const c = document.createElement("span"); c.className = "chip"; c.textContent = f;
+      chips.appendChild(c);
+    }
+    const det = document.createElement("details");
+    const sum = document.createElement("summary");
+    sum.textContent = `View manifest (${fmt(s.content.length)} bytes)`;
+    const pre = document.createElement("pre"); pre.className = "yaml";
+    const code = document.createElement("code"); code.textContent = s.content;
+    pre.appendChild(code); det.append(sum, pre);
+    card.append(meta, chips, det);
+    box.appendChild(card);
+  }
+}
+
+function renderCharts() {
+  rankedBars(document.getElementById("kinds"), kindChartRows(), "Workload labels",
+    r => { if (r.slug) location.hash = "#explore?kind=" + encodeURIComponent(r.slug); });
+  rankedBars(document.getElementById("controllers"), DATA.controllers, "Workloads");
+  rankedBars(document.getElementById("licenses"), DATA.licenses, "Repositories");
+  const hists = document.getElementById("hists");
+  hists.innerHTML = "";
+  for (const h of DATA.histograms) histogram(hists, h);
+  const dropped = DATA.histograms.reduce((s, h) => s + h.dropped, 0);
+  document.getElementById("hist-note").textContent = dropped
+    ? `${fmt(dropped)} non-positive values (parser artifacts in unusual manifests) are excluded from the histograms.`
+    : "";
+}
+
+/* ================= explorer ================= */
+const COLS = [
+  {key: "kind", label: "Kind"},
+  {key: "where", label: "Repository / path"},
+  {key: "pods", label: "Pods", num: true, sortable: true},
+  {key: "cpu", label: "Cores", num: true, sortable: true},
+  {key: "mem", label: "GiB", num: true, sortable: true},
+  {key: "gpus", label: "GPUs", num: true, sortable: true},
+  {key: "ctrl", label: "Controller"},
+  {key: "lic", label: "License"},
+  {key: "occ", label: "Copies", num: true, sortable: true},
+];
+const PAGE = 50;
+const shardCache = new Map();   // slug -> Promise<rows>
+let state = {view: "overview", kind: "", ctrl: "", lic: "", gpu: false, q: "", sort: "", dir: -1, page: 0};
+let loadedRows = [];            // rows for the current kind selection
+let openSha = null;
+
+function loadShard(meta) {
+  if (!shardCache.has(meta.slug)) {
+    shardCache.set(meta.slug, fetch(meta.file).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(s => s.rows.map(r => ({
+      sha: r[0], kind: s.kind, repo: s.repos[r[1]], path: r[2], commit: r[3],
+      lic: s.licenses[r[4]], ctrl: s.controllers[r[5]], occ: r[6],
+      pods: r[7], cpu: r[8], mem: r[9], gpus: r[10],
+    }))).catch(err => { shardCache.delete(meta.slug); throw err; }));
+  }
+  return shardCache.get(meta.slug);
+}
+
+async function loadRows() {
+  const status = document.getElementById("status");
+  const wanted = state.kind
+    ? DATA.shards.filter(s => s.slug === state.kind)
+    : DATA.shards;
+  const rows = [];
+  let done = 0;
+  try {
+    await Promise.all(wanted.map(m => loadShard(m).then(r => {
+      rows.push(...r);
+      status.textContent = `Loading metadata… ${++done}/${wanted.length}`;
+    })));
+  } catch (e) {
+    status.textContent = location.protocol === "file:"
+      ? "Could not load data shards — browsers block fetch() from file:. Serve the site instead: python3 -m http.server --directory docs"
+      : `Could not load data shards (${e.message}).`;
+    loadedRows = [];
+    renderTable();
+    return;
+  }
+  loadedRows = rows;
+  renderTable();
+}
+
+function filteredRows() {
+  const q = state.q.toLowerCase();
+  let rows = loadedRows.filter(r =>
+    (!state.ctrl || r.ctrl === state.ctrl) &&
+    (!state.lic || r.lic === state.lic) &&
+    (!state.gpu || (r.gpus || 0) > 0) &&
+    (!q || r.repo.toLowerCase().includes(q) || r.path.toLowerCase().includes(q)));
+  if (state.sort)
+    rows = rows.slice().sort((a, b) =>
+      state.dir * (((a[state.sort] ?? -Infinity)) - ((b[state.sort] ?? -Infinity))));
+  return rows;
+}
+
+function fillSelect(sel, values, current, allLabel) {
+  sel.innerHTML = "";
+  const opt = (v, label) => {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = label;
+    if (v === current) o.selected = true;
+    sel.appendChild(o);
+  };
+  opt("", allLabel);
+  for (const v of values) opt(v.value ?? v, v.label ?? v);
+}
+
+function refreshFilterOptions() {
+  fillSelect(document.getElementById("f-kind"),
+    DATA.shards.map(s => ({value: s.slug, label: `${s.kind} (${compact(s.rows)})`})),
+    state.kind, "All kinds");
+  const ctrls = [...new Set(loadedRows.map(r => r.ctrl).filter(Boolean))].sort();
+  fillSelect(document.getElementById("f-ctrl"), ctrls, state.ctrl, "Any controller");
+  const lics = [...new Set(loadedRows.map(r => r.lic))].sort();
+  fillSelect(document.getElementById("f-lic"), lics, state.lic, "Any license");
+  document.getElementById("f-gpu").checked = state.gpu;
+  const q = document.getElementById("f-q");
+  if (q.value !== state.q) q.value = state.q;
+}
+
+function renderTable() {
+  refreshFilterOptions();
+  const rows = filteredRows();
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const slice = rows.slice(state.page * PAGE, (state.page + 1) * PAGE);
+
+  document.getElementById("status").textContent =
+    `${fmt(rows.length)} workload${rows.length === 1 ? "" : "s"} match` +
+    (rows.length !== loadedRows.length ? ` (of ${fmt(loadedRows.length)} loaded)` : "");
+
+  const table = document.getElementById("extable");
+  table.innerHTML = "";
+  const thead = document.createElement("tr");
+  for (const c of COLS) {
+    const th = document.createElement("th");
+    th.textContent = c.label + (state.sort === c.key ? (state.dir < 0 ? " ↓" : " ↑") : "");
+    if (c.num) th.classList.add("num");
+    if (c.sortable) {
+      th.classList.add("sortable");
+      if (state.sort === c.key) th.classList.add("sorted");
+      th.addEventListener("click", () => {
+        if (state.sort === c.key) state.dir = -state.dir;
+        else { state.sort = c.key; state.dir = -1; }
+        state.page = 0; pushState(); renderTable();
+      });
+    }
+    thead.appendChild(th);
+  }
+  table.appendChild(thead);
+
+  for (const r of slice) {
+    const tr = document.createElement("tr");
+    tr.className = "row" + (openSha === r.sha ? " open" : "");
+    const cells = [
+      r.kind,
+      null,  // repo/path cell built below
+      r.pods, r.cpu, r.mem, r.gpus, r.ctrl || "—", r.lic, r.occ,
+    ];
+    cells.forEach((v, i) => {
+      const td = document.createElement("td");
+      if (i === 1) {
+        td.className = "pathcell";
+        const a = document.createElement("div"); a.className = "repo"; a.textContent = r.repo;
+        const b = document.createElement("div"); b.className = "path"; b.textContent = r.path;
+        td.append(a, b);
+      } else if (COLS[i].num) {
+        td.className = "num";
+        td.textContent = v == null ? "—" : fmt(v);
+      } else td.textContent = v;
+      tr.appendChild(td);
+    });
+    tr.addEventListener("click", () => {
+      openSha = openSha === r.sha ? null : r.sha;
+      renderTable();
+    });
+    table.appendChild(tr);
+    if (openSha === r.sha) table.appendChild(detailRow(r));
+  }
+
+  const prev = document.getElementById("pg-prev"), next = document.getElementById("pg-next");
+  prev.disabled = state.page === 0;
+  next.disabled = state.page >= pages - 1;
+  prev.onclick = () => { state.page--; pushState(); renderTable(); scrollTo({top: 0}); };
+  next.onclick = () => { state.page++; pushState(); renderTable(); scrollTo({top: 0}); };
+  document.getElementById("pg-where").textContent =
+    rows.length ? `page ${state.page + 1} of ${fmt(pages)}` : "";
+}
+
+function detailRow(r) {
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.colSpan = COLS.length; td.className = "detail";
+  const info = document.createElement("div");
+  info.className = "src";
+  info.textContent = `blob ${r.sha} · ${r.repo} @ ${r.commit} — ${r.path}` +
+    (r.occ > 1 ? ` · identical file at ${fmt(r.occ)} locations` : "");
+  const actions = document.createElement("div"); actions.className = "actions";
+  const gh = document.createElement("a");
+  gh.href = `https://github.com/${r.repo}/blob/${r.commit}/${encodePath(r.path)}`;
+  gh.target = "_blank"; gh.rel = "noopener";
+  gh.textContent = "View on GitHub";
+  const load = document.createElement("button");
+  load.textContent = "Load manifest";
+  const out = document.createElement("div");
+  load.addEventListener("click", async e => {
+    e.stopPropagation();
+    load.disabled = true; load.textContent = "Loading…";
+    const url = `https://raw.githubusercontent.com/${r.repo}/${r.commit}/${encodePath(r.path)}`;
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const text = await resp.text();
+      const pre = document.createElement("pre"); pre.className = "yaml";
+      const code = document.createElement("code"); code.textContent = text;
+      pre.appendChild(code);
+      out.innerHTML = ""; out.appendChild(pre);
+      load.textContent = "Loaded";
+    } catch (err) {
+      out.innerHTML = "";
+      const msg = document.createElement("div"); msg.className = "err";
+      msg.textContent = `Could not fetch from GitHub (${err.message}) — the repository may have moved; try the GitHub link.`;
+      out.appendChild(msg);
+      load.disabled = false; load.textContent = "Load manifest";
+    }
+  });
+  actions.append(gh, load);
+  td.append(info, actions, out);
+  tr.appendChild(td);
+  tr.addEventListener("click", e => e.stopPropagation());
+  return tr;
+}
+
+const encodePath = p => p.split("/").map(encodeURIComponent).join("/");
+
+/* ================= routing & state ================= */
+function parseHash() {
+  const h = location.hash.slice(1) || "overview";
+  const [view, query] = h.split("?");
+  const p = new URLSearchParams(query || "");
+  state = {
+    view: view === "explore" ? "explore" : "overview",
+    kind: p.get("kind") || "", ctrl: p.get("ctrl") || "", lic: p.get("lic") || "",
+    gpu: p.get("gpu") === "1", q: p.get("q") || "",
+    sort: p.get("sort") || "", dir: p.get("dir") === "1" ? 1 : -1,
+    page: Math.max(0, parseInt(p.get("page") || "0", 10) || 0),
+  };
+}
+function pushState() {
+  if (state.view !== "explore") { history.replaceState(null, "", "#overview"); return; }
+  const p = new URLSearchParams();
+  if (state.kind) p.set("kind", state.kind);
+  if (state.ctrl) p.set("ctrl", state.ctrl);
+  if (state.lic) p.set("lic", state.lic);
+  if (state.gpu) p.set("gpu", "1");
+  if (state.q) p.set("q", state.q);
+  if (state.sort) { p.set("sort", state.sort); if (state.dir > 0) p.set("dir", "1"); }
+  if (state.page) p.set("page", String(state.page));
+  const qs = p.toString();
+  history.replaceState(null, "", "#explore" + (qs ? "?" + qs : ""));
+}
+function showView() {
+  document.getElementById("view-overview").classList.toggle("hidden", state.view !== "overview");
+  document.getElementById("view-explore").classList.toggle("hidden", state.view !== "explore");
+  for (const a of document.querySelectorAll("nav.tabs a"))
+    a.classList.toggle("active", a.dataset.view === state.view);
+  if (state.view === "explore") loadRows();
+}
+addEventListener("hashchange", () => { parseHash(); showView(); });
+
+/* filter events */
+document.getElementById("f-kind").addEventListener("change", e => {
+  state.kind = e.target.value; state.page = 0; openSha = null; pushState(); loadRows();
+});
+document.getElementById("f-ctrl").addEventListener("change", e => {
+  state.ctrl = e.target.value; state.page = 0; pushState(); renderTable();
+});
+document.getElementById("f-lic").addEventListener("change", e => {
+  state.lic = e.target.value; state.page = 0; pushState(); renderTable();
+});
+document.getElementById("f-gpu").addEventListener("change", e => {
+  state.gpu = e.target.checked; state.page = 0; pushState(); renderTable();
+});
+let qTimer;
+document.getElementById("f-q").addEventListener("input", e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    state.q = e.target.value; state.page = 0; pushState(); renderTable();
+  }, 200);
+});
+
+/* ================= theme ================= */
+const toggle = document.getElementById("theme-toggle");
+const modes = ["auto", "light", "dark"];
+let mode = localStorage.getItem("report-theme") || "auto";
+function applyTheme(rerender) {
+  if (mode === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = mode;
+  toggle.textContent = "theme: " + mode;
+  localStorage.setItem("report-theme", mode);
+  if (rerender) renderCharts();
+}
+toggle.addEventListener("click", () => {
+  mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+  applyTheme(true);
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if (mode === "auto") renderCharts();
+});
+let resizeTimer;
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer); resizeTimer = setTimeout(renderCharts, 150);
+});
+
+/* ================= boot ================= */
+document.getElementById("foot").textContent =
+  "Generated by docs/generate.py from manifests.sqlite. Hard labels only — " +
+  "deterministic parser output; no model labels are included. Manifest text is " +
+  "fetched from GitHub at the pinned commit and is not stored by this site.";
+applyTheme(false);
+renderKpis();
+renderCharts();
+renderSamples();
+parseHash();
+showView();
+</script>
+</body>
+</html>

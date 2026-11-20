@@ -1,0 +1,12 @@
+# The database is built locally / copied from the harvest instance; it is far
+# over GitHub's file-size limit. Exports likewise.
+manifests.sqlite
+*.sqlite-journal
+manifests.jsonl
+
+# Credentials and personal infrastructure
+cookies.json
+connect.sh
+
+__pycache__/
+.pytest_cache/
