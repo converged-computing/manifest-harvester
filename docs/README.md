@@ -1,6 +1,6 @@
 # Corpus site
 
-A static site over `manifests.sqlite` with two views:
+A static site over `manifests.sqlite` with three views:
 
 - **Overview** — headline counts, workloads by kind, required controllers,
   repository licenses, resource-request distributions, and one sample manifest
@@ -11,6 +11,9 @@ A static site over `manifests.sqlite` with two views:
   expands to detail with a link to the file on GitHub and a button that fetches
   the manifest from `raw.githubusercontent.com` at the pinned commit — the site
   ships only metadata, never manifest text.
+- **Shapes** — every workload's resource request written as a Flux jobspec, in the
+  same form as the jobscript corpus, and compared across kinds. It reads `data/shapes.json`, which
+  `experiments/shapes/site.py` writes (see `experiments/shapes/README.md`).
 
 ## Regenerate
 

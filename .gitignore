@@ -10,3 +10,9 @@ connect.sh
 
 __pycache__/
 .pytest_cache/
+
+# Per-workload experiment tables, rebuilt from the export
+experiments/*/data/
+
+# Result pages saved when a search came back empty, for inspection
+empty-pages/

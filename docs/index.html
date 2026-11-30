@@ -163,6 +163,48 @@
   .pager .where { color: var(--text-secondary); font-size: 13px; }
   .hidden { display: none; }
 
+  /* ---------- shapes ---------- */
+  .lede { color: var(--text-secondary); max-width: 760px; margin: 14px 0 0; }
+  .mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  .filters label.lab { font-size: 13px; color: var(--text-secondary); }
+  dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
+  dl.kv dt { color: var(--text-secondary); }
+  dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .card pre.yaml { max-height: none; }
+  table.plain { border-collapse: collapse; font-size: 12px; width: 100%; }
+  table.plain th, table.plain td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--gridline); vertical-align: top; }
+  table.plain th { color: var(--text-secondary); font-weight: 600; }
+  table.plain .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  table.heat { border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+  table.heat th, table.heat td { padding: 3px 5px; border: 1px solid var(--gridline); text-align: right; }
+  table.heat th { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+  table.heat thead th { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; vertical-align: bottom; }
+  table.heat tbody th { text-align: left; }
+  .browser { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 12px; margin-top: 12px; }
+  .browser .list { max-height: 560px; overflow-y: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+  .browser .item { display: block; width: 100%; text-align: left; font: inherit; color: var(--text-primary); background: none; border: 0; border-bottom: 1px solid var(--gridline); padding: 7px 12px; cursor: pointer; }
+  .browser .item:hover, .browser .item[aria-selected="true"] { background: var(--wash); }
+  .browser .item .p { color: var(--text-secondary); font-size: 11px; overflow-wrap: anywhere; }
+  .browser .detail { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .browser .detail h3 { font-size: 14px; margin: 14px 0 6px; }
+  .browser .detail h3:first-child { margin-top: 0; }
+  button.chip { font: inherit; font-size: 12px; background: var(--surface-1); cursor: pointer; }
+  .hbars { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(60px, 1fr) max-content; gap: 5px 10px; align-items: center; font-size: 12px; }
+  .hbars .l { overflow-wrap: anywhere; }
+  .hbars .t { height: 12px; }
+  .hbars .t i { display: block; height: 100%; background: var(--series-1); border-radius: 0 3px 3px 0; min-width: 2px; }
+  .hbars .v { color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ul.caveats { margin: 0; padding-left: 18px; color: var(--text-secondary); }
+  ul.caveats li { margin: 4px 0; }
+  :focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  .grid-2 > *, .browser > * { min-width: 0; }
+  #view-shapes .filters select { max-width: 100%; }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .browser { grid-template-columns: 1fr; }
+  }
+
   footer { color: var(--text-muted); font-size: 12px; margin-top: 40px; }
 </style>
 </head>
@@ -179,6 +221,7 @@
   <nav class="tabs">
     <a href="#overview" data-view="overview">Overview</a>
     <a href="#explore" data-view="explore">Explore</a>
+    <a href="#shapes" data-view="shapes">Shapes</a>
   </nav>
 
   <!-- ============ OVERVIEW ============ -->
@@ -231,6 +274,92 @@
     </div>
     <p class="note">Click a row for details and to load its manifest from GitHub at the pinned commit.
       Shown location is the file's first-recorded occurrence; the count column says how many places the identical file appears.</p>
+  </section>
+
+  <!-- ============ SHAPES ============ -->
+  <section id="view-shapes" class="hidden">
+    <p class="lede">Each workload's resource request, written as a Flux jobspec so it can be counted and compared with the jobscript corpus. A pod is the unit that has to fit on one node, so it plays the part a node or PBS chunk plays in a batch script. <span id="s-status"></span></p>
+    <div class="kpis" id="s-kpis"></div>
+    <div class="grid-2">
+      <div class="card"><h3>What a shape is</h3>
+        <p class="csub">Each role of a workload becomes one part of the shape: its pod count, then what one pod asks for.</p>
+<pre class="yaml"><code>kind: MPIJob
+spec:
+  slotsPerWorker: 8
+  mpiReplicaSpecs:
+    Launcher: {replicas: 1, ... cpu: 1}
+    Worker:   {replicas: 4, ... cpu: 64, nvidia.com/gpu: 8}</code></pre>
+<pre class="yaml"><code>pod[1]&gt;core[1] &amp; pod[4]&gt;core[64]+gpu[8]</code></pre>
+      </div>
+      <div class="card"><h3>How shapes are grouped</h3>
+        <p class="csub">The same shape at four levels of detail. A <code>*</code> means the manifest didn't give that number.</p>
+        <dl class="kv">
+          <dt>Exact</dt><dd class="mono">pod[1]&gt;core[1] &amp; pod[4]&gt;core[64]+gpu[8]</dd>
+          <dt>Binned</dt><dd class="mono">pod[1]&gt;core[1] &amp; pod[3-4]&gt;core[33-64]+gpu[5-8]</dd>
+          <dt>Totals</dt><dd class="mono">groups[5-8] tasks[17-32] cores[257-512] gpus[17-32]</dd>
+          <dt>Topology</dt><dd class="mono">pod&gt;core &amp; pod&gt;core+gpu</dd>
+        </dl>
+        <p class="note">Totals use the same form as the jobscript corpus, so the two can be compared directly. Requests under one core show as <code>core[&lt;1]</code>. GPUs means any accelerator: GPUs, TPUs, Gaudi and Neuron devices.</p>
+      </div>
+    </div>
+    <p class="note" id="s-stamp"></p>
+
+    <h2>Shapes by kind</h2>
+    <div class="filters">
+      <label class="lab" for="s-kind">Kind</label><select id="s-kind"></select>
+      <label class="lab" for="s-level">Group by</label><select id="s-level"><option value="binned">Binned shape</option><option value="neutral">Totals</option></select>
+      <label class="lab" for="s-measure">Count</label><select id="s-measure"><option value="2">Repositories</option><option value="1">Workloads</option></select>
+      <span class="note" id="s-count" style="margin:0"></span>
+    </div>
+    <div class="card"><h3>Most common shapes</h3><p class="csub">Percent of repositories with this kind. A repository counts once however many workloads it has.</p><div id="s-motifs"></div></div>
+    <div class="grid-2">
+      <div class="card"><h3>Tree structure</h3><p class="csub">Which resources the request names, ignoring counts. Percent of repositories.</p><div id="s-topology"></div></div>
+      <div class="card"><h3>What manifests state, and what is missing</h3><p class="csub">Percent of workloads. A workload with several roles, like an MPIJob launcher and workers, counts here if any one role is missing the value.</p><div id="s-stated"></div></div>
+    </div>
+    <div class="card"><h3>How big the requests are</h3><p class="csub">Totals per workload, over repositories that give the value.</p>
+      <div class="scroll"><table class="plain" id="s-fields"></table></div></div>
+
+    <h2>How much workloads ask for</h2>
+    <p class="sub">A workload that doesn't state a value is left out of that chart. Hover over a column for its share.</p>
+    <div class="grid-2" id="s-hists"></div>
+    <div class="card"><h3>Compare kinds</h3>
+      <div class="filters" style="margin-top:4px"><label class="lab" for="s-resource">Resource</label><select id="s-resource"></select>
+        <span class="note" style="margin:0">Percent of each kind's total; darker is more. Kinds with fewer than <span class="min-kind"></span> repositories are left out.</span></div>
+      <div class="scroll"><table class="heat" id="s-across"></table></div>
+    </div>
+
+    <h2>Settings besides resources</h2>
+    <p class="sub">Placement and scheduling settings workloads use. A value is shown only if at least five repositories use it.</p>
+    <div class="card"><h3>What workloads set</h3><div id="s-attrs"></div></div>
+    <div class="grid-2" id="s-values"></div>
+
+    <h2>Across kinds</h2>
+    <p class="sub">How different are the requests made with each kind? Jensen-Shannon divergence of the totals: 0 is the same mix, 1 is nothing in common. Kinds with fewer than <span class="min-kind"></span> repositories are left out.</p>
+    <div class="card"><div class="scroll"><table class="heat" id="s-matrix"></table></div></div>
+    <div class="card"><h3>Shapes that stand out for <span id="s-kind-name"></span></h3><p class="csub">Totals this kind has much more of than the other kinds. Change the kind with the selector above.</p>
+      <div class="scroll"><table class="plain" id="s-distinct"></table></div></div>
+
+    <h2>What runs in which shape</h2>
+    <p class="sub">Container images, without registry or tag, so every version of <code>nvidia/pytorch</code> counts together. Images written with template placeholders are left out.</p>
+    <div class="filters">
+      <input type="search" id="s-text" placeholder="Image name contains…" aria-label="Image name contains">
+      <label class="lab" for="s-sort">Sort by</label><select id="s-sort"><option value="1">Repositories</option><option value="5">Most unusual shape</option><option value="6">GPU share</option><option value="9">Median cores</option></select>
+      <span class="note" id="s-icount" style="margin:0"></span>
+    </div>
+    <div class="browser">
+      <div class="list" id="s-list" role="listbox" aria-label="Images"></div>
+      <div class="detail" id="s-detail"><p class="note">Select an image.</p></div>
+    </div>
+
+    <h2>Caveats</h2>
+    <div class="card"><ul class="caveats">
+      <li>Replica counts come from the parser, which uses the API default of one when a manifest leaves the field out. A missing replica count is therefore not marked as assumed, except for DaemonSets and Argo templates, whose pod count the manifest can't say.</li>
+      <li>Task counts are known only where the manifest has them: MPIJob <code>slotsPerWorker</code>, PyTorchJob <code>nprocPerNode</code>, TrainJob <code>numProcPerNode</code> and MiniCluster <code>tasks</code>.</li>
+      <li>Run time is read from Job <code>activeDeadlineSeconds</code> and Kubeflow <code>runPolicy</code> only, and most workloads set neither.</li>
+      <li>A jobspec counts whole cores, so a request of <code>250m</code> becomes one core in the jobspec. The keys keep the fraction.</li>
+      <li>Helm templates are not rendered, so charts are missing.</li>
+      <li>The jobspecs match the RFC 14 schema but have not been run through Flux.</li>
+    </ul></div>
   </section>
 
   <footer id="foot"></footer>
@@ -314,12 +443,13 @@ function histogram(container, hist) {
   const card = document.createElement("div"); card.className = "card";
   const h3 = document.createElement("h3"); h3.textContent = hist.title;
   const sub = document.createElement("p"); sub.className = "csub";
-  sub.textContent = `${fmt(hist.n)} workloads state this request (${hist.unit})`;
+  sub.textContent = hist.caption || `${fmt(hist.n)} workloads state this request (${hist.unit})`;
   const holder = document.createElement("div");
   card.append(h3, sub, holder);
   container.appendChild(card);
 
-  const bars = hist.bars, width = holder.clientWidth || card.clientWidth - 40 || 480;
+  // A hidden view has no width; fall back to a fixed one rather than a negative one.
+  const bars = hist.bars, width = Math.max(240, holder.clientWidth || card.clientWidth - 40 || 480);
   const mT = 14, mB = 30, mL = 42, mR = 8, height = 200;
   const plotW = width - mL - mR, plotH = height - mT - mB;
   const svg = el("svg", {width, height, viewBox: `0 0 ${width} ${height}`, role: "img"}, null);
@@ -672,7 +802,7 @@ function parseHash() {
   const [view, query] = h.split("?");
   const p = new URLSearchParams(query || "");
   state = {
-    view: view === "explore" ? "explore" : "overview",
+    view: ["explore", "shapes"].includes(view) ? view : "overview",
     kind: p.get("kind") || "", ctrl: p.get("ctrl") || "", lic: p.get("lic") || "",
     gpu: p.get("gpu") === "1", q: p.get("q") || "",
     sort: p.get("sort") || "", dir: p.get("dir") === "1" ? 1 : -1,
@@ -680,6 +810,10 @@ function parseHash() {
   };
 }
 function pushState() {
+  if (state.view === "shapes") {
+    history.replaceState(null, "", "#shapes" + (state.kind ? "?kind=" + encodeURIComponent(state.kind) : ""));
+    return;
+  }
   if (state.view !== "explore") { history.replaceState(null, "", "#overview"); return; }
   const p = new URLSearchParams();
   if (state.kind) p.set("kind", state.kind);
@@ -695,9 +829,12 @@ function pushState() {
 function showView() {
   document.getElementById("view-overview").classList.toggle("hidden", state.view !== "overview");
   document.getElementById("view-explore").classList.toggle("hidden", state.view !== "explore");
+  document.getElementById("view-shapes").classList.toggle("hidden", state.view !== "shapes");
   for (const a of document.querySelectorAll("nav.tabs a"))
     a.classList.toggle("active", a.dataset.view === state.view);
+  if (state.view === "overview") renderCharts();
   if (state.view === "explore") loadRows();
+  if (state.view === "shapes") loadShapes();
 }
 addEventListener("hashchange", () => { parseHash(); showView(); });
 
@@ -722,6 +859,267 @@ document.getElementById("f-q").addEventListener("input", e => {
   }, 200);
 });
 
+/* ================= shapes ================= */
+let SHAPES = null, shapesLoading = null, shapeToken = null;
+const ALL_KINDS = "(all)";
+const S = id => document.getElementById(id);
+const share = v => v == null ? "—" : `${v < 10 ? (+v).toFixed(1) : Math.round(v)}%`;
+const kindLabel = k => k === ALL_KINDS ? "All kinds" : k;
+function mk(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+const memText = m => m == null ? "" : m < 1024 ? `${Math.round(m)} MiB` : `${+(m / 1024).toFixed(1)} GiB`;
+const durText = s => s == null ? "" : s < 3600 ? `${Math.round(s / 60)} min` :
+  s < 172800 ? `${+(s / 3600).toFixed(1)} h` : `${+(s / 86400).toFixed(1)} d`;
+const numText = v => v == null ? "" : fmt(Math.round(v * 100) / 100);
+
+const SHAPE_RESOURCES = {
+  groups: ["Pods", "pods"], tasks: ["Tasks", "tasks"], cores: ["Cores", "cores"],
+  gpus: ["GPUs and other accelerators", "accelerators"], memory_mib: ["Memory", "memory"],
+  duration: ["Run time limit", "limit"], array_count: ["Completions run in waves", "completions"],
+};
+const SHAPE_STATED = {
+  specified_cores: "CPU request", specified_memory: "Memory request", specified_gpus: "Accelerators",
+  specified_limits: "Limits", specified_tasks_per_group: "Tasks per pod", specified_tasks: "Total tasks",
+  no_resources: "No CPU, memory or accelerator request", assumed_cores: "A role has requests but no CPU",
+  assumed_tasks: "A role has no task count", assumed_groups: "A role has no pod count",
+  flag_fractional_cores: "Fraction of a core", names_images: "Names an image",
+};
+const SHAPE_ATTRS = {
+  namespace: "Namespace", queue: "Queue (Kueue or Volcano)", priority_class: "Priority class",
+  scheduler_name: "Scheduler name", runtime_class: "Runtime class", node_selector: "Node selector",
+  affinity: "Affinity", topology_spread: "Topology spread", tolerations: "Tolerations",
+  host_network: "Host network", deadline: "Run time limit", backoff_limit: "Retry limit",
+  schedule: "Cron schedule", limits: "Limits", volumes: "Volumes other than emptyDir",
+  private_images: "Private or templated images",
+};
+const SHAPE_VALUES = {
+  accelerators: ["Accelerators", "Extended resource names in requests and limits."],
+  node_selector: ["Node selectors", "The labels workloads ask their nodes to have."],
+  scheduler_name: ["Schedulers", "Workloads that ask for a scheduler other than the default."],
+  queue: ["Queues", "Kueue queue names and Volcano queues."],
+  priority_class: ["Priority classes", "The names people use most."],
+  tolerations: ["Tolerations", "Taint keys workloads tolerate."],
+  runtime_class: ["Runtime classes", "Such as nvidia or gVisor."],
+  volumes: ["Volumes", "Kinds of volume mounted into pods."],
+  image_access: ["Image access", "Whether the images can be pulled without credentials."],
+  namespace: ["Namespaces", "The names people use most."],
+};
+
+function hbars(box, rows, mono = true) {
+  box.replaceChildren();
+  const list = mk("div", "hbars");
+  const max = Math.max(1e-9, ...rows.map(r => r[1]));
+  for (const [label, v, detail] of rows) {
+    const l = mk("span", mono ? "l mono" : "l", label); l.title = label;
+    const t = mk("span", "t"); const i = mk("i"); i.style.width = `${100 * v / max}%`; t.append(i);
+    list.append(l, t, mk("span", "v", detail ? `${share(v)} · ${detail}` : share(v)));
+  }
+  box.append(rows.length ? list : mk("p", "note", "Nothing to show."));
+}
+
+function plainTable(table, head, rows, numeric) {
+  table.replaceChildren();
+  const tr = mk("tr");
+  head.forEach((h, i) => tr.append(mk("th", numeric(i) ? "num" : "", h)));
+  const thead = mk("thead"); thead.append(tr);
+  const body = mk("tbody");
+  for (const r of rows) {
+    const row = mk("tr");
+    r.forEach((c, i) => row.append(mk("td", numeric(i) ? "num" : /\w\[/.test(c) ? "mono" : "", c)));
+    body.append(row);
+  }
+  table.append(thead, body);
+}
+
+function shortKinds(kinds) {
+  const name = k => k.split("/").pop(), seen = {};
+  kinds.forEach(k => { seen[name(k)] = (seen[name(k)] || 0) + 1; });
+  return Object.fromEntries(kinds.map(k => [k, seen[name(k)] > 1 ? `${name(k)} (${k.split("/")[0]})` : name(k)]));
+}
+
+function heat(table, rowNames, colNames, value, scale, cellText) {
+  table.replaceChildren();
+  const head = mk("tr"); head.append(mk("th"));
+  colNames.forEach(c => head.append(mk("th", null, c)));
+  const thead = mk("thead"); thead.append(head);
+  const body = mk("tbody");
+  for (const [key, name] of rowNames) {
+    const row = mk("tr"); const th = mk("th", null, name); th.scope = "row"; row.append(th);
+    colNames.forEach((_, j) => {
+      const v = value(key, j);
+      const td = mk("td", null, v == null ? "·" : cellText(v));
+      if (v != null) td.style.background =
+        `color-mix(in srgb, var(--series-1) ${Math.round(Math.min(1, v / scale) * 60)}%, transparent)`;
+      row.append(td);
+    });
+    body.append(row);
+  }
+  table.append(thead, body);
+}
+
+function loadShapes() {
+  if (SHAPES) { renderShapes(); return; }
+  if (shapesLoading) return;
+  S("s-status").textContent = "Loading…";
+  shapesLoading = fetch("data/shapes.json", {cache: "no-cache"})
+    .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+    .then(d => { SHAPES = d; S("s-status").textContent = ""; setupShapes(); renderShapes(); })
+    .catch(e => {
+      shapesLoading = null;
+      S("s-status").textContent = location.protocol === "file:"
+        ? "Could not load data/shapes.json: browsers block fetch() from file:. Serve the site instead: python3 -m http.server --directory docs"
+        : `Could not load data/shapes.json (${e.message}). Run the scripts in experiments/shapes, ending with site.py.`;
+    });
+}
+
+function setupShapes() {
+  const D = SHAPES;
+  const kinds = [ALL_KINDS, ...Object.keys(D.kinds).filter(k => k !== ALL_KINDS)];
+  const select = S("s-kind");
+  for (const k of kinds) {
+    const o = mk("option", null, k === ALL_KINDS ? "All kinds" : `${k} (${fmt(D.kinds[k].repos)} repos)`);
+    o.value = k; select.append(o);
+  }
+  for (const [r, [name]] of Object.entries(SHAPE_RESOURCES)) {
+    const o = mk("option", null, name); o.value = r; S("s-resource").append(o);
+  }
+  document.querySelectorAll(".min-kind").forEach(n => { n.textContent = D.min_kind_repos; });
+  select.addEventListener("change", () => { state.kind = select.value; pushState(); renderShapes(); });
+  for (const id of ["s-level", "s-measure", "s-resource"]) S(id).addEventListener("change", renderShapes);
+  for (const id of ["s-text", "s-sort"]) S(id).addEventListener("input", drawImages);
+  const a = D.kinds[ALL_KINDS];
+  const kpis = S("s-kpis");
+  for (const [label, value] of [["Workloads", D.shapes], ["Manifest files", D.files], ["Repositories", D.repos],
+      ["Distinct binned shapes", a.distinct_binned], ["Tree structures", a.distinct_topology],
+      [`Images in ${D.min_repos}+ repositories`, D.tokens.length]]) {
+    const t = mk("div", "tile"); t.append(mk("div", "label", label), mk("div", "value", fmt(value)));
+    kpis.append(t);
+  }
+  S("s-stamp").textContent = `Percentages are of repositories unless we say otherwise: a repository with 500 workloads of a kind counts the same as one with a single workload. Built ${D.generated}.`;
+}
+
+function renderShapes() {
+  if (!SHAPES || state.view !== "shapes") return;
+  const D = SHAPES;
+  const k = D.kinds[state.kind] ? state.kind : ALL_KINDS;
+  S("s-kind").value = k;
+  const info = D.kinds[k], level = S("s-level").value, by = Number(S("s-measure").value);
+  const unit = by === 2 ? "repositories" : "workloads";
+  const total = kk => by === 2 ? D.kinds[kk].repos : D.kinds[kk].workloads;
+  S("s-count").textContent = `${fmt(info.workloads)} workloads in ${fmt(info.files)} files and ${fmt(info.repos)} repositories` +
+    (info.controller ? `, needs ${info.controller}` : "");
+
+  hbars(S("s-motifs"), D.motifs[level][k].map(([m, p, repos]) => [m, p, `${fmt(repos)} repos`]));
+  hbars(S("s-topology"), (D.topology[k] || []).map(([m, p]) => [m, p]));
+  hbars(S("s-stated"), Object.keys(SHAPE_STATED).filter(key => info.pct[key])
+    .map(key => [SHAPE_STATED[key], info.pct[key]]), false);
+
+  const shows = {groups: numText, tasks: numText, cores: numText, gpus: numText, memory_mib: memText, duration: durText};
+  plainTable(S("s-fields"), ["Value", "Given by", "25%", "Median", "75%", "90%"],
+    Object.keys(shows).filter(f => D.fields[k][f] && D.fields[k][f].p50 != null).map(f => {
+      const q = D.fields[k][f];
+      return [SHAPE_RESOURCES[f][0], share(q.repo_share_pct), ...["p25", "p50", "p75", "p90"].map(p => shows[f](q[p]))];
+    }), i => i > 0);
+
+  const hists = S("s-hists"); hists.replaceChildren();
+  for (const [r, [name, what]] of Object.entries(SHAPE_RESOURCES)) {
+    const entry = D.resources[k][r];
+    if (!entry || !entry.stated[by - 1]) continue;
+    const n = entry.stated[by - 1];
+    histogram(hists, {title: name, unit: what, n,
+      caption: `${fmt(n)} of ${fmt(total(k))} ${unit} state this (${share(100 * n / total(k))}).`,
+      bars: entry.bins.map(b => ({label: b[0], value: b[by]}))});
+  }
+  if (!hists.children.length) hists.append(mk("p", "note", "No workload of this kind states a resource."));
+
+  const r = S("s-resource").value, names = shortKinds(D.compared);
+  const kinds = [[ALL_KINDS, "All kinds"], ...D.compared.map(c => [c, names[c]])];
+  const bins = D.resources[ALL_KINDS][r].bins.map(b => b[0]);
+  const pctOf = (kk, j) => {
+    const e = D.resources[kk] && D.resources[kk][r];
+    const v = e ? 100 * e.bins[j][by] / total(kk) : 0;
+    return v > 0 ? v : null;
+  };
+  heat(S("s-across"), kinds, bins, pctOf,
+    Math.max(1, ...kinds.flatMap(([kk]) => bins.map((_, j) => pctOf(kk, j) || 0))), v => v.toFixed(v < 10 ? 1 : 0));
+
+  const pctRow = ([name, w, rp]) => [name, 100 * (by === 2 ? rp : w) / total(k), `${fmt(by === 2 ? rp : w)} ${by === 2 ? "repos" : "workloads"}`];
+  hbars(S("s-attrs"), D.attributes[k].map(([a, ...n]) => pctRow([SHAPE_ATTRS[a] || a, ...n])).sort((x, y) => y[1] - x[1]), false);
+  const values = S("s-values"); values.replaceChildren();
+  for (const [v, [title, note]] of Object.entries(SHAPE_VALUES)) {
+    const rows = (D.values[k][v] || []).map(pctRow).sort((x, y) => y[1] - x[1]).slice(0, 10);
+    if (!rows.length) continue;
+    const card = mk("div", "card"), list = mk("div");
+    card.append(mk("h3", null, title), mk("p", "csub", note), list);
+    values.append(card); hbars(list, rows);
+  }
+
+  const sim = {};
+  for (const s of D.similarity) { sim[s.a + "|" + s.b] = s.resources; sim[s.b + "|" + s.a] = s.resources; }
+  heat(S("s-matrix"), D.compared.map(c => [c, names[c]]), D.compared.map(c => names[c]),
+    (a, j) => a === D.compared[j] ? null : sim[a + "|" + D.compared[j]] ?? null, 0.7, v => v.toFixed(2));
+  S("s-kind-name").textContent = kindLabel(k);
+  plainTable(S("s-distinct"), ["Shape (totals)", "Repositories", "This kind", "Other kinds"],
+    (D.distinctive[k] || []).map(([m, repos, mine, others]) => [m, fmt(repos), share(mine), share(others)]), i => i > 0);
+  drawImages();
+}
+
+const imgName = t => t.replace(/^image:/, "");
+function openImage(t) {
+  const D = SHAPES, detail = S("s-detail");
+  shapeToken = t[0];
+  const [token, repos, workloads, top, topPct, unusual, gpu, topKind, groups, cores, mem] = t;
+  detail.replaceChildren(mk("h3", null, imgName(token)));
+  const kv = mk("dl", "kv");
+  const add = (key, v) => { if (v != null && v !== "") kv.append(mk("dt", null, key), mk("dd", null, v)); };
+  add("Found in", `${fmt(repos)} repositories, ${fmt(workloads)} workloads`);
+  add("Used most with", topKind);
+  add("Most common shape", top ? `${top} (${share(topPct)})` : "no resources requested");
+  add("Requests accelerators", share(gpu));
+  add("Median request", [groups != null && `${numText(groups)} pod${groups === 1 ? "" : "s"}`,
+    cores != null && `${numText(cores)} core${cores === 1 ? "" : "s"}`, mem != null && memText(mem)].filter(Boolean).join(", "));
+  add("How unusual", `${unusual.toFixed(2)} (0 is typical, 1 is unlike everything else)`);
+  detail.append(kv);
+  const near = D.neighbours[token];
+  if (near && near.length) {
+    detail.append(mk("h3", null, "Images with similar shapes"));
+    const chips = mk("div", "chips");
+    for (const [name, d] of near) {
+      const c = mk("button", "chip", `${imgName(name)} · ${d.toFixed(2)}`);
+      c.addEventListener("click", () => { const hit = D.tokens.find(x => x[0] === name); if (hit) { openImage(hit); drawImages(); } });
+      chips.append(c);
+    }
+    detail.append(chips);
+  }
+  const per = D.by_kind[token];
+  if (per) {
+    detail.append(mk("h3", null, "Under each kind"));
+    const table = mk("table", "plain");
+    plainTable(table, ["Kind", "Repositories", "Most common shape (totals)", "Share"],
+      per.map(([kk, n, m, p]) => [kk, fmt(n), m || "none", share(p)]), i => i === 1 || i === 3);
+    const scroll = mk("div", "scroll"); scroll.append(table); detail.append(scroll);
+  }
+}
+function drawImages() {
+  if (!SHAPES) return;
+  const D = SHAPES, text = S("s-text").value.trim().toLowerCase(), by = Number(S("s-sort").value);
+  const rows = D.tokens.filter(t => !text || imgName(t[0]).includes(text)).sort((a, b) => (b[by] || 0) - (a[by] || 0));
+  S("s-icount").textContent = `${fmt(rows.length)} of ${fmt(D.tokens.length)}`;
+  const list = S("s-list"); list.replaceChildren();
+  for (const t of rows.slice(0, 300)) {
+    const item = mk("button", "item");
+    item.setAttribute("role", "option"); item.setAttribute("aria-selected", String(t[0] === shapeToken));
+    item.append(mk("div", null, `${imgName(t[0])} · ${fmt(t[1])} repos`), mk("div", "p mono", t[3] || "no resources requested"));
+    item.addEventListener("click", () => { openImage(t); drawImages(); });
+    list.append(item);
+  }
+  if (!rows.length) list.append(mk("p", "note", "No image matches."));
+}
+
 /* ================= theme ================= */
 const toggle = document.getElementById("theme-toggle");
 const modes = ["auto", "light", "dark"];
@@ -731,18 +1129,18 @@ function applyTheme(rerender) {
   else document.documentElement.dataset.theme = mode;
   toggle.textContent = "theme: " + mode;
   localStorage.setItem("report-theme", mode);
-  if (rerender) renderCharts();
+  if (rerender) { renderCharts(); renderShapes(); }
 }
 toggle.addEventListener("click", () => {
   mode = modes[(modes.indexOf(mode) + 1) % modes.length];
   applyTheme(true);
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  if (mode === "auto") renderCharts();
+  if (mode === "auto") { renderCharts(); renderShapes(); }
 });
 let resizeTimer;
 addEventListener("resize", () => {
-  clearTimeout(resizeTimer); resizeTimer = setTimeout(renderCharts, 150);
+  clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderCharts(); renderShapes(); }, 150);
 });
 
 /* ================= boot ================= */
