@@ -125,8 +125,9 @@ class Browser:
             options.add_argument("--password-store=basic")  # no keyring on a server
             options.add_argument("--disable-dev-shm-usage")  # small /dev/shm on cloud VMs
             options.add_argument("--window-size=1280,2000")
-            if hasattr(os, "geteuid") and os.geteuid() == 0:
-                options.add_argument("--no-sandbox")
+        if os.path.exists("/.dockerenv") or (hasattr(os, "geteuid") and os.geteuid() == 0):
+            # a container or root cannot create the sandbox's namespaces
+            options.add_argument("--no-sandbox")
         print(f"starting Chrome ({'headless' if headless else 'window'}, profile {profile_dir}); "
               "the first run also downloads chromedriver", file=sys.stderr, flush=True)
         try:
@@ -362,7 +363,17 @@ def run_query(db, browser, query, start_page):
         html = browser.get(SEARCH_URL.format(q=quote_plus(query), page=page))
         logged_in, hits = parse_page(html)
         if not logged_in:
-            raise RuntimeError("browser session is not logged in to GitHub")
+            # One page without the login marker is often a page that did not finish
+            # rendering or an interstitial; check the session itself before giving up.
+            if not browser.logged_in():
+                raise RuntimeError("browser session is not logged in to GitHub")
+            print(f"  page {page} had no login marker but the session is logged in; "
+                  "fetching it again", file=sys.stderr, flush=True)
+            html = browser.get(SEARCH_URL.format(q=quote_plus(query), page=page))
+            logged_in, hits = parse_page(html)
+            if not logged_in:
+                raise RuntimeError(f"search page {page} keeps coming back without a login "
+                                   f"for: {query}")
         print(f"  page {page}: {len(hits)} hits", file=sys.stderr, flush=True)
         if not hits:
             cut = previous is None or previous >= FULL_PAGE
