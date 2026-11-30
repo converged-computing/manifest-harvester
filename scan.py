@@ -49,9 +49,12 @@ def read_blobs(repo_dir, shas):
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 
     def feed():
-        for sha in shas:
-            proc.stdin.write(sha.encode() + b"\n")
-        proc.stdin.close()
+        try:
+            for sha in shas:
+                proc.stdin.write(sha.encode() + b"\n")
+            proc.stdin.close()
+        except (BrokenPipeError, ValueError, OSError):
+            pass  # git was killed because the reader stopped early
 
     writer = threading.Thread(target=feed, daemon=True)
     writer.start()
@@ -63,7 +66,13 @@ def read_blobs(repo_dir, shas):
             proc.stdout.read(1)  # trailing newline
             yield header[0].decode(), data
     finally:
-        writer.join()
+        # If the reader stopped early (an exception, or the caller gave up), git may be
+        # blocked writing to a full stdout pipe and the writer blocked on stdin; joining
+        # them would hang forever. Kill git first so both ends unblock.
+        if proc.poll() is None:
+            proc.kill()
+        proc.stdout.close()
+        writer.join(timeout=10)
         proc.wait()
 
 
@@ -93,6 +102,9 @@ def scan_repo(repo, max_bytes, timeout=300):
         result["status"] = "timeout"
     except subprocess.CalledProcessError as err:
         result["status"] = "git_error: " + err.stderr.decode(errors="replace").strip()[:200]
+    except Exception as err:  # one bad repo must not stop the scan
+        result["status"] = f"error: {type(err).__name__}: {str(err)[:200]}"
+        result["found"] = []
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
     return result
