@@ -172,3 +172,14 @@ def test_deployment_and_daemonset_defaults():
     d, s = out["apps/Deployment"]["workloads"][0], out["apps/DaemonSet"]["workloads"][0]
     assert d["pods"] == 1 and not d["requests_set"] and s["pods"] is None
     assert parse.totals(out["apps/Deployment"])["images_public"] is True
+
+
+def test_deadline_on_pod_cronjob_and_job_pod():
+    pod = "apiVersion: v1\nkind: Pod\nmetadata: {name: p}\nspec:\n  activeDeadlineSeconds: 1800\n  containers: [{name: c, image: busybox}]\n"
+    cron = ("apiVersion: batch/v1\nkind: CronJob\nmetadata: {name: c}\nspec:\n  schedule: '0 2 * * 0'\n  jobTemplate:\n    spec:\n"
+            "      activeDeadlineSeconds: 600\n      template:\n        spec:\n          containers: [{name: c, image: busybox}]\n")
+    job = ("apiVersion: batch/v1\nkind: Job\nmetadata: {name: j}\nspec:\n  template:\n    spec:\n      activeDeadlineSeconds: 300\n"
+           "      containers: [{name: c, image: busybox}]\n")
+    for text, kind, seconds in ((pod, "core/Pod", 1800), (cron, "batch/CronJob", 600), (job, "batch/Job", 300)):
+        (workload,) = parse.parse(text, [kind])[kind]["workloads"]
+        assert workload["active_deadline_seconds"] == seconds, kind

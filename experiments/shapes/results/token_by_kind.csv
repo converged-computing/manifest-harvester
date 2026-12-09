@@ -1,0 +1,864 @@
+token,kind,repos,top_motif,top_motif_pct,mean_js_to_other_kinds
+image:148,apps/Deployment,29,,0.0,0.0
+image:148,batch/Job,29,,0.0,0.0
+image:148,apps/StatefulSet,29,,0.0,0.0
+image:148,apps/DaemonSet,29,,0.0,0.0
+image:157,apps/Deployment,20,,0.0,0.0
+image:157,batch/Job,20,,0.0,0.0
+image:157,apps/StatefulSet,20,,0.0,0.0
+image:157,apps/DaemonSet,20,,0.0,0.0
+image:176,apps/Deployment,25,,0.0,0.0
+image:176,batch/Job,25,,0.0,0.0
+image:176,apps/StatefulSet,25,,0.0,0.0
+image:176,apps/DaemonSet,25,,0.0,0.0
+image:182,apps/Deployment,25,,0.0,0.0
+image:182,batch/Job,25,,0.0,0.0
+image:182,apps/StatefulSet,25,,0.0,0.0
+image:182,apps/DaemonSet,25,,0.0,0.0
+image:214,apps/Deployment,29,,0.0,0.0
+image:214,apps/StatefulSet,29,,0.0,0.0
+image:215,apps/Deployment,14,,0.0,0.0
+image:215,apps/StatefulSet,14,,0.0,0.0
+image:217,apps/Deployment,17,,0.0,0.0
+image:217,batch/Job,14,,0.0,0.0
+image:217,apps/StatefulSet,17,,0.0,0.0
+image:217,apps/DaemonSet,14,,0.0,0.0
+image:219,batch/Job,37,,0.0,0.0
+image:219,apps/DaemonSet,36,,0.0,0.0
+image:243,apps/Deployment,17,,0.0,0.0
+image:243,apps/StatefulSet,17,,0.0,0.0
+image:245,batch/Job,19,,0.0,0.0
+image:245,apps/DaemonSet,19,,0.0,0.0
+image:246,apps/Deployment,19,,0.0,0.0
+image:246,batch/Job,17,,0.0,0.0
+image:246,apps/StatefulSet,19,,0.0,0.0
+image:252,apps/Deployment,19,,0.0,0.0
+image:252,batch/Job,19,,0.0,0.0
+image:252,apps/StatefulSet,19,,0.0,0.0
+image:253,apps/Deployment,18,,0.0,0.0
+image:253,apps/StatefulSet,18,,0.0,0.0
+image:253,apps/DaemonSet,19,,0.0,0.0
+image:__image__,apps/Deployment,11,groups[1] tasks[*] cores[<1] gpus[*],51.0,0.303
+image:__image__,core/Pod,5,groups[1] tasks[*] cores[*] gpus[3-4],29.7,0.325
+image:__image__,batch/Job,14,groups[1] tasks[*] cores[<1] gpus[*],21.2,0.419
+image:alpine,apps/Deployment,206,groups[1] tasks[*] cores[<1] gpus[*],22.8,0.274
+image:alpine,core/Pod,332,groups[1] tasks[*] cores[<1] gpus[*],12.5,0.222
+image:alpine,batch/Job,167,groups[1] tasks[*] cores[<1] gpus[*],7.7,0.255
+image:alpine,apps/StatefulSet,95,groups[2] tasks[*] cores[<1] gpus[*],41.5,0.528
+image:alpine,apps/DaemonSet,93,groups[*] tasks[*] cores[*] gpus[*],41.2,0.332
+image:alpine,argoproj.io/Workflow,416,groups[*] tasks[*] cores[*] gpus[*],8.5,0.227
+image:alpine,batch/CronJob,81,groups[1] tasks[*] cores[<1] gpus[*],21.4,0.225
+image:alpine,argoproj.io/WorkflowTemplate,194,groups[*] tasks[*] cores[*] gpus[*],17.4,0.243
+image:alpine,argoproj.io/CronWorkflow,53,groups[*] tasks[*] cores[*] gpus[*],6.3,0.226
+image:alpine,jobset.x-k8s.io/JobSet,7,groups[2] tasks[*] cores[*] gpus[9-16],58.1,0.628
+image:alpine/curl,apps/Deployment,10,groups[1] tasks[*] cores[<1] gpus[*],69.1,0.445
+image:alpine/curl,core/Pod,18,groups[1] tasks[*] cores[<1] gpus[*],6.2,0.18
+image:alpine/curl,batch/Job,9,groups[1] tasks[*] cores[1] gpus[*],7.2,0.205
+image:alpine/curl,argoproj.io/Workflow,8,groups[*] tasks[*] cores[*] gpus[*],19.9,0.28
+image:alpine/git,apps/Deployment,57,groups[1] tasks[*] cores[<1] gpus[*],62.5,0.613
+image:alpine/git,core/Pod,25,groups[1] tasks[*] cores[2] gpus[*],14.4,0.414
+image:alpine/git,batch/Job,57,groups[1] tasks[*] cores[1] gpus[1],18.0,0.554
+image:alpine/git,argoproj.io/Workflow,73,groups[*] tasks[*] cores[*] gpus[*],17.8,0.446
+image:alpine/git,batch/CronJob,14,groups[1] tasks[*] cores[<1] gpus[*],33.3,0.586
+image:alpine/git,argoproj.io/WorkflowTemplate,156,groups[*] tasks[*] cores[*] gpus[*],28.4,0.466
+image:alpine/helm,argoproj.io/Workflow,6,groups[*] tasks[*] cores[*] gpus[*],19.6,0.052
+image:alpine/helm,argoproj.io/WorkflowTemplate,7,groups[*] tasks[*] cores[*] gpus[*],3.2,0.052
+image:alpine/k8s,apps/Deployment,20,groups[1] tasks[*] cores[<1] gpus[*],69.8,0.349
+image:alpine/k8s,core/Pod,5,groups[1] tasks[*] cores[<1] gpus[*],62.5,0.324
+image:alpine/k8s,batch/Job,36,groups[1] tasks[*] cores[<1] gpus[*],46.4,0.3
+image:alpine/k8s,apps/DaemonSet,7,groups[*] tasks[*] cores[*] gpus[*],97.5,0.784
+image:alpine/k8s,argoproj.io/Workflow,17,groups[*] tasks[*] cores[*] gpus[*],11.0,0.412
+image:alpine/k8s,batch/CronJob,35,groups[1] tasks[*] cores[<1] gpus[*],61.1,0.32
+image:alpine/k8s,argoproj.io/WorkflowTemplate,24,groups[*] tasks[*] cores[*] gpus[*],41.3,0.417
+image:alpine/kubectl,batch/Job,7,groups[1] tasks[*] cores[<1] gpus[*],37.2,0.113
+image:alpine/kubectl,batch/CronJob,7,groups[1] tasks[*] cores[<1] gpus[*],48.8,0.156
+image:alpine/kubectl,argoproj.io/WorkflowTemplate,6,,0.0,0.259
+image:alpine/openssl,apps/Deployment,7,groups[1] tasks[*] cores[<1] gpus[*],63.5,0.299
+image:alpine/openssl,apps/StatefulSet,5,groups[1] tasks[*] cores[<1] gpus[*],77.7,0.299
+image:alpine/socat,apps/Deployment,11,groups[2] tasks[*] cores[<1] gpus[*],57.5,0.546
+image:alpine/socat,core/Pod,5,groups[1] tasks[*] cores[<1] gpus[*],10.9,0.323
+image:alpine/socat,apps/StatefulSet,38,groups[1] tasks[*] cores[<1] gpus[*],0.5,0.347
+image:alpine/socat,apps/DaemonSet,6,groups[*] tasks[*] cores[*] gpus[*],69.4,0.57
+image:amazon/aws-cli,apps/Deployment,46,groups[1] tasks[*] cores[<1] gpus[*],14.6,0.555
+image:amazon/aws-cli,core/Pod,38,groups[1] tasks[*] cores[3-4] gpus[*],27.5,0.386
+image:amazon/aws-cli,batch/Job,90,groups[1] tasks[*] cores[<1] gpus[*],19.0,0.363
+image:amazon/aws-cli,argoproj.io/Workflow,9,groups[*] tasks[*] cores[*] gpus[*],47.3,0.409
+image:amazon/aws-cli,batch/CronJob,42,groups[1] tasks[*] cores[<1] gpus[*],35.6,0.354
+image:amazon/aws-cli,argoproj.io/WorkflowTemplate,18,groups[*] tasks[*] cores[*] gpus[*],67.2,0.496
+image:amazon/aws-efs-csi-driver,apps/Deployment,5,,0.0,0.0
+image:amazon/aws-efs-csi-driver,apps/StatefulSet,10,,0.0,0.0
+image:amazon/aws-efs-csi-driver,apps/DaemonSet,33,,0.0,0.0
+image:amazon/aws-fsx-csi-driver,apps/Deployment,23,,0.0,0.0
+image:amazon/aws-fsx-csi-driver,apps/StatefulSet,38,,0.0,0.0
+image:amazon/aws-fsx-csi-driver,apps/DaemonSet,60,,0.0,0.0
+image:amazonlinux,core/Pod,22,groups[1] tasks[*] cores[<1] gpus[*],10.6,0.115
+image:amazonlinux,apps/DaemonSet,13,,0.0,0.115
+image:amazonlinux/amazonlinux,core/Pod,10,groups[1] tasks[*] cores[*] gpus[5-8],29.4,0.332
+image:amazonlinux/amazonlinux,batch/Job,19,groups[5-8] tasks[*] cores[5-8] gpus[*],10.3,0.213
+image:amazonlinux/amazonlinux,batch/CronJob,12,,0.0,0.236
+image:apache/airflow,apps/Deployment,20,groups[1] tasks[*] cores[<1] gpus[*],52.3,0.099
+image:apache/airflow,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],14.6,0.172
+image:apache/airflow,apps/StatefulSet,6,groups[1] tasks[*] cores[<1] gpus[*],61.8,0.106
+image:apache/kafka,apps/Deployment,12,groups[1] tasks[*] cores[<1] gpus[*],71.0,0.026
+image:apache/kafka,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],66.0,0.02
+image:apache/kafka,apps/StatefulSet,17,groups[1] tasks[*] cores[<1] gpus[*],70.3,0.026
+image:apache/spark,apps/Deployment,13,groups[1] tasks[*] cores[<1] gpus[*],76.1,0.919
+image:apache/spark,sparkoperator.k8s.io/SparkApplication,40,groups[2] tasks[*] cores[2] gpus[*],41.0,0.919
+image:apache/superset,apps/Deployment,10,groups[1] tasks[*] cores[<1] gpus[*],68.0,0.227
+image:apache/superset,batch/Job,6,groups[1] tasks[*] cores[<1] gpus[*],20.7,0.227
+image:apachepulsar/pulsar,apps/Deployment,7,groups[1] tasks[*] cores[<1] gpus[*],49.3,0.598
+image:apachepulsar/pulsar,batch/Job,9,groups[1] tasks[*] cores[<1] gpus[*],0.2,0.591
+image:apachepulsar/pulsar,apps/StatefulSet,9,groups[1] tasks[*] cores[1] gpus[*],33.9,0.891
+image:app,apps/Deployment,24,groups[1] tasks[*] cores[<1] gpus[*],36.1,0.394
+image:app,core/Pod,10,groups[1] tasks[*] cores[1] gpus[*],47.8,0.394
+image:appropriate/curl,apps/Deployment,5,groups[1] tasks[*] cores[<1] gpus[*],40.0,0.275
+image:appropriate/curl,argoproj.io/Workflow,49,groups[*] tasks[*] cores[*] gpus[*],10.7,0.275
+image:aquasec/kube-bench,batch/Job,16,groups[1] tasks[*] cores[<1] gpus[*],2.4,0.193
+image:aquasec/kube-bench,batch/CronJob,14,groups[1] tasks[*] cores[<1] gpus[*],42.3,0.193
+image:aquasec/trivy,apps/Deployment,12,groups[1] tasks[*] cores[<1] gpus[*],93.4,0.596
+image:aquasec/trivy,argoproj.io/Workflow,6,groups[*] tasks[*] cores[*] gpus[*],31.0,0.449
+image:aquasec/trivy,batch/CronJob,16,groups[1] tasks[*] cores[<1] gpus[*],60.3,0.348
+image:aquasec/trivy,argoproj.io/WorkflowTemplate,11,groups[*] tasks[*] cores[*] gpus[*],15.9,0.43
+image:argoproj/argocd,apps/Deployment,98,groups[1] tasks[*] cores[<1] gpus[*],5.0,0.039
+image:argoproj/argocd,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],0.2,0.026
+image:argoproj/argocd,apps/StatefulSet,59,groups[1] tasks[*] cores[*] gpus[*],2.4,0.03
+image:argoproj/argocd,argoproj.io/WorkflowTemplate,34,groups[*] tasks[*] cores[*] gpus[*],6.7,0.051
+image:argoproj/argocli,apps/Deployment,342,groups[1] tasks[*] cores[<1] gpus[*],1.3,0.395
+image:argoproj/argocli,argoproj.io/Workflow,23,groups[*] tasks[*] cores[*] gpus[*],91.1,0.779
+image:argoproj/argocli,argoproj.io/WorkflowTemplate,5,,0.0,0.395
+image:argoproj/argosay,argoproj.io/Workflow,58,groups[*] tasks[*] cores[*] gpus[*],0.5,0.008
+image:argoproj/argosay,argoproj.io/WorkflowTemplate,49,groups[*] tasks[*] cores[*] gpus[*],4.4,0.018
+image:argoproj/argosay,argoproj.io/CronWorkflow,31,,0.0,0.012
+image:azure-cli,apps/Deployment,36,,0.0,0.047
+image:azure-cli,batch/CronJob,6,groups[1] tasks[*] cores[<1] gpus[*],9.1,0.047
+image:bash,apps/Deployment,14,groups[2] tasks[*] cores[<1] gpus[*],29.4,0.283
+image:bash,core/Pod,13,groups[1] tasks[*] cores[<1] gpus[*],11.6,0.186
+image:bash,batch/Job,33,groups[1] tasks[*] cores[<1] gpus[*],7.0,0.197
+image:bash,apps/DaemonSet,6,groups[*] tasks[*] cores[*] gpus[*],78.4,0.563
+image:bash,argoproj.io/Workflow,31,groups[*] tasks[*] cores[*] gpus[*],11.9,0.187
+image:bash,batch/CronJob,5,groups[1] tasks[*] cores[<1] gpus[*],6.9,0.179
+image:beats/metricbeat,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.999
+image:beats/metricbeat,apps/DaemonSet,6,groups[*] tasks[*] cores[*] gpus[*],99.8,0.999
+image:bitnami/etcd,apps/StatefulSet,8,groups[3-4] tasks[*] cores[<1] gpus[*],0.2,0.001
+image:bitnami/etcd,batch/CronJob,7,,0.0,0.001
+image:bitnami/git,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],20.0,0.083
+image:bitnami/git,core/Pod,7,groups[1] tasks[*] cores[<1] gpus[*],13.8,0.066
+image:bitnami/git,argoproj.io/WorkflowTemplate,7,groups[*] tasks[*] cores[*] gpus[*],11.8,0.144
+image:bitnami/kafka,apps/Deployment,11,groups[1] tasks[*] cores[<1] gpus[*],0.5,0.218
+image:bitnami/kafka,apps/StatefulSet,25,groups[3-4] tasks[*] cores[2] gpus[*],31.6,0.218
+image:bitnami/kubectl,apps/Deployment,42,groups[1] tasks[*] cores[<1] gpus[*],43.2,0.277
+image:bitnami/kubectl,core/Pod,34,groups[1] tasks[*] cores[<1] gpus[*],16.3,0.158
+image:bitnami/kubectl,batch/Job,80,groups[1] tasks[*] cores[<1] gpus[*],26.3,0.204
+image:bitnami/kubectl,apps/DaemonSet,12,groups[*] tasks[*] cores[*] gpus[*],65.9,0.387
+image:bitnami/kubectl,argoproj.io/Workflow,84,groups[*] tasks[*] cores[*] gpus[*],14.2,0.158
+image:bitnami/kubectl,batch/CronJob,78,groups[1] tasks[*] cores[<1] gpus[*],14.7,0.156
+image:bitnami/kubectl,argoproj.io/WorkflowTemplate,46,groups[*] tasks[*] cores[*] gpus[*],20.5,0.167
+image:bitnami/kubectl,argoproj.io/CronWorkflow,5,groups[*] tasks[*] cores[*] gpus[*],11.1,0.156
+image:bitnami/memcached,apps/Deployment,13,groups[1] tasks[*] cores[<1] gpus[*],99.5,0.003
+image:bitnami/memcached,apps/StatefulSet,5,groups[1] tasks[*] cores[<1] gpus[*],98.3,0.003
+image:bitnami/minideb,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],8.6,0.313
+image:bitnami/minideb,apps/StatefulSet,22,groups[1] tasks[*] cores[<1] gpus[*],59.5,0.313
+image:bitnami/minio,apps/Deployment,21,groups[1] tasks[*] cores[<1] gpus[*],38.4,0.458
+image:bitnami/minio,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],74.2,0.406
+image:bitnami/minio,apps/StatefulSet,6,groups[3-4] tasks[*] cores[1] gpus[*],1.7,0.595
+image:bitnami/mongodb,apps/Deployment,23,groups[1] tasks[*] cores[<1] gpus[*],82.4,0.448
+image:bitnami/mongodb,apps/StatefulSet,15,groups[1] tasks[*] cores[<1] gpus[*],13.5,0.448
+image:bitnami/postgresql,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],79.5,0.004
+image:bitnami/postgresql,apps/StatefulSet,74,groups[1] tasks[*] cores[<1] gpus[*],74.8,0.004
+image:bitnami/redis,apps/Deployment,13,groups[1] tasks[*] cores[<1] gpus[*],25.0,0.15
+image:bitnami/redis,apps/StatefulSet,54,groups[1] tasks[*] cores[<1] gpus[*],22.0,0.15
+image:bitnami/spark,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],37.1,0.607
+image:bitnami/spark,apps/StatefulSet,8,groups[2] tasks[*] cores[1] gpus[*],18.0,0.692
+image:bitnami/spark,sparkoperator.k8s.io/SparkApplication,5,groups[2] tasks[*] cores[2] gpus[*],56.7,0.915
+image:bitnami/thanos,apps/Deployment,20,groups[1] tasks[*] cores[<1] gpus[*],17.1,0.131
+image:bitnami/thanos,apps/StatefulSet,14,groups[1] tasks[*] cores[<1] gpus[*],43.2,0.131
+image:bitnami/zookeeper,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],40.1,0.143
+image:bitnami/zookeeper,apps/StatefulSet,24,groups[1] tasks[*] cores[<1] gpus[*],30.2,0.143
+image:bitnamilegacy/kubectl,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],9.7,0.088
+image:bitnamilegacy/kubectl,batch/CronJob,7,groups[1] tasks[*] cores[<1] gpus[*],38.9,0.088
+image:bmuschko/nodejs-hello-world,apps/Deployment,6,,0.0,0.279
+image:bmuschko/nodejs-hello-world,core/Pod,10,groups[1] tasks[*] cores[<1] gpus[*],45.9,0.279
+image:brancz/kube-rbac-proxy,apps/Deployment,68,groups[1] tasks[*] cores[<1] gpus[*],91.5,0.601
+image:brancz/kube-rbac-proxy,apps/StatefulSet,12,groups[1] tasks[*] cores[<1] gpus[*],39.0,0.585
+image:brancz/kube-rbac-proxy,apps/DaemonSet,26,groups[*] tasks[*] cores[*] gpus[*],97.7,0.944
+image:brentley/ecsdemo-nodejs,apps/Deployment,12,groups[3-4] tasks[*] cores[3-4] gpus[*],55.4,0.356
+image:brentley/ecsdemo-nodejs,core/Pod,7,,0.0,0.356
+image:busybox,apps/Deployment,740,groups[1] tasks[*] cores[<1] gpus[*],22.8,0.433
+image:busybox,core/Pod,1056,groups[1] tasks[*] cores[<1] gpus[*],15.1,0.402
+image:busybox,batch/Job,604,groups[1] tasks[*] cores[<1] gpus[*],11.8,0.381
+image:busybox,apps/StatefulSet,300,groups[1] tasks[*] cores[<1] gpus[*],20.5,0.457
+image:busybox,apps/DaemonSet,211,groups[*] tasks[*] cores[*] gpus[*],56.5,0.565
+image:busybox,argoproj.io/Workflow,154,groups[*] tasks[*] cores[*] gpus[*],9.8,0.427
+image:busybox,batch/CronJob,463,groups[1] tasks[*] cores[<1] gpus[*],13.1,0.392
+image:busybox,argoproj.io/WorkflowTemplate,61,groups[*] tasks[*] cores[*] gpus[*],22.4,0.45
+image:busybox,ray.io/RayCluster,175,groups[2] tasks[*] cores[1] gpus[*],22.3,0.869
+image:busybox,argoproj.io/CronWorkflow,32,,0.0,0.429
+image:busybox,kubeflow.org/PyTorchJob,5,groups[3-4] tasks[*] cores[3-4] gpus[*],31.3,0.683
+image:busybox,jobset.x-k8s.io/JobSet,27,groups[2] tasks[*] cores[<1] gpus[*],13.0,0.522
+image:busybox,ray.io/RayJob,6,groups[9-16] tasks[*] cores[129-256] gpus[*],10.4,0.507
+image:busybox,batch.volcano.sh/Job,12,groups[2] tasks[*] cores[<1] gpus[*],17.6,0.5
+image:busybox,leaderworkerset.x-k8s.io/LeaderWorkerSet,9,groups[2] tasks[*] cores[2] gpus[*],19.2,0.669
+image:busybox,kubeflow.org/TFJob,6,groups[3-4] tasks[*] cores[3-4] gpus[*],81.2,0.896
+image:byrnedo/alpine-curl,apps/Deployment,5,,0.0,0.017
+image:byrnedo/alpine-curl,core/Pod,9,,0.0,0.017
+image:byrnedo/alpine-curl,argoproj.io/Workflow,5,groups[*] tasks[*] cores[*] gpus[*],6.6,0.034
+image:cassandra,apps/Deployment,8,groups[1] tasks[*] cores[3-4] gpus[*],45.3,0.363
+image:cassandra,batch/Job,15,groups[1] tasks[*] cores[<1] gpus[*],13.0,0.23
+image:cassandra,apps/StatefulSet,20,groups[1] tasks[*] cores[<1] gpus[*],31.2,0.296
+image:centos,apps/Deployment,22,groups[1] tasks[*] cores[<1] gpus[*],3.6,0.047
+image:centos,core/Pod,90,groups[1] tasks[*] cores[1] gpus[*],10.1,0.106
+image:centos,batch/Job,48,groups[1] tasks[*] cores[<1] gpus[*],0.8,0.043
+image:centos,batch/CronJob,5,,0.0,0.051
+image:chrislusf/seaweedfs,apps/Deployment,78,groups[1] tasks[*] cores[<1] gpus[*],79.3,0.183
+image:chrislusf/seaweedfs,apps/StatefulSet,9,groups[1] tasks[*] cores[<1] gpus[*],45.5,0.183
+image:chromadb/chroma,apps/Deployment,6,groups[1] tasks[*] cores[<1] gpus[*],23.1,0.587
+image:chromadb/chroma,apps/StatefulSet,9,groups[1] tasks[*] cores[<1] gpus[*],89.7,0.587
+image:clickhouse/clickhouse-server,apps/Deployment,15,groups[1] tasks[*] cores[<1] gpus[*],26.7,0.274
+image:clickhouse/clickhouse-server,batch/Job,12,groups[1] tasks[*] cores[<1] gpus[*],13.7,0.339
+image:clickhouse/clickhouse-server,apps/StatefulSet,25,groups[1] tasks[*] cores[<1] gpus[*],38.6,0.578
+image:cloud-provider-gcp/gcp-compute-persistent-disk-csi-driver,apps/Deployment,5,,0.0,0.0
+image:cloud-provider-gcp/gcp-compute-persistent-disk-csi-driver,apps/StatefulSet,86,,0.0,0.0
+image:cloud-provider-gcp/gcp-compute-persistent-disk-csi-driver,apps/DaemonSet,90,,0.0,0.0
+image:cloudnative-pg/postgresql,apps/Deployment,6,groups[1] tasks[*] cores[<1] gpus[*],92.2,0.362
+image:cloudnative-pg/postgresql,batch/Job,13,groups[1] tasks[*] cores[<1] gpus[*],25.9,0.367
+image:cloudnative-pg/postgresql,batch/CronJob,10,groups[1] tasks[*] cores[<1] gpus[*],74.8,0.176
+image:cloudsql-docker/gce-proxy,apps/Deployment,135,groups[1] tasks[*] cores[<1] gpus[*],13.9,0.665
+image:cloudsql-docker/gce-proxy,apps/StatefulSet,5,groups[3-4] tasks[*] cores[<1] gpus[*],67.0,0.665
+image:cluster-autoscaler,apps/Deployment,11,groups[1] tasks[*] cores[<1] gpus[*],99.9,0.0
+image:cluster-autoscaler,core/Pod,114,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.0
+image:cockroachdb/cockroach,core/Pod,6,,0.0,0.095
+image:cockroachdb/cockroach,batch/Job,7,,0.0,0.095
+image:cockroachdb/cockroach,apps/StatefulSet,137,groups[3-4] tasks[*] cores[3-4] gpus[*],28.6,0.19
+image:confluentinc/cp-kafka,apps/Deployment,15,groups[1] tasks[*] cores[<1] gpus[*],82.3,0.52
+image:confluentinc/cp-kafka,core/Pod,11,,0.0,0.458
+image:confluentinc/cp-kafka,batch/Job,9,groups[1] tasks[*] cores[<1] gpus[*],13.6,0.315
+image:confluentinc/cp-kafka,apps/StatefulSet,32,groups[1] tasks[*] cores[<1] gpus[*],24.9,0.483
+image:confluentinc/cp-ksqldb-cli,apps/Deployment,5,,0.0,0.0
+image:confluentinc/cp-ksqldb-cli,core/Pod,5,,0.0,0.0
+image:confluentinc/cp-schema-registry,apps/Deployment,23,groups[1] tasks[*] cores[<1] gpus[*],33.1,0.262
+image:confluentinc/cp-schema-registry,core/Pod,6,,0.0,0.262
+image:confluentinc/cp-zookeeper,apps/Deployment,14,groups[1] tasks[*] cores[<1] gpus[*],41.8,0.238
+image:confluentinc/cp-zookeeper,core/Pod,6,,0.0,0.288
+image:confluentinc/cp-zookeeper,apps/StatefulSet,16,groups[1] tasks[*] cores[<1] gpus[*],23.8,0.212
+image:controller,apps/Deployment,235,groups[1] tasks[*] cores[<1] gpus[*],91.3,0.073
+image:controller,apps/StatefulSet,12,groups[1] tasks[*] cores[<1] gpus[*],87.9,0.073
+image:coreos/etcd,apps/Deployment,71,groups[1] tasks[*] cores[<1] gpus[*],4.5,0.241
+image:coreos/etcd,core/Pod,32,groups[1] tasks[*] cores[1] gpus[*],0.5,0.285
+image:coreos/etcd,apps/StatefulSet,20,groups[1] tasks[*] cores[<1] gpus[*],38.6,0.501
+image:coreos/kube-rbac-proxy,apps/Deployment,24,groups[1] tasks[*] cores[<1] gpus[*],67.7,1.0
+image:coreos/kube-rbac-proxy,apps/DaemonSet,28,groups[*] tasks[*] cores[*] gpus[*],100.0,1.0
+image:curlimages/curl,apps/Deployment,132,groups[1] tasks[*] cores[<1] gpus[*],50.4,0.352
+image:curlimages/curl,core/Pod,117,groups[1] tasks[*] cores[<1] gpus[*],16.6,0.212
+image:curlimages/curl,batch/Job,164,groups[1] tasks[*] cores[<1] gpus[*],19.1,0.213
+image:curlimages/curl,apps/StatefulSet,7,groups[1] tasks[*] cores[1] gpus[1],17.1,0.327
+image:curlimages/curl,apps/DaemonSet,10,groups[*] tasks[*] cores[*] gpus[*],71.4,0.44
+image:curlimages/curl,argoproj.io/Workflow,80,groups[*] tasks[*] cores[*] gpus[*],9.5,0.209
+image:curlimages/curl,batch/CronJob,78,groups[1] tasks[*] cores[<1] gpus[*],31.1,0.228
+image:curlimages/curl,argoproj.io/WorkflowTemplate,58,groups[*] tasks[*] cores[*] gpus[*],32.0,0.238
+image:curlimages/curl,argoproj.io/CronWorkflow,5,groups[*] tasks[*] cores[*] gpus[*],27.3,0.226
+image:debian,apps/Deployment,15,groups[1] tasks[*] cores[<1] gpus[*],56.4,0.446
+image:debian,core/Pod,110,groups[1] tasks[*] cores[*] gpus[1],11.4,0.278
+image:debian,batch/Job,19,groups[1] tasks[*] cores[<1] gpus[*],5.9,0.236
+image:debian,apps/StatefulSet,119,groups[1] tasks[*] cores[<1] gpus[*],18.9,0.214
+image:debian,apps/DaemonSet,5,groups[*] tasks[*] cores[*] gpus[*],80.5,0.556
+image:debian,argoproj.io/Workflow,77,groups[*] tasks[*] cores[*] gpus[*],15.3,0.232
+image:debian,batch/CronJob,5,groups[1] tasks[*] cores[<1] gpus[*],32.5,0.242
+image:debian,argoproj.io/WorkflowTemplate,12,groups[*] tasks[*] cores[*] gpus[*],28.4,0.256
+image:dlc-demo,core/Pod,15,,0.0,0.0
+image:dlc-demo,batch/Job,15,,0.0,0.0
+image:docker,apps/Deployment,40,groups[1] tasks[*] cores[<1] gpus[*],40.5,0.438
+image:docker,core/Pod,17,groups[1] tasks[*] cores[<1] gpus[*],31.6,0.508
+image:docker,batch/Job,9,groups[1] tasks[*] cores[5-8] gpus[1],25.2,0.677
+image:docker,apps/StatefulSet,10,groups[1] tasks[*] cores[33-64] gpus[5-8],24.6,0.696
+image:docker,argoproj.io/Workflow,74,groups[*] tasks[*] cores[*] gpus[*],3.9,0.436
+image:docker,argoproj.io/WorkflowTemplate,9,groups[*] tasks[*] cores[*] gpus[*],51.3,0.483
+image:docker/library/busybox,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],41.7,0.173
+image:docker/library/busybox,core/Pod,11,groups[1] tasks[*] cores[<1] gpus[*],38.6,0.159
+image:docker/library/busybox,batch/Job,6,groups[1] tasks[*] cores[1] gpus[*],21.8,0.318
+image:docker/library/python,apps/Deployment,15,groups[1] tasks[*] cores[<1] gpus[*],60.0,0.687
+image:docker/library/python,batch/Job,6,groups[1] tasks[*] cores[3-4] gpus[*],45.2,0.687
+image:docker/library/redis,apps/Deployment,19,groups[1] tasks[*] cores[<1] gpus[*],9.0,0.046
+image:docker/library/redis,apps/StatefulSet,5,,0.0,0.046
+image:docker/whalesay,batch/Job,10,groups[1] tasks[*] cores[<1] gpus[*],9.6,0.07
+image:docker/whalesay,argoproj.io/Workflow,260,groups[*] tasks[*] cores[*] gpus[*],10.1,0.056
+image:docker/whalesay,argoproj.io/WorkflowTemplate,86,groups[*] tasks[*] cores[*] gpus[*],2.6,0.031
+image:docker/whalesay,argoproj.io/CronWorkflow,50,,0.0,0.039
+image:e2e-test-images/agnhost,apps/Deployment,81,groups[1] tasks[*] cores[<1] gpus[*],8.4,0.454
+image:e2e-test-images/agnhost,core/Pod,122,groups[1] tasks[*] cores[<1] gpus[*],14.8,0.42
+image:e2e-test-images/agnhost,batch/Job,8,groups[3-4] tasks[*] cores[3-4] gpus[*],29.9,0.836
+image:e2e-test-images/busybox,core/Pod,64,,0.0,0.0
+image:e2e-test-images/busybox,apps/StatefulSet,85,,0.0,0.0
+image:elasticsearch,apps/Deployment,18,groups[1] tasks[*] cores[<1] gpus[*],43.2,0.397
+image:elasticsearch,apps/StatefulSet,41,groups[1] tasks[*] cores[<1] gpus[*],44.7,0.397
+image:elasticsearch/elasticsearch,apps/Deployment,17,groups[1] tasks[*] cores[<1] gpus[*],43.3,0.336
+image:elasticsearch/elasticsearch,core/Pod,13,groups[1] tasks[*] cores[<1] gpus[*],4.1,0.529
+image:elasticsearch/elasticsearch,apps/StatefulSet,64,groups[1] tasks[*] cores[<1] gpus[*],36.1,0.61
+image:envoyproxy/envoy,apps/Deployment,73,groups[1] tasks[*] cores[<1] gpus[*],15.8,0.208
+image:envoyproxy/envoy,core/Pod,17,groups[1] tasks[*] cores[<1] gpus[*],30.2,0.203
+image:envoyproxy/envoy,apps/DaemonSet,103,groups[*] tasks[*] cores[*] gpus[*],6.0,0.26
+image:etcd,apps/Deployment,28,,0.0,0.495
+image:etcd,core/Pod,149,groups[1] tasks[*] cores[<1] gpus[*],58.6,0.294
+image:etcd,apps/StatefulSet,132,groups[1] tasks[*] cores[<1] gpus[*],57.2,0.67
+image:etcd,batch/CronJob,12,groups[1] tasks[*] cores[<1] gpus[*],22.9,0.285
+image:fluent/fluent-bit,apps/Deployment,44,groups[1] tasks[*] cores[2] gpus[*],29.4,0.624
+image:fluent/fluent-bit,core/Pod,13,groups[1] tasks[*] cores[<1] gpus[*],80.9,0.701
+image:fluent/fluent-bit,apps/StatefulSet,5,groups[1] tasks[*] cores[<1] gpus[*],4.4,0.619
+image:fluent/fluent-bit,apps/DaemonSet,67,groups[*] tasks[*] cores[*] gpus[*],58.1,0.718
+image:fluent/fluent-bit,ray.io/RayCluster,15,groups[1] tasks[*] cores[2] gpus[*],97.3,0.837
+image:fluent/fluentd,core/Pod,8,groups[1] tasks[*] cores[<1] gpus[*],6.8,0.479
+image:fluent/fluentd,apps/DaemonSet,34,groups[*] tasks[*] cores[*] gpus[*],67.2,0.479
+image:fluentd,core/Pod,10,groups[1] tasks[*] cores[<1] gpus[*],38.5,0.35
+image:fluentd,apps/DaemonSet,34,groups[*] tasks[*] cores[*] gpus[*],31.1,0.35
+image:fluentd-gcp,core/Pod,44,groups[1] tasks[*] cores[<1] gpus[*],1.2,1.0
+image:fluentd-gcp,apps/DaemonSet,35,groups[*] tasks[*] cores[*] gpus[*],100.0,1.0
+image:gce-ai-infra/gpudirect-tcpxo/nccl-plugin-gpudirecttcpx-dev,core/Pod,8,groups[1] tasks[*] cores[*] gpus[5-8],96.9,0.95
+image:gce-ai-infra/gpudirect-tcpxo/nccl-plugin-gpudirecttcpx-dev,batch/Job,9,groups[2] tasks[*] cores[*] gpus[9-16],100.0,1.0
+image:gce-ai-infra/gpudirect-tcpxo/nccl-plugin-gpudirecttcpx-dev,apps/DaemonSet,6,groups[*] tasks[*] cores[*] gpus[*],2.0,0.95
+image:getmeili/meilisearch,apps/Deployment,6,groups[1] tasks[*] cores[<1] gpus[*],88.0,0.04
+image:getmeili/meilisearch,apps/StatefulSet,6,groups[1] tasks[*] cores[<1] gpus[*],68.9,0.04
+image:giantswarm/tiny-tools,core/Pod,5,,0.0,0.0
+image:giantswarm/tiny-tools,batch/Job,10,,0.0,0.0
+image:git-sync,apps/Deployment,6,,0.0,0.0
+image:git-sync,core/Pod,5,,0.0,0.0
+image:git-sync/git-sync,apps/Deployment,15,groups[1] tasks[*] cores[<1] gpus[*],13.8,0.388
+image:git-sync/git-sync,core/Pod,39,groups[1] tasks[*] cores[9-16] gpus[*],20.9,0.478
+image:git-sync/git-sync,batch/Job,5,groups[1] tasks[*] cores[2] gpus[1],23.7,0.838
+image:git-sync/git-sync,apps/StatefulSet,5,groups[1] tasks[*] cores[<1] gpus[*],22.6,0.398
+image:gitea/gitea,apps/Deployment,21,groups[1] tasks[*] cores[<1] gpus[*],90.0,0.047
+image:gitea/gitea,apps/StatefulSet,7,groups[1] tasks[*] cores[<1] gpus[*],71.1,0.047
+image:gke-release/gcp-compute-persistent-disk-csi-driver,apps/StatefulSet,34,,0.0,0.0
+image:gke-release/gcp-compute-persistent-disk-csi-driver,apps/DaemonSet,34,,0.0,0.0
+image:go-containerregistry/crane,argoproj.io/Workflow,6,groups[*] tasks[*] cores[*] gpus[*],90.0,0.626
+image:go-containerregistry/crane,argoproj.io/WorkflowTemplate,6,groups[*] tasks[*] cores[*] gpus[*],4.7,0.626
+image:golang,apps/Deployment,10,groups[1] tasks[*] cores[<1] gpus[*],66.3,0.425
+image:golang,core/Pod,10,,0.0,0.317
+image:golang,batch/Job,6,groups[1] tasks[*] cores[<1] gpus[*],42.7,0.556
+image:golang,argoproj.io/Workflow,63,groups[*] tasks[*] cores[*] gpus[*],11.7,0.305
+image:golang,argoproj.io/WorkflowTemplate,53,groups[*] tasks[*] cores[*] gpus[*],17.6,0.318
+image:google-samples/hello-app,apps/Deployment,63,groups[1] tasks[*] cores[<1] gpus[*],10.3,0.119
+image:google-samples/hello-app,core/Pod,33,groups[1] tasks[*] cores[<1] gpus[*],26.4,0.119
+image:google-samples/node-hello,apps/Deployment,31,,0.0,0.002
+image:google-samples/node-hello,core/Pod,56,groups[1] tasks[*] cores[<1] gpus[*],0.4,0.002
+image:google.com/cloudsdktool/cloud-sdk,apps/Deployment,7,groups[1] tasks[*] cores[17-32] gpus[5-8],43.8,0.774
+image:google.com/cloudsdktool/cloud-sdk,core/Pod,90,groups[1] tasks[*] cores[<1] gpus[*],57.8,0.564
+image:google.com/cloudsdktool/cloud-sdk,batch/Job,6,groups[1] tasks[*] cores[<1] gpus[*],71.9,0.428
+image:google.com/cloudsdktool/cloud-sdk,batch/CronJob,6,groups[1] tasks[*] cores[<1] gpus[*],46.4,0.459
+image:google/cloud-sdk,apps/Deployment,15,groups[1] tasks[*] cores[5-8] gpus[1],55.7,0.621
+image:google/cloud-sdk,core/Pod,22,groups[1] tasks[*] cores[<1] gpus[*],51.2,0.339
+image:google/cloud-sdk,batch/Job,16,groups[1] tasks[*] cores[5-8] gpus[*],8.2,0.309
+image:google/cloud-sdk,argoproj.io/Workflow,32,groups[*] tasks[*] cores[*] gpus[*],13.5,0.362
+image:google/cloud-sdk,batch/CronJob,12,groups[1] tasks[*] cores[<1] gpus[*],37.8,0.286
+image:google_containers/pause,apps/Deployment,7,groups[1] tasks[*] cores[<1] gpus[*],86.3,0.801
+image:google_containers/pause,core/Pod,11,groups[1] tasks[*] cores[1] gpus[*],3.1,0.53
+image:google_containers/pause,apps/DaemonSet,14,groups[*] tasks[*] cores[*] gpus[*],47.1,0.575
+image:google_samples/gb-frontend,apps/Deployment,15,groups[3-4] tasks[*] cores[<1] gpus[*],60.4,1.0
+image:google_samples/gb-frontend,core/Pod,29,groups[1] tasks[*] cores[<1] gpus[*],100.0,1.0
+image:grafana/alloy,apps/Deployment,16,groups[1] tasks[*] cores[<1] gpus[*],94.4,0.497
+image:grafana/alloy,apps/StatefulSet,8,groups[1] tasks[*] cores[<1] gpus[*],97.6,0.505
+image:grafana/alloy,apps/DaemonSet,29,groups[*] tasks[*] cores[*] gpus[*],98.3,0.992
+image:grafana/grafana,apps/Deployment,520,groups[1] tasks[*] cores[<1] gpus[*],62.1,0.022
+image:grafana/grafana,core/Pod,7,groups[1] tasks[*] cores[<1] gpus[*],55.3,0.01
+image:grafana/grafana,apps/StatefulSet,20,groups[1] tasks[*] cores[<1] gpus[*],51.2,0.013
+image:grafana/k6,apps/Deployment,5,groups[*] tasks[*] cores[*] gpus[*],34.4,0.454
+image:grafana/k6,batch/Job,23,groups[1] tasks[*] cores[<1] gpus[*],41.2,0.454
+image:grafana/loki,apps/Deployment,74,groups[1] tasks[*] cores[<1] gpus[*],46.3,0.112
+image:grafana/loki,apps/StatefulSet,93,groups[1] tasks[*] cores[<1] gpus[*],24.5,0.112
+image:grafana/mimir,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],29.9,0.315
+image:grafana/mimir,apps/StatefulSet,9,groups[1] tasks[*] cores[<1] gpus[*],41.5,0.315
+image:grafana/promtail,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],92.3,0.844
+image:grafana/promtail,apps/DaemonSet,80,groups[*] tasks[*] cores[*] gpus[*],56.7,0.844
+image:grafana/tempo,apps/Deployment,30,groups[1] tasks[*] cores[<1] gpus[*],42.8,0.214
+image:grafana/tempo,apps/StatefulSet,15,groups[1] tasks[*] cores[<1] gpus[*],85.8,0.214
+image:groundnuty/k8s-wait-for,apps/Deployment,6,groups[2] tasks[*] cores[<1] gpus[*],93.7,0.959
+image:groundnuty/k8s-wait-for,batch/Job,10,groups[1] tasks[*] cores[*] gpus[*],90.7,0.959
+image:haproxy,apps/Deployment,32,groups[1] tasks[*] cores[<1] gpus[*],24.0,0.287
+image:haproxy,core/Pod,14,groups[1] tasks[*] cores[<1] gpus[*],8.5,0.328
+image:haproxy,apps/DaemonSet,5,groups[*] tasks[*] cores[*] gpus[*],70.5,0.473
+image:hashicorp/http-echo,apps/Deployment,80,groups[2] tasks[*] cores[<1] gpus[*],17.9,0.122
+image:hashicorp/http-echo,core/Pod,52,groups[1] tasks[*] cores[<1] gpus[*],3.3,0.122
+image:hashicorp/vault,apps/Deployment,15,groups[1] tasks[*] cores[<1] gpus[*],79.6,0.288
+image:hashicorp/vault,core/Pod,17,groups[1] tasks[*] cores[<1] gpus[*],0.1,0.386
+image:hashicorp/vault,batch/Job,12,groups[1] tasks[*] cores[<1] gpus[*],38.6,0.143
+image:hashicorp/vault,apps/StatefulSet,44,groups[1] tasks[*] cores[<1] gpus[*],17.7,0.221
+image:hashicorp/vault,batch/CronJob,10,groups[1] tasks[*] cores[<1] gpus[*],68.7,0.206
+image:hello-world,apps/Deployment,6,groups[1] tasks[*] cores[<1] gpus[*],88.3,0.74
+image:hello-world,core/Pod,10,groups[1] tasks[*] cores[9-16] gpus[*],12.4,0.74
+image:httpd,apps/Deployment,131,groups[1] tasks[*] cores[<1] gpus[*],27.5,0.22
+image:httpd,core/Pod,66,groups[1] tasks[*] cores[<1] gpus[*],6.9,0.146
+image:httpd,apps/StatefulSet,7,groups[2] tasks[*] cores[<1] gpus[*],22.2,0.183
+image:httpd,apps/DaemonSet,5,groups[*] tasks[*] cores[*] gpus[*],18.2,0.216
+image:huggingface/text-generation-inference,apps/Deployment,19,groups[1] tasks[*] cores[3-4] gpus[1],46.7,0.346
+image:huggingface/text-generation-inference,core/Pod,5,groups[1] tasks[*] cores[3-4] gpus[1],92.7,0.346
+image:image,apps/Deployment,12,groups[1] tasks[*] cores[5-8] gpus[*],36.1,0.435
+image:image,batch/Job,7,groups[1] tasks[*] cores[5-8] gpus[*],27.9,0.579
+image:image,argoproj.io/Workflow,24,,0.0,0.55
+image:image_placeholder,apps/Deployment,6,groups[2] tasks[*] cores[<1] gpus[*],77.4,0.868
+image:image_placeholder,batch/Job,5,groups[1] tasks[*] cores[3-4] gpus[1],51.2,0.868
+image:image_url,apps/Deployment,63,,0.0,0.0
+image:image_url,apps/StatefulSet,15,,0.0,0.0
+image:imagevalue,apps/Deployment,91,,0.0,0.0
+image:imagevalue,core/Pod,91,,0.0,0.0
+image:imagevalue,batch/Job,91,,0.0,0.0
+image:imagevalue,apps/StatefulSet,91,,0.0,0.0
+image:imagevalue,apps/DaemonSet,91,,0.0,0.0
+image:imagevalue,batch/CronJob,91,,0.0,0.0
+image:influxdb,apps/Deployment,27,groups[1] tasks[*] cores[<1] gpus[*],32.4,0.224
+image:influxdb,apps/StatefulSet,14,groups[1] tasks[*] cores[<1] gpus[*],70.9,0.343
+image:influxdb,argoproj.io/Workflow,48,groups[*] tasks[*] cores[*] gpus[*],29.6,0.448
+image:ingress-nginx/controller,apps/Deployment,163,groups[1] tasks[*] cores[<1] gpus[*],93.9,0.952
+image:ingress-nginx/controller,apps/DaemonSet,13,groups[*] tasks[*] cores[*] gpus[*],76.6,0.952
+image:istio/proxyv2,apps/Deployment,112,groups[1] tasks[*] cores[<1] gpus[*],78.3,0.481
+image:istio/proxyv2,core/Pod,13,groups[1] tasks[*] cores[<1] gpus[*],26.5,0.481
+image:jaegertracing/all-in-one,apps/Deployment,133,groups[1] tasks[*] cores[<1] gpus[*],54.2,0.365
+image:jaegertracing/all-in-one,apps/StatefulSet,5,,0.0,0.365
+image:jaegertracing/jaeger-agent,apps/Deployment,5,,0.0,0.486
+image:jaegertracing/jaeger-agent,apps/DaemonSet,11,groups[*] tasks[*] cores[*] gpus[*],69.3,0.486
+image:jenkins/jenkins,apps/Deployment,41,groups[1] tasks[*] cores[<1] gpus[*],35.8,0.357
+image:jenkins/jenkins,core/Pod,10,groups[1] tasks[*] cores[<1] gpus[*],5.5,0.529
+image:jenkins/jenkins,apps/StatefulSet,19,groups[1] tasks[*] cores[<1] gpus[*],69.8,0.685
+image:jimmidyson/configmap-reload,apps/Deployment,86,groups[1] tasks[*] cores[<1] gpus[*],57.8,0.145
+image:jimmidyson/configmap-reload,apps/StatefulSet,22,groups[1] tasks[*] cores[<1] gpus[*],93.7,0.145
+image:jweissig/app,apps/Deployment,12,,0.0,0.0
+image:jweissig/app,core/Pod,8,,0.0,0.0
+image:k8scsi/csi-node-driver-registrar,apps/StatefulSet,19,,0.0,0.072
+image:k8scsi/csi-node-driver-registrar,apps/DaemonSet,84,groups[*] tasks[*] cores[*] gpus[*],13.6,0.072
+image:k8scsi/csi-provisioner,apps/Deployment,26,groups[1] tasks[*] cores[3-4] gpus[*],5.6,0.052
+image:k8scsi/csi-provisioner,apps/StatefulSet,83,groups[1] tasks[*] cores[<1] gpus[*],5.9,0.052
+image:k8scsi/hostpathplugin,apps/StatefulSet,12,,0.0,0.0
+image:k8scsi/hostpathplugin,apps/DaemonSet,15,,0.0,0.0
+image:k8scsi/livenessprobe,apps/StatefulSet,19,groups[1] tasks[*] cores[<1] gpus[*],20.7,0.197
+image:k8scsi/livenessprobe,apps/DaemonSet,59,groups[*] tasks[*] cores[*] gpus[*],18.6,0.197
+image:kaniko-project/executor,core/Pod,47,groups[1] tasks[*] cores[3-4] gpus[*],0.7,0.254
+image:kaniko-project/executor,batch/Job,32,groups[1] tasks[*] cores[2] gpus[*],15.8,0.536
+image:kaniko-project/executor,argoproj.io/Workflow,55,groups[*] tasks[*] cores[*] gpus[*],11.7,0.222
+image:kaniko-project/executor,argoproj.io/WorkflowTemplate,89,groups[*] tasks[*] cores[*] gpus[*],35.8,0.288
+image:keycloak/keycloak,apps/Deployment,76,groups[1] tasks[*] cores[<1] gpus[*],19.6,0.071
+image:keycloak/keycloak,batch/Job,6,groups[1] tasks[*] cores[<1] gpus[*],31.2,0.073
+image:keycloak/keycloak,apps/StatefulSet,18,groups[1] tasks[*] cores[<1] gpus[*],33.0,0.108
+image:kiamol/ch03-numbers-api,apps/Deployment,7,,0.0,0.0
+image:kiamol/ch03-numbers-api,core/Pod,7,,0.0,0.0
+image:kiamol/ch03-numbers-api,apps/DaemonSet,10,,0.0,0.0
+image:kiamol/ch03-sleep,apps/Deployment,10,,0.0,0.0
+image:kiamol/ch03-sleep,core/Pod,10,,0.0,0.0
+image:kiamol/ch03-sleep,batch/Job,10,,0.0,0.0
+image:kiamol/ch03-sleep,apps/StatefulSet,10,,0.0,0.0
+image:kiamol/ch05-pi,apps/Deployment,10,groups[1] tasks[*] cores[<1] gpus[*],19.1,0.207
+image:kiamol/ch05-pi,batch/Job,10,,0.0,0.207
+image:kiwigrid/k8s-sidecar,apps/Deployment,28,groups[1] tasks[*] cores[<1] gpus[*],17.5,0.032
+image:kiwigrid/k8s-sidecar,apps/StatefulSet,23,groups[1] tasks[*] cores[<1] gpus[*],22.2,0.032
+image:kodekloud/examplevotingapp_result,apps/Deployment,10,,0.0,0.123
+image:kodekloud/examplevotingapp_result,core/Pod,6,groups[1] tasks[*] cores[<1] gpus[*],22.6,0.123
+image:kodekloud/examplevotingapp_vote,apps/Deployment,11,,0.0,0.123
+image:kodekloud/examplevotingapp_vote,core/Pod,7,groups[1] tasks[*] cores[<1] gpus[*],22.5,0.123
+image:kodekloud/examplevotingapp_worker,apps/Deployment,10,,0.0,0.123
+image:kodekloud/examplevotingapp_worker,core/Pod,6,groups[1] tasks[*] cores[<1] gpus[*],22.6,0.123
+image:kodekloud/webapp-color,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],0.0,0.03
+image:kodekloud/webapp-color,core/Pod,13,groups[1] tasks[*] cores[<1] gpus[*],5.9,0.03
+image:kong,apps/Deployment,20,groups[3-4] tasks[*] cores[2] gpus[*],37.0,0.316
+image:kong,batch/Job,7,groups[1] tasks[*] cores[<1] gpus[*],22.8,0.316
+image:kserve/kserve-controller,apps/Deployment,26,groups[1] tasks[*] cores[<1] gpus[*],84.9,0.007
+image:kserve/kserve-controller,apps/StatefulSet,9,groups[1] tasks[*] cores[<1] gpus[*],90.9,0.007
+image:kuar-demo/kuard-amd64,apps/Deployment,42,groups[2] tasks[*] cores[1] gpus[*],10.6,0.161
+image:kuar-demo/kuard-amd64,core/Pod,35,groups[1] tasks[*] cores[<1] gpus[*],34.2,0.214
+image:kuar-demo/kuard-amd64,batch/Job,29,,0.0,0.161
+image:kube-apiserver,apps/Deployment,10,groups[1] tasks[*] cores[<1] gpus[*],39.9,0.066
+image:kube-apiserver,core/Pod,132,groups[1] tasks[*] cores[<1] gpus[*],50.5,0.066
+image:kube-scheduler,apps/Deployment,30,groups[1] tasks[*] cores[<1] gpus[*],44.6,0.049
+image:kube-scheduler,core/Pod,134,groups[1] tasks[*] cores[<1] gpus[*],69.8,0.049
+image:kube-state-metrics/kube-state-metrics,apps/Deployment,141,groups[1] tasks[*] cores[<1] gpus[*],51.0,0.012
+image:kube-state-metrics/kube-state-metrics,apps/StatefulSet,8,groups[1] tasks[*] cores[<1] gpus[*],63.6,0.012
+image:kube-vip/kube-vip,core/Pod,5,groups[1] tasks[*] cores[<1] gpus[*],30.8,0.225
+image:kube-vip/kube-vip,apps/DaemonSet,16,groups[*] tasks[*] cores[*] gpus[*],12.8,0.225
+image:kubebuilder/kube-rbac-proxy,apps/Deployment,239,groups[1] tasks[*] cores[<1] gpus[*],72.0,0.045
+image:kubebuilder/kube-rbac-proxy,apps/StatefulSet,85,groups[1] tasks[*] cores[<1] gpus[*],90.5,0.045
+image:kubectl,batch/Job,11,groups[1] tasks[*] cores[<1] gpus[*],51.3,0.039
+image:kubectl,batch/CronJob,10,groups[1] tasks[*] cores[<1] gpus[*],73.6,0.039
+image:kubeflow-images-public/ingress-setup,apps/Deployment,29,,0.0,0.0
+image:kubeflow-images-public/ingress-setup,batch/Job,30,,0.0,0.0
+image:kubeflow-images-public/ingress-setup,apps/StatefulSet,54,,0.0,0.0
+image:kubeflow-images-public/notebook-controller,apps/Deployment,48,,0.0,0.0
+image:kubeflow-images-public/notebook-controller,apps/StatefulSet,6,,0.0,0.0
+image:kubeflowkatib/pytorch-mnist,kubeflow.org/PyTorchJob,30,groups[2] tasks[*] cores[<1] gpus[*],9.2,0.628
+image:kubeflowkatib/pytorch-mnist,trainer.kubeflow.org/TrainJob,6,groups[1] tasks[*] cores[<1] gpus[*],80.0,0.628
+image:kubernetes-e2e-test-images/serve-hostname,apps/Deployment,42,,0.0,1.0
+image:kubernetes-e2e-test-images/serve-hostname,core/Pod,41,groups[1] tasks[*] cores[1] gpus[*],100.0,1.0
+image:kubernetes-ingress-controller/nginx-ingress-controller,apps/Deployment,67,groups[1] tasks[*] cores[<1] gpus[*],11.8,0.063
+image:kubernetes-ingress-controller/nginx-ingress-controller,apps/DaemonSet,5,,0.0,0.063
+image:kubernetes/redis,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],33.3,0.459
+image:kubernetes/redis,core/Pod,48,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.459
+image:linkerd/controller,apps/Deployment,10,groups[3-4] tasks[*] cores[<1] gpus[*],27.6,0.243
+image:linkerd/controller,batch/CronJob,6,groups[1] tasks[*] cores[<1] gpus[*],39.3,0.243
+image:litmuschaos/k8s,argoproj.io/Workflow,39,groups[*] tasks[*] cores[*] gpus[*],3.2,0.008
+image:litmuschaos/k8s,argoproj.io/CronWorkflow,13,groups[*] tasks[*] cores[*] gpus[*],7.9,0.008
+image:litmuschaos/litmus-app-deployer,argoproj.io/Workflow,12,,0.0,0.0
+image:litmuschaos/litmus-app-deployer,argoproj.io/CronWorkflow,10,,0.0,0.0
+image:litmuschaos/litmus-checker,argoproj.io/Workflow,39,groups[*] tasks[*] cores[*] gpus[*],3.3,0.007
+image:litmuschaos/litmus-checker,argoproj.io/CronWorkflow,12,groups[*] tasks[*] cores[*] gpus[*],7.8,0.007
+image:lmsysorg/sglang,apps/Deployment,227,groups[1] tasks[*] cores[*] gpus[1],25.5,0.693
+image:lmsysorg/sglang,core/Pod,10,groups[1] tasks[*] cores[*] gpus[5-8],15.6,0.704
+image:lmsysorg/sglang,batch/Job,8,groups[1] tasks[*] cores[*] gpus[5-8],24.2,0.759
+image:lmsysorg/sglang,apps/StatefulSet,212,groups[2] tasks[*] cores[*] gpus[9-16],56.7,0.725
+image:lmsysorg/sglang,leaderworkerset.x-k8s.io/LeaderWorkerSet,135,groups[2] tasks[*] cores[*] gpus[9-16],54.3,0.757
+image:locustio/locust,apps/Deployment,32,groups[1] tasks[*] cores[<1] gpus[*],36.5,0.647
+image:locustio/locust,batch/Job,9,groups[1] tasks[*] cores[<1] gpus[*],10.1,0.647
+image:logstash/logstash,apps/Deployment,17,groups[1] tasks[*] cores[<1] gpus[*],47.8,0.335
+image:logstash/logstash,apps/StatefulSet,5,groups[1] tasks[*] cores[<1] gpus[*],97.8,0.335
+image:longhornio/longhorn-manager,apps/Deployment,31,groups[2] tasks[*] cores[<1] gpus[*],1.4,0.019
+image:longhornio/longhorn-manager,batch/Job,15,groups[1] tasks[*] cores[<1] gpus[*],5.2,0.027
+image:longhornio/longhorn-manager,apps/DaemonSet,31,groups[*] tasks[*] cores[*] gpus[*],0.9,0.022
+image:luksa/batch-job,batch/Job,14,,0.0,0.0
+image:luksa/batch-job,batch/CronJob,11,,0.0,0.0
+image:luksa/kubia,apps/Deployment,5,groups[3-4] tasks[*] cores[<1] gpus[*],13.6,0.156
+image:luksa/kubia,core/Pod,12,groups[1] tasks[*] cores[<1] gpus[*],10.7,0.156
+image:mariadb,apps/Deployment,55,groups[1] tasks[*] cores[<1] gpus[*],27.9,0.123
+image:mariadb,core/Pod,14,groups[1] tasks[*] cores[1] gpus[*],14.8,0.273
+image:mariadb,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],53.4,0.183
+image:mariadb,apps/StatefulSet,33,groups[1] tasks[*] cores[<1] gpus[*],31.5,0.128
+image:memcached,apps/Deployment,22,groups[1] tasks[*] cores[*] gpus[*],8.8,0.429
+image:memcached,core/Pod,6,,0.0,0.544
+image:memcached,apps/StatefulSet,22,groups[1] tasks[*] cores[<1] gpus[*],62.6,0.864
+image:microsoft/iis,apps/Deployment,35,groups[3-4] tasks[*] cores[5-8] gpus[*],39.0,0.244
+image:microsoft/iis,core/Pod,35,groups[1] tasks[*] cores[2] gpus[*],4.2,0.244
+image:microsoft/windowsservercore,core/Pod,34,,0.0,0.0
+image:microsoft/windowsservercore,apps/DaemonSet,33,,0.0,0.0
+image:minio/mc,apps/Deployment,27,groups[1] tasks[*] cores[<1] gpus[*],35.6,0.202
+image:minio/mc,core/Pod,12,groups[1] tasks[*] cores[<1] gpus[*],2.6,0.171
+image:minio/mc,batch/Job,159,groups[1] tasks[*] cores[*] gpus[*],17.1,0.162
+image:minio/mc,batch/CronJob,8,groups[1] tasks[*] cores[<1] gpus[*],31.3,0.118
+image:minio/minio,apps/Deployment,563,groups[1] tasks[*] cores[<1] gpus[*],35.5,0.212
+image:minio/minio,core/Pod,70,groups[1] tasks[*] cores[<1] gpus[*],2.3,0.213
+image:minio/minio,batch/Job,5,,0.0,0.256
+image:minio/minio,apps/StatefulSet,65,groups[1] tasks[*] cores[<1] gpus[*],46.5,0.372
+image:mlflow/mlflow,apps/Deployment,101,groups[1] tasks[*] cores[<1] gpus[*],65.1,0.229
+image:mlflow/mlflow,batch/Job,5,groups[1] tasks[*] cores[<1] gpus[*],27.0,0.229
+image:moby/buildkit,apps/Deployment,25,groups[1] tasks[*] cores[2] gpus[*],25.8,0.271
+image:moby/buildkit,core/Pod,14,groups[1] tasks[*] cores[5-8] gpus[*],10.3,0.25
+image:moby/buildkit,batch/Job,12,groups[1] tasks[*] cores[2] gpus[*],37.0,0.327
+image:moby/buildkit,apps/StatefulSet,5,groups[1] tasks[*] cores[1] gpus[*],29.6,0.334
+image:moby/buildkit,argoproj.io/Workflow,17,groups[*] tasks[*] cores[*] gpus[*],48.0,0.339
+image:moby/buildkit,argoproj.io/WorkflowTemplate,78,groups[*] tasks[*] cores[*] gpus[*],27.0,0.252
+image:mongo,apps/Deployment,175,groups[1] tasks[*] cores[<1] gpus[*],12.1,0.04
+image:mongo,core/Pod,42,groups[1] tasks[*] cores[<1] gpus[*],5.5,0.044
+image:mongo,batch/Job,17,groups[1] tasks[*] cores[<1] gpus[*],12.8,0.039
+image:mongo,apps/StatefulSet,127,groups[1] tasks[*] cores[<1] gpus[*],15.6,0.085
+image:mongo,batch/CronJob,10,groups[1] tasks[*] cores[<1] gpus[*],1.6,0.062
+image:my-app,apps/Deployment,35,groups[2] tasks[*] cores[<1] gpus[*],37.6,0.352
+image:my-app,core/Pod,5,groups[1] tasks[*] cores[<1] gpus[*],11.9,0.352
+image:my-image,apps/Deployment,9,groups[3-4] tasks[*] cores[<1] gpus[*],26.8,0.167
+image:my-image,core/Pod,12,groups[1] tasks[*] cores[1] gpus[*],4.0,0.167
+image:myapp,apps/Deployment,44,groups[3-4] tasks[*] cores[<1] gpus[*],34.6,0.351
+image:myapp,core/Pod,34,groups[1] tasks[*] cores[<1] gpus[*],33.0,0.312
+image:myapp,batch/Job,7,,0.0,0.281
+image:mysql,apps/Deployment,455,groups[1] tasks[*] cores[<1] gpus[*],13.5,0.051
+image:mysql,core/Pod,104,groups[1] tasks[*] cores[<1] gpus[*],19.8,0.079
+image:mysql,batch/Job,16,groups[1] tasks[*] cores[<1] gpus[*],16.4,0.058
+image:mysql,apps/StatefulSet,357,groups[3-4] tasks[*] cores[2] gpus[*],11.4,0.163
+image:mysql,batch/CronJob,14,groups[1] tasks[*] cores[<1] gpus[*],8.6,0.059
+image:nats,apps/Deployment,23,groups[1] tasks[*] cores[<1] gpus[*],28.9,0.086
+image:nats,apps/StatefulSet,33,groups[1] tasks[*] cores[<1] gpus[*],12.2,0.086
+image:natsio/nats-box,apps/Deployment,6,,0.0,0.0
+image:natsio/nats-box,core/Pod,5,,0.0,0.0
+image:natsio/prometheus-nats-exporter,apps/Deployment,5,groups[1] tasks[*] cores[<1] gpus[*],98.8,0.365
+image:natsio/prometheus-nats-exporter,apps/StatefulSet,8,groups[1] tasks[*] cores[<1] gpus[*],39.3,0.365
+image:neo4j,apps/Deployment,8,groups[1] tasks[*] cores[*] gpus[*],66.1,0.575
+image:neo4j,apps/StatefulSet,10,groups[1] tasks[*] cores[<1] gpus[*],26.5,0.575
+image:networkstatic/iperf3,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],47.2,0.453
+image:networkstatic/iperf3,core/Pod,7,groups[1] tasks[*] cores[<1] gpus[*],0.4,0.453
+image:nfd/node-feature-discovery,apps/Deployment,25,groups[1] tasks[*] cores[<1] gpus[*],97.3,0.813
+image:nfd/node-feature-discovery,batch/Job,13,groups[1] tasks[*] cores[<1] gpus[*],10.4,0.74
+image:nfd/node-feature-discovery,apps/DaemonSet,23,groups[*] tasks[*] cores[*] gpus[*],92.7,0.886
+image:nginx,apps/Deployment,1382,groups[1] tasks[*] cores[<1] gpus[*],8.9,0.263
+image:nginx,core/Pod,1036,groups[1] tasks[*] cores[<1] gpus[*],15.4,0.285
+image:nginx,batch/Job,23,groups[1] tasks[*] cores[<1] gpus[*],25.0,0.307
+image:nginx,apps/StatefulSet,273,groups[3-4] tasks[*] cores[<1] gpus[*],3.9,0.261
+image:nginx,apps/DaemonSet,305,groups[*] tasks[*] cores[*] gpus[*],7.0,0.304
+image:nginx,argoproj.io/Workflow,49,groups[*] tasks[*] cores[*] gpus[*],27.0,0.367
+image:nginx,batch/CronJob,27,groups[1] tasks[*] cores[<1] gpus[*],16.1,0.289
+image:nginx,batch.volcano.sh/Job,31,groups[1] tasks[*] cores[1] gpus[*],33.0,0.917
+image:nginx,leaderworkerset.x-k8s.io/LeaderWorkerSet,5,groups[65-128] tasks[*] cores[*] gpus[129-256],24.4,0.585
+image:nginx/nginx-prometheus-exporter,apps/Deployment,37,groups[2] tasks[*] cores[<1] gpus[*],35.1,0.296
+image:nginx/nginx-prometheus-exporter,core/Pod,8,groups[1] tasks[*] cores[<1] gpus[*],40.4,0.296
+image:nginxinc/nginx-unprivileged,apps/Deployment,83,groups[1] tasks[*] cores[<1] gpus[*],56.5,0.478
+image:nginxinc/nginx-unprivileged,core/Pod,14,groups[1] tasks[*] cores[<1] gpus[*],40.0,0.576
+image:nginxinc/nginx-unprivileged,leaderworkerset.x-k8s.io/LeaderWorkerSet,5,groups[3-4] tasks[*] cores[<1] gpus[*],36.3,0.86
+image:nicolaka/netshoot,apps/Deployment,16,groups[1] tasks[*] cores[<1] gpus[*],36.2,0.247
+image:nicolaka/netshoot,core/Pod,40,groups[1] tasks[*] cores[<1] gpus[*],23.4,0.248
+image:nicolaka/netshoot,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],38.5,0.25
+image:nicolaka/netshoot,apps/DaemonSet,8,groups[*] tasks[*] cores[*] gpus[*],85.3,0.723
+image:node,apps/Deployment,62,groups[1] tasks[*] cores[<1] gpus[*],39.7,0.471
+image:node,core/Pod,17,groups[1] tasks[*] cores[2] gpus[*],44.8,0.552
+image:node,batch/Job,15,groups[1] tasks[*] cores[<1] gpus[*],6.0,0.244
+image:node,argoproj.io/Workflow,71,,0.0,0.31
+image:node,batch/CronJob,13,groups[1] tasks[*] cores[<1] gpus[*],29.3,0.235
+image:node,argoproj.io/WorkflowTemplate,16,groups[*] tasks[*] cores[*] gpus[*],18.3,0.354
+image:nvidia/ai-dynamo/vllm-runtime,apps/Deployment,5,groups[1] tasks[*] cores[<1] gpus[1],55.8,0.632
+image:nvidia/ai-dynamo/vllm-runtime,batch/Job,12,groups[1] tasks[*] cores[3-4] gpus[1],35.6,0.632
+image:nvidia/cuda,apps/Deployment,31,groups[*] tasks[*] cores[*] gpus[*],16.5,0.523
+image:nvidia/cuda,core/Pod,121,groups[1] tasks[*] cores[*] gpus[1],59.9,0.533
+image:nvidia/cuda,batch/Job,84,groups[1] tasks[*] cores[*] gpus[1],34.8,0.562
+image:nvidia/cuda,apps/DaemonSet,15,groups[*] tasks[*] cores[*] gpus[*],39.7,0.541
+image:nvidia/cuda,argoproj.io/Workflow,5,groups[*] tasks[*] cores[*] gpus[*],71.4,0.567
+image:nvidia/gpu-operator,apps/Deployment,15,groups[1] tasks[*] cores[<1] gpus[*],100.0,1.0
+image:nvidia/gpu-operator,batch/Job,13,,0.0,1.0
+image:nvidia/k8s/cuda-sample,apps/Deployment,18,groups[1] tasks[*] cores[*] gpus[1],37.7,0.287
+image:nvidia/k8s/cuda-sample,core/Pod,43,groups[1] tasks[*] cores[*] gpus[1],88.3,0.289
+image:nvidia/k8s/cuda-sample,batch/Job,19,groups[1] tasks[*] cores[*] gpus[1],47.0,0.224
+image:nvidia/pytorch,apps/Deployment,11,groups[1] tasks[*] cores[3-4] gpus[1],71.3,0.664
+image:nvidia/pytorch,core/Pod,19,groups[1] tasks[*] cores[9-16] gpus[1],24.3,0.604
+image:nvidia/pytorch,batch/Job,49,groups[1] tasks[*] cores[*] gpus[1],20.5,0.631
+image:nvidia/pytorch,batch.volcano.sh/Job,6,groups[2] tasks[*] cores[257-512] gpus[9-16],26.4,0.859
+image:nvidia/tensorflow,apps/Deployment,6,groups[1] tasks[*] cores[*] gpus[1],100.0,0.333
+image:nvidia/tensorflow,core/Pod,6,groups[1] tasks[*] cores[*] gpus[1],100.0,0.333
+image:nvidia/tensorflow,batch/Job,5,groups[1] tasks[*] cores[*] gpus[1],100.0,0.333
+image:nvidia/tensorflow,kubeflow.org/MPIJob,5,groups[5-8] tasks[3-4] cores[*] gpus[3-4],100.0,1.0
+image:nvidia/tritonserver,apps/Deployment,40,groups[1] tasks[*] cores[*] gpus[1],21.6,0.695
+image:nvidia/tritonserver,core/Pod,15,groups[1] tasks[*] cores[*] gpus[5-8],24.8,0.712
+image:nvidia/tritonserver,batch/Job,7,groups[1] tasks[*] cores[*] gpus[3-4],40.7,0.777
+image:nvidia/vllm,apps/Deployment,12,groups[1] tasks[*] cores[*] gpus[1],31.7,0.488
+image:nvidia/vllm,core/Pod,5,groups[1] tasks[*] cores[*] gpus[5-8],15.1,0.488
+image:oliver006/redis_exporter,apps/Deployment,35,groups[1] tasks[*] cores[<1] gpus[*],89.1,0.309
+image:oliver006/redis_exporter,apps/StatefulSet,25,groups[1] tasks[*] cores[<1] gpus[*],46.7,0.309
+image:ollama/ollama,apps/Deployment,97,groups[1] tasks[*] cores[2] gpus[1],17.2,0.49
+image:ollama/ollama,core/Pod,6,groups[1] tasks[*] cores[3-4] gpus[1],38.3,0.458
+image:ollama/ollama,batch/Job,13,groups[1] tasks[*] cores[1] gpus[*],12.4,0.529
+image:ollama/ollama,apps/StatefulSet,16,groups[1] tasks[*] cores[3-4] gpus[1],24.6,0.586
+image:opensearchproject/opensearch,apps/Deployment,14,groups[1] tasks[*] cores[<1] gpus[*],60.1,0.149
+image:opensearchproject/opensearch,apps/StatefulSet,15,groups[1] tasks[*] cores[<1] gpus[*],51.0,0.149
+image:openshift/cli,batch/Job,21,groups[1] tasks[*] cores[<1] gpus[*],1.1,0.038
+image:openshift/cli,batch/CronJob,6,groups[1] tasks[*] cores[<1] gpus[*],11.4,0.038
+image:openshift/origin-cli,batch/Job,19,groups[1] tasks[*] cores[<1] gpus[*],12.8,0.047
+image:openshift/origin-cli,apps/DaemonSet,6,,0.0,0.112
+image:openshift/origin-cli,batch/CronJob,9,groups[1] tasks[*] cores[<1] gpus[*],27.9,0.091
+image:openshift/postgresql,apps/Deployment,11,groups[1] tasks[*] cores[<1] gpus[*],60.7,0.557
+image:openshift/postgresql,batch/Job,6,groups[1] tasks[*] cores[*] gpus[*],83.0,0.394
+image:openshift/postgresql,apps/StatefulSet,6,groups[1] tasks[*] cores[*] gpus[*],72.1,0.39
+image:openshift/tools,apps/Deployment,8,groups[1] tasks[*] cores[1] gpus[*],43.9,0.362
+image:openshift/tools,batch/Job,34,,0.0,0.362
+image:openshift4/ose-cli,apps/Deployment,5,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.8
+image:openshift4/ose-cli,core/Pod,7,,0.0,0.398
+image:openshift4/ose-cli,batch/Job,66,groups[1] tasks[*] cores[<1] gpus[*],5.9,0.315
+image:openshift4/ose-cli,batch/CronJob,23,groups[1] tasks[*] cores[<1] gpus[*],23.8,0.269
+image:openshift4/ose-oauth-proxy,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],59.9,1.0
+image:openshift4/ose-oauth-proxy,apps/DaemonSet,8,groups[*] tasks[*] cores[*] gpus[*],100.0,1.0
+image:otel/opentelemetry-collector-contrib,apps/Deployment,128,groups[1] tasks[*] cores[<1] gpus[*],60.3,0.632
+image:otel/opentelemetry-collector-contrib,apps/StatefulSet,6,groups[2] tasks[*] cores[<1] gpus[*],62.2,0.705
+image:otel/opentelemetry-collector-contrib,apps/DaemonSet,36,groups[*] tasks[*] cores[*] gpus[*],87.9,0.927
+image:pause,apps/Deployment,65,groups[1] tasks[*] cores[<1] gpus[*],25.7,0.52
+image:pause,core/Pod,234,groups[1] tasks[*] cores[<1] gpus[*],9.6,0.398
+image:pause,batch/Job,11,groups[1] tasks[*] cores[*] gpus[1],21.2,0.609
+image:pause,apps/StatefulSet,131,groups[*] tasks[*] cores[*] gpus[*],21.0,0.34
+image:pause,apps/DaemonSet,198,groups[*] tasks[*] cores[*] gpus[*],29.5,0.438
+image:perl,apps/Deployment,120,groups[2] tasks[*] cores[<1] gpus[*],4.4,0.098
+image:perl,core/Pod,38,groups[1] tasks[*] cores[<1] gpus[*],13.8,0.056
+image:perl,batch/Job,343,groups[1] tasks[*] cores[<1] gpus[*],7.3,0.087
+image:perl,batch/CronJob,13,groups[1] tasks[*] cores[<1] gpus[*],14.1,0.057
+image:pgvector/pgvector,apps/Deployment,22,groups[1] tasks[*] cores[<1] gpus[*],59.3,0.06
+image:pgvector/pgvector,batch/Job,8,groups[1] tasks[*] cores[<1] gpus[*],74.7,0.034
+image:pgvector/pgvector,apps/StatefulSet,24,groups[1] tasks[*] cores[<1] gpus[*],80.8,0.075
+image:php,apps/Deployment,12,groups[1] tasks[*] cores[<1] gpus[*],75.2,0.594
+image:php,core/Pod,11,groups[1] tasks[*] cores[<1] gpus[*],0.6,0.594
+image:polinux/stress,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],43.6,0.734
+image:polinux/stress,core/Pod,104,groups[1] tasks[*] cores[*] gpus[*],79.0,0.734
+image:postgres,apps/Deployment,595,groups[1] tasks[*] cores[<1] gpus[*],26.4,0.11
+image:postgres,core/Pod,81,groups[1] tasks[*] cores[<1] gpus[*],19.8,0.128
+image:postgres,batch/Job,108,groups[1] tasks[*] cores[<1] gpus[*],32.5,0.113
+image:postgres,apps/StatefulSet,371,groups[1] tasks[*] cores[<1] gpus[*],49.7,0.218
+image:postgres,argoproj.io/Workflow,17,groups[*] tasks[*] cores[*] gpus[*],19.3,0.281
+image:postgres,batch/CronJob,100,groups[1] tasks[*] cores[<1] gpus[*],43.7,0.146
+image:postgres,argoproj.io/WorkflowTemplate,5,,0.0,0.225
+image:projectcontour/contour,apps/Deployment,92,,0.0,0.012
+image:projectcontour/contour,batch/Job,93,,0.0,0.012
+image:projectcontour/contour,apps/DaemonSet,92,groups[*] tasks[*] cores[*] gpus[*],4.6,0.023
+image:prom/alertmanager,apps/Deployment,93,groups[1] tasks[*] cores[<1] gpus[*],55.7,0.323
+image:prom/alertmanager,apps/StatefulSet,10,groups[2] tasks[*] cores[<1] gpus[*],43.6,0.323
+image:prom/node-exporter,apps/Deployment,20,groups[1] tasks[*] cores[9-16] gpus[2],57.7,0.716
+image:prom/node-exporter,apps/DaemonSet,127,groups[*] tasks[*] cores[*] gpus[*],56.8,0.716
+image:prom/prometheus,apps/Deployment,510,groups[1] tasks[*] cores[<1] gpus[*],42.9,0.304
+image:prom/prometheus,core/Pod,13,groups[1] tasks[*] cores[<1] gpus[*],15.1,0.296
+image:prom/prometheus,apps/StatefulSet,49,groups[2] tasks[*] cores[*] gpus[*],33.0,0.469
+image:prom/prometheus,apps/DaemonSet,121,groups[*] tasks[*] cores[*] gpus[*],50.0,0.526
+image:prometheus-operator/prometheus-config-reloader,apps/Deployment,43,groups[1] tasks[*] cores[<1] gpus[*],30.8,0.754
+image:prometheus-operator/prometheus-config-reloader,apps/StatefulSet,5,groups[1] tasks[*] cores[<1] gpus[*],75.3,0.754
+image:prometheus-operator/prometheus-config-reloader,apps/DaemonSet,8,groups[*] tasks[*] cores[*] gpus[*],100.0,1.0
+image:prometheus-to-sd,apps/Deployment,119,,0.0,1.0
+image:prometheus-to-sd,apps/DaemonSet,119,groups[*] tasks[*] cores[*] gpus[*],100.0,1.0
+image:prometheus/alertmanager,apps/Deployment,10,groups[1] tasks[*] cores[<1] gpus[*],48.7,0.233
+image:prometheus/alertmanager,apps/StatefulSet,11,groups[2] tasks[*] cores[<1] gpus[*],18.9,0.233
+image:prometheus/node-exporter,core/Pod,5,groups[1] tasks[*] cores[<1] gpus[*],90.1,0.847
+image:prometheus/node-exporter,apps/DaemonSet,96,groups[*] tasks[*] cores[*] gpus[*],74.0,0.847
+image:prometheus/prometheus,apps/Deployment,38,groups[1] tasks[*] cores[<1] gpus[*],16.1,0.667
+image:prometheus/prometheus,apps/StatefulSet,5,groups[1] tasks[*] cores[<1] gpus[*],87.7,0.667
+image:prometheuscommunity/elasticsearch-exporter,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],59.1,0.65
+image:prometheuscommunity/elasticsearch-exporter,apps/StatefulSet,6,groups[3-4] tasks[*] cores[3-4] gpus[*],81.5,0.65
+image:prometheuscommunity/postgres-exporter,apps/Deployment,24,groups[1] tasks[*] cores[<1] gpus[*],72.6,0.454
+image:prometheuscommunity/postgres-exporter,apps/StatefulSet,18,groups[1] tasks[*] cores[<1] gpus[*],28.0,0.454
+image:prp/jupyter-stack/prp,core/Pod,10,groups[1] tasks[*] cores[9-16] gpus[1],22.5,0.357
+image:prp/jupyter-stack/prp,batch/Job,17,groups[1] tasks[*] cores[9-16] gpus[*],27.0,0.357
+image:python,apps/Deployment,379,groups[1] tasks[*] cores[<1] gpus[*],47.5,0.405
+image:python,core/Pod,135,groups[1] tasks[*] cores[<1] gpus[*],22.4,0.402
+image:python,batch/Job,322,groups[1] tasks[*] cores[<1] gpus[*],15.0,0.421
+image:python,apps/StatefulSet,20,groups[1] tasks[*] cores[<1] gpus[*],29.9,0.502
+image:python,apps/DaemonSet,27,groups[*] tasks[*] cores[*] gpus[*],72.1,0.539
+image:python,argoproj.io/Workflow,369,groups[*] tasks[*] cores[*] gpus[*],16.0,0.38
+image:python,batch/CronJob,81,groups[1] tasks[*] cores[<1] gpus[*],59.0,0.422
+image:python,argoproj.io/WorkflowTemplate,178,groups[*] tasks[*] cores[*] gpus[*],33.2,0.396
+image:python,argoproj.io/CronWorkflow,67,groups[*] tasks[*] cores[*] gpus[*],15.6,0.38
+image:python,jobset.x-k8s.io/JobSet,12,groups[2] tasks[*] cores[*] gpus[5-8],25.2,0.879
+image:pytorch/pytorch,apps/Deployment,20,groups[1] tasks[*] cores[2] gpus[1],29.7,0.619
+image:pytorch/pytorch,core/Pod,34,groups[1] tasks[*] cores[2] gpus[*],16.0,0.497
+image:pytorch/pytorch,batch/Job,128,groups[1] tasks[*] cores[5-8] gpus[1],11.9,0.537
+image:pytorch/pytorch,kubeflow.org/PyTorchJob,16,groups[3-4] tasks[*] cores[3-4] gpus[3-4],13.8,0.625
+image:pytorch/pytorch,trainer.kubeflow.org/TrainJob,5,groups[1] tasks[*] cores[3-4] gpus[1],22.2,0.662
+image:pytorch/torchserve,apps/Deployment,6,groups[3-4] tasks[*] cores[5-8] gpus[3-4],20.3,1.0
+image:pytorch/torchserve,serving.kserve.io/InferenceService,7,groups[1] tasks[*] cores[<1] gpus[*],100.0,1.0
+image:qdrant/qdrant,apps/Deployment,16,groups[1] tasks[*] cores[<1] gpus[*],56.6,0.183
+image:qdrant/qdrant,apps/StatefulSet,21,groups[1] tasks[*] cores[<1] gpus[*],81.2,0.183
+image:rabbitmq,apps/Deployment,72,groups[1] tasks[*] cores[<1] gpus[*],46.9,0.167
+image:rabbitmq,core/Pod,10,groups[1] tasks[*] cores[<1] gpus[*],24.4,0.182
+image:rabbitmq,batch/Job,5,,0.0,0.346
+image:rabbitmq,apps/StatefulSet,46,groups[1] tasks[*] cores[<1] gpus[*],54.8,0.307
+image:radial/busyboxplus,apps/Deployment,40,,0.0,0.046
+image:radial/busyboxplus,core/Pod,12,groups[1] tasks[*] cores[<1] gpus[*],8.9,0.046
+image:rayproject/autoscaler,apps/Deployment,13,groups[1] tasks[*] cores[<1] gpus[*],50.0,0.311
+image:rayproject/autoscaler,batch/Job,13,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.311
+image:rayproject/ray,apps/Deployment,52,groups[1] tasks[*] cores[<1] gpus[*],26.0,0.69
+image:rayproject/ray,core/Pod,25,groups[1] tasks[*] cores[1] gpus[*],39.6,0.731
+image:rayproject/ray,batch/Job,33,groups[1] tasks[*] cores[<1] gpus[*],76.2,0.729
+image:rayproject/ray,ray.io/RayCluster,306,groups[2] tasks[*] cores[1] gpus[*],12.9,0.624
+image:rayproject/ray,ray.io/RayJob,78,groups[2] tasks[*] cores[<1] gpus[*],20.7,0.669
+image:rayproject/ray,ray.io/RayService,75,groups[2] tasks[*] cores[3-4] gpus[*],27.1,0.726
+image:rayproject/ray-ml,batch/Job,6,groups[1] tasks[*] cores[<1] gpus[*],58.1,1.0
+image:rayproject/ray-ml,ray.io/RayCluster,55,groups[2] tasks[*] cores[5-8] gpus[1],13.2,0.807
+image:rayproject/ray-ml,ray.io/RayJob,23,groups[1] tasks[*] cores[2] gpus[1],16.1,0.931
+image:rayproject/ray-ml,ray.io/RayService,31,groups[2] tasks[*] cores[5-8] gpus[1],26.0,0.854
+image:rclone/rclone,apps/Deployment,7,groups[1] tasks[*] cores[<1] gpus[*],78.6,0.413
+image:rclone/rclone,batch/Job,16,groups[1] tasks[*] cores[<1] gpus[*],30.6,0.476
+image:rclone/rclone,argoproj.io/Workflow,6,groups[*] tasks[*] cores[*] gpus[*],22.7,0.742
+image:rclone/rclone,batch/CronJob,10,groups[1] tasks[*] cores[<1] gpus[*],78.4,0.408
+image:redis,apps/Deployment,706,groups[1] tasks[*] cores[<1] gpus[*],42.9,0.146
+image:redis,core/Pod,236,groups[1] tasks[*] cores[<1] gpus[*],15.2,0.109
+image:redis,batch/Job,25,groups[1] tasks[*] cores[<1] gpus[*],47.3,0.132
+image:redis,apps/StatefulSet,206,groups[1] tasks[*] cores[<1] gpus[*],23.6,0.218
+image:redis,apps/DaemonSet,7,,0.0,0.242
+image:redis,batch/CronJob,17,groups[1] tasks[*] cores[<1] gpus[*],26.3,0.094
+image:redpandadata/redpanda,apps/Deployment,5,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.377
+image:redpandadata/redpanda,batch/Job,13,groups[1] tasks[*] cores[<1] gpus[*],27.8,0.357
+image:redpandadata/redpanda,apps/StatefulSet,15,groups[1] tasks[*] cores[<1] gpus[*],60.0,0.216
+image:registry,apps/Deployment,112,groups[1] tasks[*] cores[<1] gpus[*],14.3,0.344
+image:registry,core/Pod,6,groups[1] tasks[*] cores[<1] gpus[*],82.0,0.185
+image:registry,apps/StatefulSet,11,groups[1] tasks[*] cores[<1] gpus[*],77.6,0.162
+image:restic/restic,batch/Job,6,,0.0,0.517
+image:restic/restic,batch/CronJob,10,groups[1] tasks[*] cores[<1] gpus[*],72.2,0.517
+image:rhel9/postgresql-16,apps/Deployment,21,groups[1] tasks[*] cores[<1] gpus[*],93.7,0.015
+image:rhel9/postgresql-16,apps/StatefulSet,8,groups[1] tasks[*] cores[<1] gpus[*],84.8,0.015
+image:rook/ceph,apps/Deployment,52,groups[1] tasks[*] cores[<1] gpus[*],5.0,0.026
+image:rook/ceph,batch/Job,7,,0.0,0.026
+image:seldonio/seldon-core-operator,apps/Deployment,56,groups[1] tasks[*] cores[<1] gpus[*],63.2,0.214
+image:seldonio/seldon-core-operator,apps/StatefulSet,24,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.214
+image:serve_hostname,apps/Deployment,26,,0.0,0.855
+image:serve_hostname,core/Pod,119,groups[1] tasks[*] cores[3-4] gpus[*],45.0,0.855
+image:sig-storage/csi-attacher,apps/Deployment,38,groups[1] tasks[*] cores[<1] gpus[*],8.5,0.013
+image:sig-storage/csi-attacher,apps/StatefulSet,135,groups[1] tasks[*] cores[<1] gpus[*],3.0,0.013
+image:sig-storage/csi-node-driver-registrar,apps/StatefulSet,103,,0.0,0.148
+image:sig-storage/csi-node-driver-registrar,apps/DaemonSet,203,groups[*] tasks[*] cores[*] gpus[*],26.6,0.148
+image:sig-storage/csi-provisioner,apps/Deployment,47,groups[1] tasks[*] cores[<1] gpus[*],17.5,0.057
+image:sig-storage/csi-provisioner,apps/StatefulSet,142,groups[1] tasks[*] cores[<1] gpus[*],2.2,0.057
+image:sig-storage/csi-resizer,apps/Deployment,40,groups[1] tasks[*] cores[<1] gpus[*],13.1,0.025
+image:sig-storage/csi-resizer,apps/StatefulSet,113,groups[1] tasks[*] cores[<1] gpus[*],3.6,0.025
+image:sig-storage/csi-snapshotter,apps/Deployment,33,groups[1] tasks[*] cores[<1] gpus[*],15.0,0.035
+image:sig-storage/csi-snapshotter,apps/StatefulSet,114,groups[1] tasks[*] cores[<1] gpus[*],3.6,0.035
+image:sig-storage/livenessprobe,apps/Deployment,26,groups[1] tasks[*] cores[<1] gpus[*],40.3,0.363
+image:sig-storage/livenessprobe,apps/StatefulSet,106,groups[2] tasks[*] cores[<1] gpus[*],0.1,0.295
+image:sig-storage/livenessprobe,apps/DaemonSet,51,groups[*] tasks[*] cores[*] gpus[*],54.5,0.416
+image:sig-storage/nfs-provisioner,apps/Deployment,6,,0.0,0.01
+image:sig-storage/nfs-provisioner,apps/StatefulSet,7,groups[1] tasks[*] cores[<1] gpus[*],2.1,0.01
+image:sig-storage/snapshot-controller,apps/Deployment,23,groups[1] tasks[*] cores[<1] gpus[*],1.6,0.008
+image:sig-storage/snapshot-controller,apps/StatefulSet,102,,0.0,0.008
+image:skopeo/stable,batch/Job,5,groups[1] tasks[*] cores[2] gpus[*],22.0,0.327
+image:skopeo/stable,argoproj.io/WorkflowTemplate,32,groups[*] tasks[*] cores[*] gpus[*],6.6,0.327
+image:sonarqube,apps/Deployment,10,groups[1] tasks[*] cores[<1] gpus[*],97.1,0.018
+image:sonarqube,apps/StatefulSet,6,groups[1] tasks[*] cores[<1] gpus[*],99.3,0.018
+image:sonatype/nexus3,apps/Deployment,11,groups[1] tasks[*] cores[<1] gpus[*],64.4,0.624
+image:sonatype/nexus3,apps/StatefulSet,10,groups[1] tasks[*] cores[1] gpus[*],75.8,0.624
+image:spark-operator/spark-operator,apps/Deployment,62,,0.0,0.0
+image:spark-operator/spark-operator,batch/Job,28,,0.0,0.0
+image:spiffe/spire-server,apps/Deployment,24,groups[1] tasks[*] cores[<1] gpus[*],59.7,0.01
+image:spiffe/spire-server,apps/StatefulSet,6,groups[1] tasks[*] cores[<1] gpus[*],53.6,0.01
+image:strimzi/kafka,apps/Deployment,6,groups[1] tasks[*] cores[*] gpus[*],65.8,0.583
+image:strimzi/kafka,core/Pod,9,groups[1] tasks[*] cores[<1] gpus[*],11.0,0.583
+image:telegraf,apps/Deployment,7,groups[1] tasks[*] cores[<1] gpus[*],32.1,0.329
+image:telegraf,apps/DaemonSet,5,groups[*] tasks[*] cores[*] gpus[*],33.6,0.329
+image:tensorflow/tensorflow,apps/Deployment,93,groups[1] tasks[*] cores[1] gpus[*],15.0,0.492
+image:tensorflow/tensorflow,core/Pod,28,groups[1] tasks[*] cores[*] gpus[1],50.9,0.535
+image:tensorflow/tensorflow,batch/Job,27,groups[1] tasks[*] cores[*] gpus[1],17.5,0.56
+image:tensorflow/tensorflow,argoproj.io/Workflow,14,groups[*] tasks[*] cores[*] gpus[*],34.4,0.54
+image:tensorflow/tensorflow,kubeflow.org/TFJob,10,groups[3-4] tasks[*] cores[*] gpus[3-4],11.9,0.571
+image:test,apps/Deployment,18,groups[1] tasks[*] cores[1] gpus[*],15.3,0.007
+image:test,core/Pod,8,groups[1] tasks[*] cores[1] gpus[*],12.7,0.007
+image:test,apps/StatefulSet,32,groups[1] tasks[*] cores[1] gpus[*],20.2,0.008
+image:thanos/thanos,apps/Deployment,24,groups[1] tasks[*] cores[<1] gpus[*],27.5,0.055
+image:thanos/thanos,apps/StatefulSet,19,groups[1] tasks[*] cores[<1] gpus[*],28.2,0.055
+image:timescale/timescaledb,apps/Deployment,5,groups[1] tasks[*] cores[<1] gpus[*],54.6,0.062
+image:timescale/timescaledb,apps/StatefulSet,7,groups[1] tasks[*] cores[<1] gpus[*],70.3,0.062
+image:tomcat,apps/Deployment,18,groups[3-4] tasks[*] cores[2] gpus[*],3.7,0.074
+image:tomcat,core/Pod,27,groups[1] tasks[*] cores[<1] gpus[*],10.0,0.074
+image:traefik,apps/Deployment,58,groups[1] tasks[*] cores[<1] gpus[*],14.3,0.402
+image:traefik,apps/DaemonSet,22,groups[*] tasks[*] cores[*] gpus[*],52.6,0.402
+image:traefik/whoami,apps/Deployment,35,groups[2] tasks[*] cores[<1] gpus[*],20.9,0.279
+image:traefik/whoami,core/Pod,5,groups[1] tasks[*] cores[<1] gpus[*],24.3,0.279
+image:trinodb/trino,apps/Deployment,18,groups[1] tasks[*] cores[<1] gpus[*],34.0,0.322
+image:trinodb/trino,batch/Job,5,groups[1] tasks[*] cores[<1] gpus[*],91.2,0.322
+image:tutum/curl,apps/Deployment,5,,0.0,0.003
+image:tutum/curl,core/Pod,7,groups[1] tasks[*] cores[<1] gpus[*],0.6,0.003
+image:ubi8/ubi,core/Pod,17,groups[1] tasks[*] cores[<1] gpus[*],3.2,0.145
+image:ubi8/ubi,batch/Job,9,groups[1] tasks[*] cores[<1] gpus[*],17.1,0.145
+image:ubi9/python-311,apps/Deployment,13,groups[1] tasks[*] cores[<1] gpus[*],75.6,0.61
+image:ubi9/python-311,core/Pod,12,groups[1] tasks[*] cores[1] gpus[*],96.6,0.766
+image:ubi9/python-311,batch/Job,11,groups[1] tasks[*] cores[<1] gpus[*],32.9,0.377
+image:ubi9/python-312,apps/Deployment,7,groups[1] tasks[*] cores[<1] gpus[*],100.0,0.66
+image:ubi9/python-312,batch/Job,7,groups[1] tasks[*] cores[1] gpus[*],38.6,0.66
+image:ubi9/ubi,apps/Deployment,5,groups[1] tasks[*] cores[2] gpus[1],51.1,0.33
+image:ubi9/ubi,core/Pod,16,groups[1] tasks[*] cores[<1] gpus[*],17.6,0.311
+image:ubi9/ubi,batch/Job,12,groups[1] tasks[*] cores[2] gpus[1],12.1,0.219
+image:ubi9/ubi-minimal,apps/Deployment,16,groups[1] tasks[*] cores[<1] gpus[*],35.9,0.188
+image:ubi9/ubi-minimal,core/Pod,12,groups[1] tasks[*] cores[<1] gpus[*],18.2,0.228
+image:ubi9/ubi-minimal,batch/Job,11,groups[1] tasks[*] cores[<1] gpus[*],40.4,0.124
+image:ubuntu,apps/Deployment,107,groups[1] tasks[*] cores[<1] gpus[*],6.8,0.224
+image:ubuntu,core/Pod,346,groups[1] tasks[*] cores[<1] gpus[*],13.4,0.255
+image:ubuntu,batch/Job,142,groups[1] tasks[*] cores[1] gpus[*],5.1,0.22
+image:ubuntu,apps/StatefulSet,11,groups[1] tasks[*] cores[1] gpus[*],20.3,0.263
+image:ubuntu,apps/DaemonSet,95,groups[*] tasks[*] cores[*] gpus[*],27.8,0.224
+image:ubuntu,argoproj.io/Workflow,20,groups[*] tasks[*] cores[*] gpus[*],27.2,0.222
+image:ubuntu,batch/CronJob,46,groups[1] tasks[*] cores[<1] gpus[*],4.7,0.182
+image:ubuntu,argoproj.io/WorkflowTemplate,24,groups[*] tasks[*] cores[*] gpus[*],31.6,0.238
+image:ubuntu,jobset.x-k8s.io/JobSet,8,groups[17-32] tasks[*] cores[17-32] gpus[33-64],20.4,0.439
+image:ubuntu,batch.volcano.sh/Job,5,groups[2] tasks[*] cores[<1] gpus[*],8.3,0.254
+image:valkey/valkey,apps/Deployment,32,groups[1] tasks[*] cores[<1] gpus[*],76.6,0.112
+image:valkey/valkey,apps/StatefulSet,21,groups[1] tasks[*] cores[<1] gpus[*],58.2,0.112
+image:vault,apps/Deployment,9,groups[1] tasks[*] cores[<1] gpus[*],25.5,0.478
+image:vault,apps/StatefulSet,7,groups[3-4] tasks[*] cores[<1] gpus[*],48.5,0.478
+image:velero/velero,apps/Deployment,26,groups[1] tasks[*] cores[<1] gpus[*],87.2,0.635
+image:velero/velero,batch/Job,6,groups[1] tasks[*] cores[<1] gpus[*],17.9,0.392
+image:velero/velero,apps/DaemonSet,9,groups[*] tasks[*] cores[*] gpus[*],44.8,0.576
+image:victoriametrics/victoria-metrics,apps/Deployment,12,groups[1] tasks[*] cores[<1] gpus[*],23.5,0.125
+image:victoriametrics/victoria-metrics,apps/StatefulSet,9,groups[1] tasks[*] cores[2] gpus[*],4.4,0.125
+image:vish/stress,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],73.1,0.199
+image:vish/stress,core/Pod,62,groups[1] tasks[*] cores[<1] gpus[*],51.4,0.199
+image:vllm/vllm-openai,apps/Deployment,203,groups[1] tasks[*] cores[*] gpus[1],22.9,0.53
+image:vllm/vllm-openai,core/Pod,27,groups[1] tasks[*] cores[5-8] gpus[1],14.6,0.576
+image:vllm/vllm-openai,batch/Job,44,groups[1] tasks[*] cores[5-8] gpus[1],14.7,0.635
+image:vllm/vllm-openai,apps/StatefulSet,11,groups[2] tasks[*] cores[65-128] gpus[*],20.3,0.818
+image:vllm/vllm-openai,serving.kserve.io/InferenceService,30,groups[1] tasks[*] cores[3-4] gpus[1],30.0,0.64
+image:vllm/vllm-openai,leaderworkerset.x-k8s.io/LeaderWorkerSet,28,groups[2] tasks[*] cores[*] gpus[9-16],25.8,0.857
+image:windows/servercore,apps/Deployment,6,,0.0,0.0
+image:windows/servercore,core/Pod,29,,0.0,0.0
+image:wordpress,apps/Deployment,137,groups[1] tasks[*] cores[<1] gpus[*],12.4,0.063
+image:wordpress,core/Pod,25,groups[1] tasks[*] cores[<1] gpus[*],30.4,0.063
+image:worker,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],38.3,0.246
+image:worker,core/Pod,5,groups[1] tasks[*] cores[<1] gpus[*],68.7,0.246
+image:wurstmeister/kafka,apps/Deployment,8,groups[1] tasks[*] cores[*] gpus[*],15.0,0.149
+image:wurstmeister/kafka,apps/StatefulSet,8,groups[1] tasks[*] cores[<1] gpus[*],14.9,0.149
+image:wurstmeister/zookeeper,apps/Deployment,6,,0.0,0.0
+image:wurstmeister/zookeeper,apps/StatefulSet,6,,0.0,0.0
+image:zookeeper,apps/Deployment,8,groups[1] tasks[*] cores[<1] gpus[*],3.1,0.696
+image:zookeeper,apps/StatefulSet,14,groups[1] tasks[*] cores[1] gpus[*],46.8,0.696

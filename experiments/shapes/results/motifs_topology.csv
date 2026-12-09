@@ -1,0 +1,616 @@
+motif,kind,workloads,repos,repo_share_pct
+(no resources requested),(all),102494,6672,47.8
+pod>core+memory,(all),67327,5351,24.43
+pod>core+gpu+memory,(all),7487,1530,4.56
+pod>core+memory & pod>core+memory,(all),2656,1114,3.42
+pod>core+gpu,(all),3117,978,2.36
+pod>core,(all),3969,896,1.07
+pod>core+memory & pod>core+gpu+memory,(all),509,205,0.69
+pod>core+gpu+memory & pod>core+gpu+memory,(all),227,131,0.41
+pod>core+gpu & pod>core+gpu,(all),205,231,0.3
+pod>core & pod>core+gpu,(all),180,83,0.23
+pod>core & pod>core,(all),133,84,0.22
+pod>core & pod>core+gpu+memory,(all),124,39,0.12
+pod>core+memory & pod>core+memory & pod>core+memory,(all),86,63,0.11
+pod>core & pod>core+memory,(all),103,52,0.1
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),53,40,0.1
+pod>core+memory & pod>core+memory & pod>core+gpu+memory,(all),23,32,0.08
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),55,47,0.07
+pod>core+memory & pod>core+gpu,(all),107,19,0.06
+pod>core+memory & pod>core,(all),81,34,0.05
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),29,18,0.03
+pod>core & pod>core & pod>core+memory & pod>core,(all),23,26,0.03
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core,(all),8,8,0.03
+pod>core+memory & pod>core & pod>core,(all),11,10,0.02
+pod>core & pod>core+memory & pod>core,(all),14,13,0.02
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),13,11,0.02
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory,(all),6,6,0.02
+pod>core+memory & pod>core+gpu+memory & pod>core+memory,(all),8,9,0.02
+pod>core & pod>core & pod>core,(all),13,26,0.01
+pod>core+memory & pod>core & pod>core+memory,(all),273,14,0.01
+pod>core & pod>core & pod>core & pod>core+memory,(all),8,8,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),5,5,0.01
+pod>core & pod>core+memory & pod>core+memory,(all),8,8,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,(all),4,4,0.01
+pod>core+gpu & pod>core+gpu & pod>core,(all),3,3,0.01
+pod>core & pod>core+memory & pod>core+memory & pod>core,(all),6,8,0.01
+pod>core+gpu+memory & pod>core+memory,(all),4,4,0.01
+pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core,(all),2,2,0.01
+pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core,(all),2,3,0.01
+pod>core & pod>core+gpu & pod>core & pod>core,(all),2,3,0.01
+pod>core & pod>core+memory & pod>core & pod>core,(all),5,6,0.01
+pod>core & pod>core & pod>core & pod>core & pod>core,(all),3,5,0.01
+pod>core & pod>core & pod>core+memory,(all),5,6,0.01
+pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory,(all),4,3,0.01
+pod>core & pod>core & pod>core & pod>core+memory & pod>core,(all),3,4,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),5,5,0.01
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory,(all),5,5,0.01
+pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory,(all),2,3,0.01
+pod>core+gpu & pod>core+gpu & pod>core+memory,(all),6,4,0.01
+pod>core & pod>core+gpu+memory & pod>core,(all),2,2,0.01
+pod>core+memory & pod>core+memory & pod>core & pod>core,(all),5,3,0.01
+pod>core & pod>core & pod>core & pod>core,(all),8,5,0.0
+pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory,(all),9,44,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,(all),6,3,0.0
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory,(all),2,2,0.0
+pod>core+memory & pod>core+memory & pod>core,(all),6,4,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,(all),2,2,0.0
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core,(all),5,3,0.0
+pod>core+gpu+memory & pod>core+gpu,(all),2,2,0.0
+pod>core+gpu & pod>core+gpu & pod>core+gpu,(all),3,2,0.0
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,3,0.0
+pod>core & pod>core & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+gpu+memory & pod>core+gpu+memory & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core & pod>core & pod>core+memory,(all),2,2,0.0
+pod>core & pod>core+memory & pod>core & pod>core+memory,(all),2,2,0.0
+pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),2,1,0.0
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+gpu+memory & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+gpu & pod>core,(all),1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core & pod>core+memory & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+gpu & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core & pod>core & pod>core+memory & pod>core,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+gpu & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory,(all),4,3,0.0
+pod>core+memory & pod>core & pod>core & pod>core+gpu+memory & pod>core+memory,(all),2,2,0.0
+pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core,(all),1,3,0.0
+pod>core+memory & pod>core & pod>core & pod>core,(all),2,2,0.0
+pod>core & pod>core+memory & pod>core+gpu,(all),10,22,0.0
+pod>core+gpu & pod>core+memory,(all),4,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core+memory,(all),3,1,0.0
+pod>core+memory & pod>core+gpu & pod>core+gpu,(all),3,1,0.0
+pod>core & pod>core & pod>core+gpu+memory,(all),2,2,0.0
+pod>core+memory & pod>core & pod>core & pod>core+memory,(all),5,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,(all),9,2,0.0
+pod>core+gpu & pod>core & pod>core,(all),3,2,0.0
+pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory,(all),2,2,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core+gpu & pod>core & pod>core+gpu,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core & pod>core & pod>core & pod>core+gpu & pod>core & pod>core,(all),1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core+gpu+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory,(all),2,1,0.0
+pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),2,1,0.0
+pod>core+gpu+memory & pod>core,(all),6,3,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core,(all),2,2,0.0
+pod>core & pod>core+gpu & pod>core,(all),2,2,0.0
+pod>core+gpu+memory & pod>core+memory & pod>core+memory,(all),2,2,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core+memory & pod>core,(all),1,2,0.0
+pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,(all),3,2,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory,(all),2,2,0.0
+pod>core & pod>core+gpu & pod>core+gpu,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core,(all),2,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core & pod>core+gpu,(all),2,1,0.0
+pod>core & pod>core+gpu & pod>core+gpu & pod>core & pod>core,(all),2,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+gpu+memory,(all),2,1,0.0
+pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu,(all),1,1,0.0
+pod>core & pod>core & pod>core+gpu & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory,(all),3,3,0.0
+pod>core & pod>core+memory & pod>core+gpu+memory & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core+gpu+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core+gpu & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory,(all),11,3,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory,(all),1,1,0.0
+pod>core+memory & pod>core+gpu & pod>core+gpu & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core+gpu & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core+gpu & pod>core+gpu & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,(all),1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core+memory & pod>core+memory,(all),6,2,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,(all),2,2,0.0
+pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core,(all),1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu,(all),1,1,0.0
+pod>core+gpu & pod>core & pod>core+gpu & pod>core+gpu,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,(all),1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core,(all),1,1,0.0
+(no resources requested),apps/DaemonSet,3328,1354,46.37
+pod>core+memory,apps/DaemonSet,3057,1178,37.59
+pod>core,apps/DaemonSet,198,144,2.55
+pod>core+gpu,apps/DaemonSet,10,8,0.22
+pod>core+gpu+memory,apps/DaemonSet,9,8,0.16
+(no resources requested),apps/Deployment,43826,4250,46.09
+pod>core+memory,apps/Deployment,36802,3999,37.92
+pod>core+gpu+memory,apps/Deployment,1787,639,3.41
+pod>core+gpu,apps/Deployment,711,283,1.55
+pod>core,apps/Deployment,1124,600,1.14
+(no resources requested),apps/StatefulSet,6388,1441,43.14
+pod>core+memory,apps/StatefulSet,7373,1315,34.29
+pod>core+gpu+memory,apps/StatefulSet,134,53,1.44
+pod>core,apps/StatefulSet,71,70,0.87
+pod>core+gpu,apps/StatefulSet,74,226,0.76
+(no resources requested),argoproj.io/CronWorkflow,598,301,74.62
+pod>core+memory,argoproj.io/CronWorkflow,40,25,5.07
+pod>core+memory & pod>core+memory,argoproj.io/CronWorkflow,5,5,1.16
+pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/CronWorkflow,9,12,0.74
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/CronWorkflow,2,2,0.39
+pod>core+memory & pod>core & pod>core,argoproj.io/CronWorkflow,2,2,0.21
+pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core,argoproj.io/CronWorkflow,1,1,0.16
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/CronWorkflow,3,3,0.12
+pod>core+memory & pod>core & pod>core+memory & pod>core,argoproj.io/CronWorkflow,1,2,0.1
+pod>core & pod>core+memory & pod>core+memory,argoproj.io/CronWorkflow,1,1,0.05
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/CronWorkflow,1,1,0.02
+(no resources requested),argoproj.io/Workflow,5543,1237,75.71
+pod>core+memory,argoproj.io/Workflow,192,152,3.53
+pod>core+memory & pod>core+memory,argoproj.io/Workflow,48,36,0.79
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,19,18,0.73
+pod>core+gpu+memory,argoproj.io/Workflow,22,14,0.71
+pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,27,26,0.64
+pod>core+gpu,argoproj.io/Workflow,23,30,0.56
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,22,18,0.51
+pod>core+memory & pod>core,argoproj.io/Workflow,17,12,0.32
+pod>core & pod>core+memory,argoproj.io/Workflow,21,16,0.29
+pod>core,argoproj.io/Workflow,23,13,0.28
+pod>core & pod>core+memory & pod>core,argoproj.io/Workflow,8,9,0.27
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,4,4,0.25
+pod>core+memory & pod>core & pod>core+memory,argoproj.io/Workflow,272,13,0.25
+pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,4,5,0.22
+pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/Workflow,5,5,0.19
+pod>core & pod>core & pod>core,argoproj.io/Workflow,6,8,0.18
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/Workflow,3,3,0.18
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,10,8,0.16
+pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,2,3,0.14
+pod>core & pod>core+gpu & pod>core & pod>core,argoproj.io/Workflow,2,3,0.14
+pod>core & pod>core+memory & pod>core+memory & pod>core,argoproj.io/Workflow,3,5,0.14
+pod>core & pod>core+gpu,argoproj.io/Workflow,2,7,0.14
+pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,3,5,0.13
+pod>core & pod>core+memory & pod>core+memory,argoproj.io/Workflow,3,3,0.11
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,2,2,0.11
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,4,4,0.1
+pod>core & pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,3,3,0.1
+pod>core & pod>core,argoproj.io/Workflow,4,4,0.1
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,2,2,0.1
+pod>core+memory & pod>core+gpu+memory,argoproj.io/Workflow,2,3,0.1
+pod>core & pod>core & pod>core & pod>core+memory & pod>core,argoproj.io/Workflow,2,2,0.1
+pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,8,5,0.09
+pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,9,44,0.09
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory,argoproj.io/Workflow,2,2,0.09
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,2,2,0.08
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,2,2,0.08
+pod>core & pod>core & pod>core+memory,argoproj.io/Workflow,2,3,0.08
+pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,4,2,0.08
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/Workflow,4,2,0.08
+pod>core & pod>core & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core & pod>core+gpu+memory & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core+gpu & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.07
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+gpu & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.07
+pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core+memory,argoproj.io/Workflow,1,1,0.07
+pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.07
+pod>core+memory & pod>core & pod>core & pod>core+gpu+memory & pod>core+memory,argoproj.io/Workflow,2,2,0.06
+pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core,argoproj.io/Workflow,1,3,0.06
+pod>core & pod>core+memory & pod>core+gpu,argoproj.io/Workflow,10,22,0.06
+pod>core & pod>core & pod>core+gpu+memory,argoproj.io/Workflow,2,2,0.05
+pod>core+memory & pod>core & pod>core & pod>core+memory,argoproj.io/Workflow,5,1,0.04
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.04
+pod>core+gpu & pod>core & pod>core+gpu,argoproj.io/Workflow,1,1,0.04
+pod>core+gpu+memory & pod>core+gpu+memory,argoproj.io/Workflow,1,1,0.04
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.04
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.04
+pod>core+gpu & pod>core+gpu & pod>core & pod>core & pod>core & pod>core+gpu & pod>core & pod>core,argoproj.io/Workflow,1,1,0.04
+pod>core+gpu & pod>core+gpu & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.04
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.04
+pod>core & pod>core & pod>core+memory & pod>core,argoproj.io/Workflow,3,1,0.04
+pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,1,1,0.04
+pod>core & pod>core+memory & pod>core & pod>core+memory,argoproj.io/Workflow,1,1,0.04
+pod>core & pod>core & pod>core & pod>core+gpu+memory & pod>core & pod>core,argoproj.io/Workflow,1,1,0.04
+pod>core+memory & pod>core+memory & pod>core+gpu+memory,argoproj.io/Workflow,1,1,0.04
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory,argoproj.io/Workflow,1,1,0.02
+pod>core+gpu & pod>core & pod>core,argoproj.io/Workflow,2,1,0.02
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.02
+pod>core+gpu+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.02
+pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/Workflow,2,1,0.02
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory,argoproj.io/Workflow,1,1,0.02
+pod>core+memory & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.02
+pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.02
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/Workflow,1,1,0.01
+pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core & pod>core+gpu & pod>core,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core+gpu & pod>core,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core+gpu+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core & pod>core+gpu & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/Workflow,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory,argoproj.io/Workflow,10,2,0.0
+pod>core & pod>core & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory,argoproj.io/Workflow,1,1,0.0
+pod>core+memory & pod>core+memory & pod>core,argoproj.io/Workflow,1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,1,1,0.0
+pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core,argoproj.io/Workflow,1,1,0.0
+pod>core+memory & pod>core & pod>core+memory & pod>core+memory,argoproj.io/Workflow,6,2,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/Workflow,2,2,0.0
+pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/Workflow,2,2,0.0
+pod>core & pod>core+gpu+memory,argoproj.io/Workflow,1,1,0.0
+(no resources requested),argoproj.io/WorkflowTemplate,2760,566,65.84
+pod>core+memory,argoproj.io/WorkflowTemplate,493,188,12.23
+pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,104,42,1.82
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,24,22,1.64
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,26,22,1.28
+pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,33,23,1.09
+pod>core & pod>core & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,20,25,0.85
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,19,11,0.67
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,5,5,0.54
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,10,8,0.48
+pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,20,12,0.42
+pod>core+memory & pod>core & pod>core,argoproj.io/WorkflowTemplate,5,5,0.32
+pod>core+gpu+memory,argoproj.io/WorkflowTemplate,7,5,0.29
+pod>core & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,6,4,0.24
+pod>core+gpu,argoproj.io/WorkflowTemplate,19,5,0.21
+pod>core & pod>core+gpu+memory,argoproj.io/WorkflowTemplate,2,2,0.2
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,3,3,0.18
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,2,2,0.18
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/WorkflowTemplate,2,2,0.18
+pod>core+memory & pod>core+gpu+memory,argoproj.io/WorkflowTemplate,3,3,0.18
+pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core+memory & pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,2,2,0.13
+pod>core & pod>core & pod>core+memory & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,2,1,0.13
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+gpu+memory & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+gpu & pod>core+gpu & pod>core & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+memory & pod>core & pod>core & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core+memory & pod>core & pod>core & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core+gpu & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.13
+pod>core & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,4,4,0.13
+pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,2,2,0.11
+pod>core & pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,3,1,0.1
+pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,3,3,0.1
+pod>core+memory & pod>core+gpu+memory & pod>core+memory,argoproj.io/WorkflowTemplate,2,2,0.09
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,3,3,0.09
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,9,2,0.08
+pod>core & pod>core+memory & pod>core & pod>core,argoproj.io/WorkflowTemplate,2,3,0.07
+pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.07
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.07
+pod>core & pod>core+memory & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.07
+pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.07
+pod>core & pod>core & pod>core & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,1,2,0.07
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.07
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.07
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,2,1,0.07
+pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,8,6,0.06
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.04
+pod>core & pod>core+gpu+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.04
+pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.04
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,3,2,0.04
+pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,3,3,0.04
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core & pod>core+gpu & pod>core,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core+gpu & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core & pod>core+gpu,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.03
+pod>core & pod>core+gpu & pod>core+gpu & pod>core & pod>core,argoproj.io/WorkflowTemplate,2,1,0.03
+pod>core & pod>core+memory & pod>core+memory & pod>core+gpu+memory,argoproj.io/WorkflowTemplate,2,1,0.03
+pod>core & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,3,3,0.02
+pod>core & pod>core+memory & pod>core+gpu+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.02
+pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.02
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.02
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.02
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.02
+pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,4,2,0.02
+pod>core+gpu+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core & pod>core & pod>core+memory & pod>core+gpu+memory,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,2,1,0.01
+pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,4,2,0.01
+pod>core+gpu+memory & pod>core+memory,argoproj.io/WorkflowTemplate,2,1,0.01
+pod>core+memory & pod>core & pod>core & pod>core & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core & pod>core & pod>core & pod>core+gpu & pod>core+gpu & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core+gpu+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.01
+pod>core+memory & pod>core+memory & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core & pod>core & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core+gpu & pod>core+gpu,argoproj.io/WorkflowTemplate,3,1,0.0
+pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core & pod>core+memory & pod>core+memory & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core+memory & pod>core,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core+memory & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core+gpu,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core+gpu & pod>core+gpu & pod>core+gpu & pod>core+gpu,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core+gpu & pod>core & pod>core+gpu & pod>core+gpu,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory,argoproj.io/WorkflowTemplate,1,1,0.0
+pod>core & pod>core & pod>core & pod>core & pod>core & pod>core & pod>core+memory & pod>core & pod>core & pod>core & pod>core & pod>core,argoproj.io/WorkflowTemplate,1,1,0.0
+(no resources requested),batch.volcano.sh/Job,111,49,27.82
+pod>core,batch.volcano.sh/Job,46,37,15.74
+pod>core+memory,batch.volcano.sh/Job,114,20,11.96
+pod>core+gpu,batch.volcano.sh/Job,23,12,8.55
+pod>core+memory & pod>core+memory,batch.volcano.sh/Job,22,20,6.47
+pod>core+gpu+memory,batch.volcano.sh/Job,26,10,5.97
+pod>core & pod>core,batch.volcano.sh/Job,16,17,5.48
+pod>core+gpu+memory & pod>core+gpu+memory,batch.volcano.sh/Job,19,6,3.11
+pod>core & pod>core+gpu,batch.volcano.sh/Job,6,9,2.49
+pod>core+memory & pod>core+gpu+memory,batch.volcano.sh/Job,6,3,1.05
+pod>core+memory & pod>core+memory & pod>core+memory,batch.volcano.sh/Job,4,1,0.85
+pod>core+gpu & pod>core+gpu,batch.volcano.sh/Job,1,1,0.85
+pod>core+memory & pod>core+gpu,batch.volcano.sh/Job,4,1,0.68
+pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory,batch.volcano.sh/Job,2,1,0.34
+pod>core & pod>core+gpu & pod>core+gpu,batch.volcano.sh/Job,1,1,0.21
+pod>core & pod>core+memory,batch.volcano.sh/Job,1,1,0.21
+pod>core & pod>core & pod>core,batch.volcano.sh/Job,1,5,0.18
+(no resources requested),batch/CronJob,3021,1180,62.44
+pod>core+memory,batch/CronJob,2175,447,24.6
+pod>core+gpu+memory,batch/CronJob,24,22,0.77
+pod>core,batch/CronJob,27,4,0.11
+pod>core+gpu,batch/CronJob,3,3,0.1
+(no resources requested),batch/Job,10615,2802,48.34
+pod>core+memory,batch/Job,10894,1507,23.29
+pod>core+gpu+memory,batch/Job,3719,684,11.21
+pod>core+gpu,batch/Job,936,348,4.98
+pod>core,batch/Job,132,70,0.94
+(no resources requested),core/Pod,22802,2428,58.43
+pod>core+memory,core/Pod,5344,1400,17.31
+pod>core+gpu,core/Pod,663,271,4.53
+pod>core+gpu+memory,core/Pod,763,207,4.02
+pod>core,core/Pod,1864,336,1.43
+(no resources requested),flux-framework.org/MiniCluster,755,13,64.87
+pod>core,flux-framework.org/MiniCluster,444,6,17.17
+pod>core+memory,flux-framework.org/MiniCluster,70,4,11.87
+pod>core+gpu,flux-framework.org/MiniCluster,149,3,6.09
+pod>core+gpu,jobset.x-k8s.io/JobSet,204,51,29.95
+(no resources requested),jobset.x-k8s.io/JobSet,85,36,19.97
+pod>core+memory,jobset.x-k8s.io/JobSet,53,22,13.2
+pod>core+gpu+memory,jobset.x-k8s.io/JobSet,42,16,8.44
+pod>core+memory & pod>core+memory,jobset.x-k8s.io/JobSet,34,13,5.82
+pod>core,jobset.x-k8s.io/JobSet,11,11,3.99
+pod>core+memory & pod>core+gpu,jobset.x-k8s.io/JobSet,75,4,2.62
+pod>core+gpu & pod>core+gpu,jobset.x-k8s.io/JobSet,9,5,1.6
+pod>core+memory & pod>core+gpu+memory & pod>core+memory,jobset.x-k8s.io/JobSet,2,3,1.21
+pod>core+gpu & pod>core+gpu & pod>core+memory,jobset.x-k8s.io/JobSet,6,4,1.16
+pod>core+gpu+memory & pod>core+gpu+memory,jobset.x-k8s.io/JobSet,4,3,1.03
+pod>core+memory & pod>core+gpu+memory & pod>core+memory & pod>core+memory & pod>core+memory,jobset.x-k8s.io/JobSet,1,3,0.81
+pod>core+gpu & pod>core+memory,jobset.x-k8s.io/JobSet,4,1,0.65
+pod>core+memory & pod>core+gpu & pod>core+gpu,jobset.x-k8s.io/JobSet,3,1,0.6
+pod>core+gpu+memory & pod>core+gpu+memory & pod>core+memory,jobset.x-k8s.io/JobSet,2,3,0.45
+pod>core+memory & pod>core,jobset.x-k8s.io/JobSet,1,1,0.4
+pod>core+memory & pod>core+gpu+memory,jobset.x-k8s.io/JobSet,1,1,0.27
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,jobset.x-k8s.io/JobSet,1,1,0.08
+(no resources requested),kubeflow.org/JAXJob,6,3,65.0
+pod>core+memory,kubeflow.org/JAXJob,3,2,35.0
+(no resources requested),kubeflow.org/MPIJob,132,97,20.93
+pod>core+memory & pod>core+memory,kubeflow.org/MPIJob,76,58,15.49
+pod>core & pod>core+gpu,kubeflow.org/MPIJob,131,49,14.84
+pod>core & pod>core+gpu+memory,kubeflow.org/MPIJob,115,33,10.81
+pod>core+memory & pod>core+gpu+memory,kubeflow.org/MPIJob,101,24,6.79
+pod>core & pod>core+memory,kubeflow.org/MPIJob,38,18,5.68
+pod>core & pod>core,kubeflow.org/MPIJob,4,4,1.6
+pod>core+memory & pod>core,kubeflow.org/MPIJob,9,2,0.5
+pod>core+gpu & pod>core+gpu,kubeflow.org/MPIJob,3,3,0.47
+pod>core+memory & pod>core+gpu,kubeflow.org/MPIJob,5,1,0.4
+pod>core+gpu+memory & pod>core,kubeflow.org/MPIJob,3,1,0.11
+pod>core+gpu+memory & pod>core+gpu,kubeflow.org/MPIJob,1,1,0.04
+(no resources requested),kubeflow.org/PaddleJob,4,6,50.0
+pod>core+gpu,kubeflow.org/PaddleJob,2,3,18.75
+pod>core+memory,kubeflow.org/PaddleJob,1,2,12.5
+(no resources requested),kubeflow.org/PyTorchJob,111,119,23.95
+pod>core+gpu+memory & pod>core+gpu+memory,kubeflow.org/PyTorchJob,74,35,12.51
+pod>core+gpu & pod>core+gpu,kubeflow.org/PyTorchJob,88,54,11.99
+pod>core+memory & pod>core+memory,kubeflow.org/PyTorchJob,36,36,8.34
+pod>core+gpu+memory,kubeflow.org/PyTorchJob,151,23,7.12
+pod>core+gpu,kubeflow.org/PyTorchJob,132,21,5.34
+pod>core+memory,kubeflow.org/PyTorchJob,17,12,2.87
+pod>core & pod>core,kubeflow.org/PyTorchJob,6,5,1.35
+pod>core & pod>core+gpu,kubeflow.org/PyTorchJob,3,3,1.02
+pod>core,kubeflow.org/PyTorchJob,7,7,0.78
+pod>core+memory & pod>core+gpu+memory,kubeflow.org/PyTorchJob,2,1,0.41
+pod>core+gpu+memory & pod>core+gpu,kubeflow.org/PyTorchJob,1,1,0.41
+(no resources requested),kubeflow.org/TFJob,188,198,40.83
+pod>core+gpu,kubeflow.org/TFJob,18,23,3.89
+pod>core+memory & pod>core+memory,kubeflow.org/TFJob,14,10,3.33
+pod>core,kubeflow.org/TFJob,7,7,2.37
+pod>core+memory,kubeflow.org/TFJob,5,5,1.63
+pod>core & pod>core+gpu,kubeflow.org/TFJob,4,4,1.11
+pod>core+gpu & pod>core+gpu,kubeflow.org/TFJob,3,3,0.99
+pod>core+gpu+memory,kubeflow.org/TFJob,6,4,0.98
+pod>core+gpu & pod>core+gpu & pod>core,kubeflow.org/TFJob,3,3,0.96
+pod>core+memory & pod>core+gpu+memory,kubeflow.org/TFJob,2,3,0.64
+pod>core+gpu & pod>core+gpu & pod>core+gpu,kubeflow.org/TFJob,2,1,0.43
+pod>core+gpu+memory & pod>core+gpu+memory & pod>core,kubeflow.org/TFJob,1,1,0.43
+pod>core & pod>core+memory,kubeflow.org/TFJob,3,1,0.32
+pod>core+memory & pod>core+memory & pod>core+memory,kubeflow.org/TFJob,1,1,0.11
+pod>core & pod>core+gpu+memory,kubeflow.org/TFJob,1,1,0.11
+pod>core+gpu & pod>core+gpu & pod>core & pod>core+gpu,kubeflow.org/TFJob,2,1,0.09
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,kubeflow.org/TFJob,1,1,0.09
+pod>core+memory & pod>core+memory & pod>core & pod>core,kubeflow.org/TFJob,1,1,0.09
+pod>core & pod>core,kubeflow.org/TFJob,1,1,0.03
+(no resources requested),kubeflow.org/XGBoostJob,29,10,68.57
+pod>core+memory & pod>core+memory,kubeflow.org/XGBoostJob,4,4,17.14
+pod>core+memory & pod>core+gpu+memory,kubeflow.org/XGBoostJob,1,1,7.14
+(no resources requested),kubernetes.dask.org/DaskCluster,18,13,55.0
+pod>core+memory & pod>core+memory,kubernetes.dask.org/DaskCluster,9,6,23.18
+pod>core+memory & pod>core+gpu+memory,kubernetes.dask.org/DaskCluster,4,3,9.55
+pod>core & pod>core+memory,kubernetes.dask.org/DaskCluster,3,3,5.45
+(no resources requested),kubernetes.dask.org/DaskJob,3,2,100.0
+pod>core+gpu+memory & pod>core+gpu+memory,leaderworkerset.x-k8s.io/LeaderWorkerSet,92,47,15.88
+pod>core+gpu & pod>core+gpu,leaderworkerset.x-k8s.io/LeaderWorkerSet,90,162,14.55
+pod>core+memory & pod>core+memory,leaderworkerset.x-k8s.io/LeaderWorkerSet,45,22,6.94
+(no resources requested),leaderworkerset.x-k8s.io/LeaderWorkerSet,49,24,6.74
+pod>core+gpu+memory,leaderworkerset.x-k8s.io/LeaderWorkerSet,25,10,2.66
+pod>core & pod>core,leaderworkerset.x-k8s.io/LeaderWorkerSet,8,5,1.37
+pod>core & pod>core+gpu,leaderworkerset.x-k8s.io/LeaderWorkerSet,5,4,0.75
+pod>core+gpu,leaderworkerset.x-k8s.io/LeaderWorkerSet,12,3,0.67
+pod>core,leaderworkerset.x-k8s.io/LeaderWorkerSet,4,1,0.42
+pod>core+memory & pod>core+gpu,leaderworkerset.x-k8s.io/LeaderWorkerSet,5,2,0.25
+pod>core+memory,leaderworkerset.x-k8s.io/LeaderWorkerSet,3,2,0.15
+pod>core+gpu+memory & pod>core,leaderworkerset.x-k8s.io/LeaderWorkerSet,2,1,0.07
+pod>core+memory & pod>core+memory,ray.io/RayCluster,441,333,31.77
+pod>core+memory & pod>core+gpu+memory,ray.io/RayCluster,136,98,13.66
+(no resources requested),ray.io/RayCluster,855,148,4.81
+pod>core+gpu+memory & pod>core+gpu+memory,ray.io/RayCluster,23,31,4.15
+pod>core+memory & pod>core+memory & pod>core+gpu+memory,ray.io/RayCluster,17,28,3.1
+pod>core+memory,ray.io/RayCluster,81,41,2.63
+pod>core & pod>core,ray.io/RayCluster,25,22,1.5
+pod>core+memory & pod>core+gpu,ray.io/RayCluster,11,8,1.02
+pod>core & pod>core+gpu,ray.io/RayCluster,15,5,0.87
+pod>core+memory & pod>core+memory & pod>core+memory,ray.io/RayCluster,9,6,0.74
+pod>core+gpu & pod>core+gpu,ray.io/RayCluster,3,3,0.53
+pod>core+memory & pod>core,ray.io/RayCluster,31,5,0.4
+pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory,ray.io/RayCluster,4,3,0.39
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,ray.io/RayCluster,2,3,0.22
+pod>core & pod>core+memory,ray.io/RayCluster,14,2,0.21
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,ray.io/RayCluster,1,1,0.21
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory,ray.io/RayCluster,1,1,0.21
+pod>core+memory & pod>core+memory & pod>core,ray.io/RayCluster,1,1,0.21
+pod>core+gpu+memory & pod>core+memory,ray.io/RayCluster,1,2,0.21
+pod>core & pod>core & pod>core,ray.io/RayCluster,6,13,0.19
+pod>core,ray.io/RayCluster,5,12,0.16
+pod>core+gpu+memory,ray.io/RayCluster,4,4,0.14
+pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory,ray.io/RayCluster,2,1,0.11
+pod>core+memory & pod>core+gpu+memory & pod>core+memory,ray.io/RayCluster,1,1,0.07
+pod>core+memory & pod>core+gpu & pod>core+gpu & pod>core+memory,ray.io/RayCluster,1,1,0.01
+pod>core & pod>core+gpu & pod>core+memory,ray.io/RayCluster,1,1,0.01
+pod>core+memory & pod>core+memory,ray.io/RayJob,189,61,28.0
+(no resources requested),ray.io/RayJob,104,49,22.76
+pod>core+memory & pod>core+gpu+memory,ray.io/RayJob,64,40,14.69
+pod>core & pod>core,ray.io/RayJob,52,35,14.09
+pod>core+gpu+memory,ray.io/RayJob,15,17,2.95
+pod>core+gpu+memory & pod>core+gpu+memory,ray.io/RayJob,9,6,2.88
+pod>core & pod>core+gpu,ray.io/RayJob,9,4,2.18
+pod>core+gpu & pod>core+gpu,ray.io/RayJob,5,4,1.59
+pod>core+memory & pod>core+gpu,ray.io/RayJob,4,4,1.46
+pod>core+memory & pod>core+memory & pod>core+memory,ray.io/RayJob,2,2,1.19
+pod>core+memory & pod>core,ray.io/RayJob,6,5,1.05
+pod>core+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory & pod>core+gpu+memory,ray.io/RayJob,2,3,0.89
+pod>core+memory & pod>core+memory & pod>core+gpu+memory,ray.io/RayJob,2,2,0.89
+pod>core+memory & pod>core+gpu+memory & pod>core+memory,ray.io/RayJob,2,2,0.71
+pod>core,ray.io/RayJob,3,3,0.66
+pod>core & pod>core+gpu+memory,ray.io/RayJob,5,2,0.64
+pod>core+gpu+memory & pod>core+memory,ray.io/RayJob,1,1,0.6
+pod>core+memory,ray.io/RayJob,7,5,0.43
+pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory & pod>core+memory,ray.io/RayJob,8,1,0.07
+pod>core+memory & pod>core+gpu+memory,ray.io/RayService,178,67,37.17
+pod>core+memory & pod>core+memory,ray.io/RayService,125,82,32.57
+(no resources requested),ray.io/RayService,17,8,3.56
+pod>core+gpu+memory & pod>core+gpu+memory,ray.io/RayService,5,7,3.04
+pod>core+memory & pod>core+memory & pod>core+gpu+memory,ray.io/RayService,3,3,1.69
+pod>core+gpu+memory,ray.io/RayService,2,2,1.35
+pod>core+memory,ray.io/RayService,4,4,1.16
+pod>core+memory & pod>core+gpu,ray.io/RayService,3,2,1.01
+pod>core & pod>core+gpu,ray.io/RayService,3,2,0.69
+pod>core+memory & pod>core+memory & pod>core+memory,ray.io/RayService,1,1,0.68
+pod>core+memory & pod>core,ray.io/RayService,1,1,0.14
+(no resources requested),serving.kserve.io/InferenceService,964,345,37.24
+pod>core+gpu+memory,serving.kserve.io/InferenceService,718,269,27.85
+pod>core+memory,serving.kserve.io/InferenceService,570,254,25.64
+pod>core+gpu,serving.kserve.io/InferenceService,125,44,4.05
+pod>core,serving.kserve.io/InferenceService,2,1,0.14
+pod>core+memory & pod>core+memory,sparkoperator.k8s.io/SparkApplication,1504,552,82.66
+(no resources requested),sparkoperator.k8s.io/SparkApplication,78,41,3.97
+pod>core & pod>core,sparkoperator.k8s.io/SparkApplication,16,8,0.84
+pod>core+memory & pod>core,sparkoperator.k8s.io/SparkApplication,8,5,0.34
+pod>core+memory & pod>core+gpu+memory,sparkoperator.k8s.io/SparkApplication,9,4,0.3
+pod>core & pod>core+memory,sparkoperator.k8s.io/SparkApplication,3,3,0.18
+pod>core & pod>core+gpu,sparkoperator.k8s.io/SparkApplication,1,1,0.04
+(no resources requested),trainer.kubeflow.org/TrainJob,104,20,29.0
+pod>core+gpu+memory,trainer.kubeflow.org/TrainJob,33,19,28.81
+pod>core+memory,trainer.kubeflow.org/TrainJob,29,22,24.64
+pod>core+gpu,trainer.kubeflow.org/TrainJob,13,8,9.92
