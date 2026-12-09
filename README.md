@@ -1,5 +1,7 @@
 # harvester: Kubernetes manifests
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25024769.svg)](https://doi.org/10.5281/zenodo.25024769)
+
 Builds a corpus of Kubernetes workload manifests from public GitHub repositories, with a
 pinned commit and license for every file: Jobs, Deployments, StatefulSets, MiniClusters,
 MPIJobs, PyTorchJobs, JobSets, RayJobs, Argo Workflows, Volcano Jobs, Spark applications
