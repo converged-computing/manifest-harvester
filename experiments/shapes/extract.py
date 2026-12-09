@@ -50,8 +50,9 @@ def attributes(workload, s):
     """Attribute columns for one workload."""
     pods = [r["pod"] for r in workload.get("roles") or []]
     selector = {f"{k}={v}" for p in pods for k, v in (p.get("node_selector") or {}).items()}
-    tolerations = {t.get("key") or f"({t.get('operator') or 'any'})"
-                   for p in pods for t in p.get("tolerations") or []}
+    # text(): an unrendered template can leave a mapping where the key should be.
+    tolerations = {text(t.get("key")) or f"({text(t.get('operator')) or 'any'})"
+                   for p in pods for t in p.get("tolerations") or [] if isinstance(t, dict)}
     volumes = {v for p in pods for v in (p.get("volumes") or {})}
     access = set((workload.get("image_access") or {}).values())
     present = {

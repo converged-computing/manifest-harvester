@@ -7,7 +7,7 @@ import yaml
 
 from detect import ACCELERATORS, WORKLOADS, documents, kind_name, split_api_version
 
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 
 # Registries whose images are public unless the path says otherwise; registries that are
 # private by construction; everything else is unknown until a registry check resolves it.
@@ -356,12 +356,19 @@ def trainjob_roles(spec, refs):
     return [r]
 
 
+def job_deadline(spec):
+    """activeDeadlineSeconds of a Job: on the Job itself, or else on its pod."""
+    return (_int(spec.get("activeDeadlineSeconds"))
+            or _int(_dict(_get(spec, "template", "spec")).get("activeDeadlineSeconds")))
+
+
 def workload_roles(group, kind, doc, refs):
     """Return (roles, extra labels) for one workload document."""
     spec = _dict(doc.get("spec"))
     extra = {}
     if (group, kind) == ("", "Pod"):
-        return [role("pod", 1, {"spec": spec}, refs)], extra
+        return [role("pod", 1, {"spec": spec}, refs)], {
+            "active_deadline_seconds": _int(spec.get("activeDeadlineSeconds"))}
     if (group, kind) in (("apps", "Deployment"), ("apps", "StatefulSet")):
         return [role("pod", _int(spec.get("replicas"), 1), _dict(spec.get("template")), refs)], extra
     if (group, kind) == ("apps", "DaemonSet"):
@@ -369,11 +376,12 @@ def workload_roles(group, kind, doc, refs):
     if (group, kind) == ("batch", "Job"):
         roles, _ = job_roles("pod", spec, refs)
         extra = {"backoff_limit": _int(spec.get("backoffLimit")),
-                 "active_deadline_seconds": _int(spec.get("activeDeadlineSeconds"))}
+                 "active_deadline_seconds": job_deadline(spec)}
         return roles, extra
     if (group, kind) == ("batch", "CronJob"):
-        roles, _ = job_roles("pod", _get(spec, "jobTemplate", "spec"), refs)
-        extra = {"schedule": _str(spec.get("schedule"))}
+        job = _dict(_get(spec, "jobTemplate", "spec"))
+        roles, _ = job_roles("pod", job, refs)
+        extra = {"schedule": _str(spec.get("schedule")), "active_deadline_seconds": job_deadline(job)}
         return roles, extra
     if group == "kubeflow.org":
         roles = replica_specs(spec, refs)
